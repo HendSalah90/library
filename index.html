@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج إدارة المكتبة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#154240">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المكتبة">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#66767a; --bg:#f5f2ea; --card:#ffffff; --line:#e2ddd0;
+  --brand:#1f5f5b; --brand-d:#154240; --brand-l:#e3f0ee; --amber:#d9902f; --amber-l:#fbefd9;
+  --red:#c0392b; --red-l:#fbe7e4; --green:#2e8b57; --green-l:#e1f3ea; --blue:#2f6db5; --blue-l:#e4eefa;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+aside{width:232px;background:var(--brand-d);color:#e9f3f1;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand b{display:block;font-size:19px;letter-spacing:.2px}
+.brand span{font-size:12.5px;opacity:.7}
+nav{padding:12px 10px;flex:1;overflow:auto}
+nav button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;color:inherit;padding:11px 12px;border-radius:9px;cursor:pointer;text-align:right;font-size:15px;margin-bottom:3px}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button.on{background:var(--amber);color:#2b1c05;font-weight:700}
+nav svg{width:19px;height:19px;flex-shrink:0}
+nav .badge{margin-right:auto;background:var(--red);color:#fff;border-radius:20px;font-size:12px;padding:0 8px;font-weight:700}
+.side-foot{padding:12px 16px;font-size:12px;opacity:.65;border-top:1px solid rgba(255,255,255,.12)}
+main{flex:1;padding:26px 30px 50px;min-width:0;max-width:1250px}
+h1{margin:0 0 4px;font-size:25px}
+.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--brand))}
+.stat small{color:var(--muted);font-size:13px}
+.stat strong{display:block;font-size:30px;line-height:1.2;margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .grow{flex:1;min-width:200px}
+input[type=text],input[type=number],input[type=date],input[type=search],input[type=password],input[type=email],select,textarea{width:100%;padding:9px 12px;border:1px solid #cfc9b8;border-radius:9px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,95,91,.15)}
+label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.btn{border:0;border-radius:9px;padding:9px 16px;cursor:pointer;background:var(--brand);color:#fff;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--brand-d)}
+.btn.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.alt:hover{background:var(--brand-l)}
+.btn.warn{background:var(--amber);color:#2b1c05}
+.btn.danger{background:var(--red)}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:7px}
+.btn.big{padding:12px 26px;font-size:16px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%}
+th{background:#efeadd;text-align:right;padding:10px 12px;font-size:13.5px;white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid #efeade;vertical-align:middle}
+tr:hover td{background:#fbfaf6}
+td.act{white-space:nowrap;text-align:left}
+td.act .btn{margin-right:4px}
+.link{color:var(--brand);cursor:pointer;font-weight:600;background:none;border:0;padding:0;text-align:right}
+.link:hover{text-decoration:underline}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12.5px;font-weight:700}
+.p-green{background:var(--green-l);color:var(--green)}
+.p-red{background:var(--red-l);color:var(--red)}
+.p-blue{background:var(--blue-l);color:var(--blue)}
+.p-amber{background:var(--amber-l);color:#9a5d08}
+.p-gray{background:#eceae3;color:#555}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 16px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tabs b{margin-right:4px;opacity:.8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.info{background:var(--brand-l);border-radius:10px;padding:11px 14px;margin-top:8px;font-size:14px;min-height:46px}
+.info.bad{background:var(--red-l);color:var(--red)}
+.info .row{display:flex;justify-content:space-between;gap:10px}
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.step{display:flex;align-items:center;gap:9px;font-weight:700;margin-bottom:10px}
+.step i{font-style:normal;background:var(--amber);color:#2b1c05;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.bar div{width:100%;max-width:60px;background:var(--brand);border-radius:7px 7px 0 0;min-height:3px}
+.bar small{color:var(--muted)}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rank li:last-child{border:0}
+.rank .n{width:24px;height:24px;border-radius:50%;background:var(--brand-l);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
+.rank .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .c{color:var(--muted);font-size:13.5px}
+.alert{background:var(--amber-l);border:1px solid #efce93;color:#7a4a05;border-radius:11px;padding:11px 15px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.alert .btn{margin-right:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(20,35,34,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;width:560px;max-width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 14px;font-size:19px}
+.modal .foot{display:flex;gap:10px;margin-top:18px;justify-content:flex-start}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast-i{background:#1d2b2a;color:#fff;padding:10px 20px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:in .25s}
+.toast-i.err{background:var(--red)}.toast-i.ok{background:var(--green)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.set-row{display:grid;grid-template-columns:140px 1fr 1fr;gap:10px;align-items:end;margin-bottom:10px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.sync-state{display:block;width:100%;background:rgba(255,255,255,.1);border:0;color:#e9f3f1;border-radius:9px;padding:8px 10px;font-size:12.5px;cursor:pointer;text-align:right;margin-bottom:8px}
+.sync-state.ok{background:rgba(46,139,87,.4)}.sync-state.err{background:rgba(192,57,43,.55)}
+.kv{display:flex;gap:8px;align-items:center;margin-bottom:10px}.kv input{direction:ltr;text-align:left}
+input[dir=ltr]{text-align:left}
+.menu-btn{display:none}
+@media(max-width:900px){
+  aside{position:fixed;right:0;z-index:40;transform:translateX(100%);transition:.2s}
+  aside.open{transform:none}
+  .menu-btn{display:inline-block;position:fixed;top:10px;right:10px;z-index:30;background:var(--brand);color:#fff;border:0;border-radius:9px;padding:8px 13px}
+  main{padding:56px 14px 40px}
+  .grid2,.checkout,.form-grid{grid-template-columns:1fr}
+  .set-row{grid-template-columns:1fr}
+  .modal table{min-width:520px}.modal td,.modal th{white-space:nowrap}
+  .tbl-wrap{border:0;background:none}
+  #tbl table,#tbl tbody,#tbl tr,#tbl td{display:block;width:100%}
+  #tbl thead{display:none}
+  #tbl tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 2px}
+  #tbl tr:hover td{background:none}
+  #tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 12px;text-align:left}
+  #tbl td::before{content:attr(data-label);color:var(--muted);font-size:13px;flex-shrink:0}
+  #tbl td.act{justify-content:flex-start;padding-top:8px}
+  #tbl td.act::before{content:none}
+  #tbl .hint{padding:0 4px}
+  .stat strong{font-size:26px}
+}
+@media print{
+  aside,.toolbar,.tabs,.btn,.menu-btn,#toast,td.act,th.act,.noprint{display:none!important}
+  body{background:#fff}main{padding:0;max-width:none}
+  .tbl-wrap{border:0;overflow:visible}
+  .print-head{display:block!important}
+}
+.print-head{display:none;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="menu-btn" id="menuBtn">☰ القائمة</button>
+  <aside id="side">
+    <div class="brand"><b id="schoolName">مكتبة المدرسة</b><span>نظام الإعارة والإرجاع</span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><button class="sync-state" id="syncState" data-go="settings">☁ المزامنة غير مفعّلة</button>يعمل بدون إنترنت • البيانات محفوظة على هذا الجهاز</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<input type="file" id="fileX" accept=".xlsx" hidden>
+<input type="file" id="fileJ" accept=".json" hidden>
+
+<script>
+"use strict";
+/* ============================================================
+   قراءة وكتابة ملفات Excel (xlsx) بدون أي مكتبة خارجية
+   ============================================================ */
+const XL=(()=>{
+  const enc=new TextEncoder(),dec=new TextDecoder();
+  const T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+  const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+  const xmlEsc=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const colName=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const colIndex=ref=>{const m=/^([A-Z]+)/.exec(ref);let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1};
+
+  function zip(files){
+    const chunks=[],central=[];let off=0;
+    for(const f of files){
+      const name=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+      const lh=new DataView(new ArrayBuffer(30));
+      lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);
+      lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,name.length,true);
+      chunks.push(new Uint8Array(lh.buffer),name,f.data);
+      const ch=new DataView(new ArrayBuffer(46));
+      ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);
+      ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,name.length,true);ch.setUint32(42,off,true);
+      central.push(new Uint8Array(ch.buffer),name);
+      off+=30+name.length+sz;
+    }
+    const cd=central.reduce((a,b)=>a+b.length,0);
+    const end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cd,true);end.setUint32(16,off,true);
+    return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+
+  /* sheets: [{name, headers:[], rows:[[]], widths:[]}] */
+  function write(sheets){
+    const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+    const R='xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    const files=[];
+    const add=(n,s)=>files.push({name:n,data:enc.encode(s)});
+    add('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>');
+    add('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+    add('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${NS} ${R}><sheets>${sheets.map((s,i)=>`<sheet name="${xmlEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`);
+    add('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
+    add('xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${NS}><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5F5B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+    sheets.forEach((s,i)=>{
+      const cell=(v,r,c,st)=>{
+        const ref=colName(c)+r;
+        if(v===null||v===undefined||v==='')return st?`<c r="${ref}" s="${st}"/>`:'';
+        if(typeof v==='number'&&isFinite(v))return `<c r="${ref}"><v>${v}</v></c>`;
+        return `<c r="${ref}"${st?` s="${st}"`:''} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+      };
+      let rows=`<row r="1">${s.headers.map((h,c)=>cell(h,1,c,1)).join('')}</row>`;
+      s.rows.forEach((row,ri)=>{rows+=`<row r="${ri+2}">${row.map((v,c)=>cell(v,ri+2,c,0)).join('')}</row>`});
+      const cols=(s.widths||[]).length?`<cols>${s.widths.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+      add(`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${NS}><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${rows}</sheetData></worksheet>`);
+    });
+    return zip(files);
+  }
+
+  async function inflate(raw){
+    const ds=new DecompressionStream('deflate-raw');
+    return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
+  }
+  async function unzip(buf){
+    const u=new Uint8Array(buf),dv=new DataView(buf);
+    let i=u.length-22;while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;
+    if(i<0)throw new Error('الملف ليس بصيغة xlsx صحيحة');
+    const n=dv.getUint16(i+10,true);let p=dv.getUint32(i+16,true);const out={};
+    for(let k=0;k<n;k++){
+      const method=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+      const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+      const lnl=dv.getUint16(off+26,true),lel=dv.getUint16(off+28,true),st=off+30+lnl+lel;
+      out[name]={method,raw:u.subarray(st,st+csz)};
+    }
+    return out;
+  }
+  async function text(e){return dec.decode(e.method===0?e.raw:await inflate(e.raw))}
+  const parse=s=>new DOMParser().parseFromString(s,'application/xml');
+  const kids=(el,tag)=>Array.from(el.getElementsByTagName(tag));
+
+  /* يرجع {اسم الورقة: [[صف],[صف]...]} */
+  async function read(buf){
+    const z=await unzip(buf);
+    if(!z['xl/workbook.xml'])throw new Error('الملف ليس مصنف Excel صالحًا');
+    const wb=parse(await text(z['xl/workbook.xml']));
+    const rels=parse(await text(z['xl/_rels/workbook.xml.rels']));
+    const relMap={};kids(rels,'Relationship').forEach(r=>relMap[r.getAttribute('Id')]=r.getAttribute('Target'));
+    let shared=[];
+    if(z['xl/sharedStrings.xml']){
+      shared=kids(parse(await text(z['xl/sharedStrings.xml'])),'si').map(si=>{
+        // نتجاهل النص الصوتي rPh
+        let s='';const walk=n=>{for(const c of n.childNodes){if(c.nodeName==='rPh')continue;if(c.nodeName==='t')s+=c.textContent;else if(c.childNodes&&c.childNodes.length)walk(c)}};
+        walk(si);return s;
+      });
+    }
+    const result={};
+    for(const sh of kids(wb,'sheet')){
+      const rid=sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sh.getAttribute('r:id');
+      let target=relMap[rid]||'';
+      target=target.startsWith('/')?target.slice(1):'xl/'+target;
+      if(!z[target])continue;
+      const doc=parse(await text(z[target]));
+      const rows=[];
+      for(const row of kids(doc,'row')){
+        const arr=[];
+        for(const c of Array.from(row.children).filter(x=>x.nodeName==='c')){
+          const ci=colIndex(c.getAttribute('r')),t=c.getAttribute('t');
+          let v=null;
+          const ve=c.getElementsByTagName('v')[0];
+          if(t==='s'&&ve)v=shared[+ve.textContent]??'';
+          else if(t==='inlineStr')v=kids(c,'t').map(x=>x.textContent).join('');
+          else if(t==='str'||t==='e')v=ve?ve.textContent:'';
+          else if(t==='b')v=ve&&ve.textContent==='1';
+          else if(ve&&ve.textContent!=='')v=Number(ve.textContent);
+          arr[ci]=v;
+        }
+        const r=(+row.getAttribute('r'))-1;
+        while(rows.length<r)rows.push([]);
+        rows[r]=arr;
+      }
+      result[sh.getAttribute('name')]=rows;
+    }
+    return result;
+  }
+  return{write,read};
+})();
+
+/* ============================================================
+   البيانات والحفظ
+   ============================================================ */
+const KEY='school_library_v1';
+const defaults=()=>({
+  books:[],members:[],loans:[],deleted:[],settingsU:0,
+  settings:{school:'مكتبة المدرسة',student:{days:7,max:2},teacher:{days:30,max:5},fine:0},
+  meta:{lastBackup:null,nextId:1}
+});
+let db=defaults();
+function load(){
+  try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);const d=defaults();
+    db={...d,...o,settings:{...d.settings,...o.settings,student:{...d.settings.student,...(o.settings||{}).student},teacher:{...d.settings.teacher,...(o.settings||{}).teacher}},meta:{...d.meta,...o.meta}};}}
+  catch(e){console.warn(e)}
+  migrate();
+}
+/* ترحيل البيانات القديمة: معرّفات نصية + وقت آخر تعديل */
+function migrate(){
+  const now=Date.now();
+  ['books','members','loans'].forEach(c=>{
+    db[c]=db[c]||[];
+    db[c].forEach(r=>{
+      if(typeof r.id==='number'){r.cts=r.cts||r.id;r.id=String(r.id)}
+      if(c==='loans'){r.bookId=String(r.bookId);r.memberId=String(r.memberId)}
+      if(!r.u)r.u=now;
+    });
+  });
+  db.deleted=db.deleted||[];db.settingsU=db.settingsU||0;
+}
+const touch=r=>{r.u=Date.now();return r};
+function tomb(col,id){db.deleted=db.deleted.filter(t=>!(t.col===col&&t.id===id));db.deleted.push({col,id,u:Date.now()})}
+const byCode=(a,b)=>String(a.code).localeCompare(String(b.code),'ar',{numeric:true});
+const byNewest=(a,b)=>(b.cts||0)-(a.cts||0);
+let saveWarned=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db))}
+  catch(e){if(!saveWarned){saveWarned=true;toast('تعذّر حفظ البيانات في المتصفح! خذي نسخة احتياطية الآن من الإعدادات.','err')}}
+  schedSync();
+}
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36);
+
+/* ============================================================
+   أدوات مساعدة
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const diffDays=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const fmt=s=>s?s.split('-').reverse().join('/'):'—';
+const norm=s=>String(s??'').toLowerCase().replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+function toast(msg,type=''){const t=document.createElement('div');t.className='toast-i '+type;t.textContent=msg;$('#toast').appendChild(t);setTimeout(()=>t.remove(),type==='err'?5500:3200)}
+const byId=(arr,id)=>arr.find(x=>x.id===id);
+const bookOf=l=>byId(db.books,l.bookId),memOf=l=>byId(db.members,l.memberId);
+const isOut=l=>!l.returned;
+const isLate=l=>!l.returned&&l.due<today();
+const lateDays=l=>{const end=l.returned||today();return Math.max(0,diffDays(l.due,end))};
+const fineOf=l=>lateDays(l)*(+db.settings.fine||0);
+const outCount=bookId=>db.loans.filter(l=>l.bookId===bookId&&isOut(l)).length;
+const avail=b=>Math.max(0,b.copies-outCount(b.id));
+const memLoans=id=>db.loans.filter(l=>l.memberId===id&&isOut(l));
+const rule=m=>m.type==='مدرس'?db.settings.teacher:db.settings.student;
+function nextCode(prefix,list){
+  let max=0;const re=new RegExp('^'+prefix+'(\\d+)$');
+  list.forEach(x=>{const m=re.exec(x.code||'');if(m)max=Math.max(max,+m[1])});
+  return prefix+String(max+1).padStart(4,'0');
+}
+const memPrefix=t=>t==='مدرس'?'T':'S';
+function findMember(txt){
+  const t=norm(txt);if(!t)return null;
+  return db.members.find(m=>norm(m.code)===t)||db.members.find(m=>norm(`${m.code} — ${m.name}`)===t)||db.members.find(m=>norm(m.name)===t)||null;
+}
+function findBook(txt){
+  const t=norm(txt);if(!t)return null;
+  return db.books.find(b=>norm(b.code)===t)||db.books.find(b=>norm(`${b.code} — ${b.title}`)===t)||db.books.find(b=>norm(b.title)===t)||null;
+}
+function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+
+/* ============================================================
+   النوافذ المنبثقة
+   ============================================================ */
+function modal(html,onMount){
+  closeModal();
+  const bg=document.createElement('div');bg.className='modal-bg';bg.id='modalBg';
+  bg.innerHTML=`<div class="modal">${html}</div>`;
+  bg.addEventListener('mousedown',e=>{if(e.target===bg)closeModal()});
+  document.body.appendChild(bg);
+  onMount&&onMount(bg);
+  const f=bg.querySelector('input,select');f&&f.focus();
+}
+function closeModal(){const m=$('#modalBg');m&&m.remove()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ============================================================
+   الأيقونات والتنقل
+   ============================================================ */
+const ICON={
+  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  book:'<path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6M20 4v14h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  users:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c2 .6 3.2 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  swap:'<path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  gear:'<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+};
+const ico=n=>`<svg viewBox="0 0 24 24">${ICON[n]}</svg>`;
+const NAV=[['dashboard','الرئيسية','home'],['checkout','إعارة كتاب','swap'],['loans','سجل الإعارات','list'],['overdue','المتأخرون','clock'],['books','الكتب','book'],['members','الأعضاء','users'],['reports','التقارير','chart'],['settings','الإعدادات والنسخ','gear']];
+const state={view:'dashboard',bookQ:'',bookCat:'',memQ:'',memType:'',loanQ:'',loanTab:'out'};
+
+function renderNav(){
+  const late=db.loans.filter(isLate).length;
+  $('#nav').innerHTML=NAV.map(([k,t,i])=>`<button data-go="${k}" class="${state.view===k?'on':''}">${ico(i)}<span>${t}</span>${k==='overdue'&&late?`<span class="badge">${late}</span>`:''}</button>`).join('');
+  $('#schoolName').textContent=db.settings.school||'مكتبة المدرسة';
+  document.title=(db.settings.school||'مكتبة المدرسة')+' — إدارة المكتبة';
+}
+function go(v){
+  if(v==='overdue'){state.loanTab='late';state.view='loans'}
+  else{if(v==='loans')state.loanTab='out';state.view=v}
+  $('#side').classList.remove('open');
+  render();window.scrollTo(0,0);
+}
+function render(){
+  renderNav();
+  const nav=state.view==='loans'&&state.loanTab==='late'?'overdue':state.view;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===nav));
+  V[state.view]();afterRender();
+}
+
+/* ============================================================
+   الصفحات
+   ============================================================ */
+const V={};
+
+/* ---------- الرئيسية ---------- */
+V.dashboard=function(){
+  const copies=db.books.reduce((a,b)=>a+(+b.copies||0),0);
+  const out=db.loans.filter(isOut).length;
+  const late=db.loans.filter(isLate);
+  const lastB=db.meta.lastBackup;
+  const needBackup=(db.books.length||db.members.length)&&(!lastB||diffDays(lastB,today())>=7);
+  const recent=[...db.loans].sort(byNewest).slice(0,8);
+  $('#main').innerHTML=`
+  <h1>مرحبًا بك 👋</h1><p class="sub">${fmtLong()}</p>
+  ${needBackup?`<div class="alert"><span>⚠️ ${lastB?'آخر نسخة احتياطية كانت بتاريخ '+fmt(lastB):'لم تؤخذ نسخة احتياطية بعد'} — البيانات محفوظة على هذا الجهاز فقط.</span><button class="btn warn sm" data-act="backup">أخذ نسخة احتياطية الآن</button></div>`:''}
+  ${!db.books.length&&!db.members.length?`<div class="alert"><span>📥 ابدئي بإضافة الكتب والأعضاء، أو استوردي ملف Excel الجاهز.</span><button class="btn warn sm" data-act="import-xlsx">استيراد من Excel</button></div>`:''}
+  <div class="cards">
+    <div class="stat" style="--c:var(--brand)"><small>عناوين الكتب</small><strong>${db.books.length}</strong></div>
+    <div class="stat" style="--c:var(--blue)"><small>إجمالي النسخ</small><strong>${copies}</strong></div>
+    <div class="stat" style="--c:var(--green)"><small>نسخ متاحة الآن</small><strong>${copies-out}</strong></div>
+    <div class="stat" style="--c:var(--amber)"><small>الأعضاء</small><strong>${db.members.length}</strong></div>
+    <div class="stat" style="--c:var(--blue)"><small>كتب معارة حاليًا</small><strong>${out}</strong></div>
+    <div class="stat" style="--c:var(--red)"><small>متأخرة عن الإرجاع</small><strong>${late.length}</strong></div>
+  </div>
+  <div class="btnrow" style="margin-bottom:20px">
+    <button class="btn big" data-go="checkout">＋ إعارة كتاب جديدة</button>
+    <button class="btn alt big" data-go="loans">إرجاع كتاب</button>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>المتأخرون عن الإرجاع</h2>${late.length?`<ul class="rank">${late.sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8).map(l=>`<li><span class="t"><b>${esc(memOf(l)?.name)}</b> — ${esc(bookOf(l)?.title)}</span><span class="pill p-red">${lateDays(l)} يوم</span></li>`).join('')}</ul>`:'<div class="empty">لا يوجد متأخرون 🎉</div>'}</div>
+    <div class="panel"><h2>آخر العمليات</h2>${recent.length?`<ul class="rank">${recent.map(l=>`<li><span class="t"><b>${esc(memOf(l)?.name)}</b> — ${esc(bookOf(l)?.title)}</span><span class="c">${l.returned?'أُرجع '+fmt(l.returned):'أُعير '+fmt(l.out)}</span></li>`).join('')}</ul>`:'<div class="empty">لا توجد عمليات بعد</div>'}</div>
+  </div>`;
+};
+function fmtLong(){return new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+
+/* ---------- الكتب ---------- */
+V.books=function(){
+  const cats=[...new Set(db.books.map(b=>b.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  $('#main').innerHTML=`
+  <h1>الكتب</h1><p class="sub">إدارة قاعدة بيانات الكتب والنسخ المتاحة</p>
+  <div class="toolbar">
+    <div class="grow"><input type="search" id="bq" placeholder="ابحثي بالعنوان أو المؤلف أو الكود أو الرف..." value="${esc(state.bookQ)}"></div>
+    <select id="bc" style="width:200px"><option value="">كل التصنيفات</option>${cats.map(c=>`<option ${c===state.bookCat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    <button class="btn" data-act="book-new">＋ كتاب جديد</button>
+    <button class="btn alt" data-act="import-xlsx">استيراد Excel</button>
+  </div>
+  <div class="tbl-wrap"><div id="tbl"></div></div>`;
+  $('#bq').oninput=e=>{state.bookQ=e.target.value;fillBooks()};
+  $('#bc').onchange=e=>{state.bookCat=e.target.value;fillBooks()};
+  fillBooks();
+};
+function fillBooks(){
+  const q=norm(state.bookQ);
+  const list=db.books.filter(b=>(!state.bookCat||b.category===state.bookCat)&&(!q||norm([b.code,b.title,b.author,b.category,b.shelf].join(' ')).includes(q))).sort(byCode);
+  $('#tbl').innerHTML=list.length?`<table><thead><tr><th>الكود</th><th>العنوان</th><th>المؤلف</th><th>التصنيف</th><th>الرف</th><th>النسخ</th><th>المتاح</th><th class="act"></th></tr></thead><tbody>${list.map(b=>{const a=avail(b);return`<tr>
+    <td>${esc(b.code)}</td><td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title)}</button></td><td>${esc(b.author)}</td><td>${esc(b.category)}</td><td>${esc(b.shelf)}</td><td>${b.copies}</td>
+    <td><span class="pill ${a>0?'p-green':'p-red'}">${a>0?a:'غير متاح'}</span></td>
+    <td class="act"><button class="btn alt sm" data-act="book-edit" data-id="${b.id}">تعديل</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">حذف</button></td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${list.length} كتاب</div>`:`<div class="empty">${db.books.length?'لا توجد نتائج مطابقة':'لم تُضف كتب بعد. اضغطي (كتاب جديد) أو استوردي ملف Excel.'}</div>`;labelTables();
+}
+function bookForm(b){
+  const edit=!!b;b=b||{code:'',title:'',author:'',category:'',copies:1,shelf:''};
+  const cats=[...new Set(db.books.map(x=>x.category).filter(Boolean))];
+  modal(`<h3>${edit?'تعديل كتاب':'كتاب جديد'}</h3>
+  <div class="form-grid">
+    <div class="full"><label>عنوان الكتاب *</label><input type="text" id="f_title" value="${esc(b.title)}"></div>
+    <div><label>المؤلف</label><input type="text" id="f_author" value="${esc(b.author)}"></div>
+    <div><label>التصنيف</label><input type="text" id="f_cat" list="catlist" value="${esc(b.category)}"><datalist id="catlist">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+    <div><label>كود الكتاب (الباركود)</label><input type="text" id="f_code" value="${esc(b.code)}" placeholder="يُولَّد تلقائيًا إن تُرك فارغًا"></div>
+    <div><label>مكان الرف</label><input type="text" id="f_shelf" value="${esc(b.shelf)}"></div>
+    <div><label>عدد النسخ</label><input type="number" id="f_copies" min="1" value="${b.copies}"></div>
+  </div>
+  <div class="foot"><button class="btn" id="f_save">حفظ</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`,()=>{
+    $('#f_save').onclick=()=>{
+      const title=$('#f_title').value.trim();if(!title)return toast('اكتبي عنوان الكتاب','err');
+      let code=$('#f_code').value.trim()||(edit?b.code:nextCode('B',db.books));
+      if(db.books.some(x=>x.id!==b.id&&norm(x.code)===norm(code)))return toast('كود الكتاب مستخدم من قبل','err');
+      const copies=Math.max(1,parseInt($('#f_copies').value)||1);
+      if(edit&&copies<outCount(b.id))return toast(`عدد النسخ أقل من النسخ المعارة حاليًا (${outCount(b.id)})`,'err');
+      const rec={code,title,author:$('#f_author').value.trim(),category:$('#f_cat').value.trim(),shelf:$('#f_shelf').value.trim(),copies};
+      if(edit){Object.assign(b,rec);touch(b)}else db.books.push({id:uid(),u:Date.now(),cts:Date.now(),...rec});
+      save();closeModal();toast('تم الحفظ','ok');render();
+    };
+    bgEnter();
+  });
+}
+function labelTables(){document.querySelectorAll('#tbl table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-label',h[i]||'')))})}
+function bgEnter(){document.querySelectorAll('#modalBg input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#f_save')&&$('#f_save').click()}}))}
+
+/* ---------- الأعضاء ---------- */
+V.members=function(){
+  $('#main').innerHTML=`
+  <h1>الأعضاء</h1><p class="sub">الطلاب والمدرسون</p>
+  <div class="toolbar">
+    <div class="grow"><input type="search" id="mq" placeholder="ابحثي بالاسم أو الكود أو الصف..." value="${esc(state.memQ)}"></div>
+    <select id="mt" style="width:150px"><option value="">الكل</option><option ${state.memType==='طالب'?'selected':''}>طالب</option><option ${state.memType==='مدرس'?'selected':''}>مدرس</option></select>
+    <button class="btn" data-act="mem-new">＋ عضو جديد</button>
+    <button class="btn alt" data-act="import-xlsx">استيراد Excel</button>
+  </div>
+  <div class="tbl-wrap"><div id="tbl"></div></div>`;
+  $('#mq').oninput=e=>{state.memQ=e.target.value;fillMembers()};
+  $('#mt').onchange=e=>{state.memType=e.target.value;fillMembers()};
+  fillMembers();
+};
+function fillMembers(){
+  const q=norm(state.memQ);
+  const list=db.members.filter(m=>(!state.memType||m.type===state.memType)&&(!q||norm([m.code,m.name,m.grade,m.phone].join(' ')).includes(q))).sort(byCode);
+  $('#tbl').innerHTML=list.length?`<table><thead><tr><th>الكود</th><th>الاسم</th><th>النوع</th><th>الصف / القسم</th><th>الهاتف</th><th>معار حاليًا</th><th class="act"></th></tr></thead><tbody>${list.map(m=>{const n=memLoans(m.id).length,late=memLoans(m.id).some(isLate);return`<tr>
+    <td>${esc(m.code)}</td><td><button class="link" data-act="mem-hist" data-id="${m.id}">${esc(m.name)}</button></td>
+    <td><span class="pill ${m.type==='مدرس'?'p-amber':'p-blue'}">${esc(m.type)}</span></td><td>${esc(m.grade)}</td><td>${esc(m.phone)}</td>
+    <td>${n?`<span class="pill ${late?'p-red':'p-green'}">${n} / ${rule(m).max}${late?' • متأخر':''}</span>`:'—'}</td>
+    <td class="act"><button class="btn alt sm" data-act="mem-edit" data-id="${m.id}">تعديل</button><button class="btn danger sm" data-act="mem-del" data-id="${m.id}">حذف</button></td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${list.length} عضو</div>`:`<div class="empty">${db.members.length?'لا توجد نتائج مطابقة':'لم يُضف أعضاء بعد.'}</div>`;labelTables();
+}
+function memberForm(m){
+  const edit=!!m;m=m||{code:'',name:'',type:'طالب',grade:'',phone:''};
+  modal(`<h3>${edit?'تعديل عضو':'عضو جديد'}</h3>
+  <div class="form-grid">
+    <div class="full"><label>الاسم *</label><input type="text" id="f_name" value="${esc(m.name)}"></div>
+    <div><label>النوع</label><select id="f_type"><option ${m.type==='طالب'?'selected':''}>طالب</option><option ${m.type==='مدرس'?'selected':''}>مدرس</option></select></div>
+    <div><label>الصف / القسم</label><input type="text" id="f_grade" value="${esc(m.grade)}"></div>
+    <div><label>كود العضو</label><input type="text" id="f_code" value="${esc(m.code)}" placeholder="يُولَّد تلقائيًا إن تُرك فارغًا"></div>
+    <div><label>الهاتف</label><input type="text" id="f_phone" value="${esc(m.phone)}"></div>
+  </div>
+  <div class="foot"><button class="btn" id="f_save">حفظ</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`,()=>{
+    $('#f_save').onclick=()=>{
+      const name=$('#f_name').value.trim();if(!name)return toast('اكتبي اسم العضو','err');
+      const type=$('#f_type').value;
+      let code=$('#f_code').value.trim()||(edit&&m.type===type?m.code:nextCode(memPrefix(type),db.members));
+      if(db.members.some(x=>x.id!==m.id&&norm(x.code)===norm(code)))return toast('كود العضو مستخدم من قبل','err');
+      const rec={code,name,type,grade:$('#f_grade').value.trim(),phone:$('#f_phone').value.trim()};
+      if(edit){Object.assign(m,rec);touch(m)}else db.members.push({id:uid(),u:Date.now(),cts:Date.now(),...rec});
+      save();closeModal();toast('تم الحفظ','ok');render();
+    };
+    bgEnter();
+  });
+}
+
+/* ---------- إعارة جديدة ---------- */
+V.checkout=function(){
+  $('#main').innerHTML=`
+  <h1>إعارة كتاب</h1><p class="sub">اكتبي الكود أو الاسم، أو امسحي الباركود مباشرة ثم اضغطي Enter</p>
+  <div class="checkout">
+    <div class="panel"><div class="step"><i>1</i>العضو</div>
+      <input type="text" id="c_mem" list="memlist" placeholder="كود العضو أو اسمه" autocomplete="off">
+      <datalist id="memlist">${db.members.map(m=>`<option value="${esc(m.code)} — ${esc(m.name)}">`).join('')}</datalist>
+      <div class="info" id="c_memInfo">لم يُختر عضو بعد</div></div>
+    <div class="panel"><div class="step"><i>2</i>الكتاب</div>
+      <input type="text" id="c_book" list="booklist" placeholder="كود الكتاب أو عنوانه" autocomplete="off">
+      <datalist id="booklist">${db.books.map(b=>`<option value="${esc(b.code)} — ${esc(b.title)}">`).join('')}</datalist>
+      <div class="info" id="c_bookInfo">لم يُختر كتاب بعد</div></div>
+  </div>
+  <div class="panel"><div class="step"><i>3</i>تأكيد الإعارة</div>
+    <div class="form-grid" style="max-width:520px;align-items:end">
+      <div><label>تاريخ الاستحقاق (يُحسب تلقائيًا ويمكن تعديله)</label><input type="date" id="c_due"></div>
+      <div><button class="btn big" id="c_go" style="width:100%">تسجيل الإعارة</button></div>
+    </div></div>`;
+  const mem=$('#c_mem'),book=$('#c_book'),due=$('#c_due');
+  let dueTouched=false;due.oninput=()=>dueTouched=true;
+  function upd(){
+    const m=findMember(mem.value),b=findBook(book.value);
+    const mi=$('#c_memInfo'),bi=$('#c_bookInfo');mi.className='info';bi.className='info';
+    if(!mem.value.trim())mi.textContent='لم يُختر عضو بعد';
+    else if(!m){mi.className='info bad';mi.textContent='لا يوجد عضو بهذا الكود/الاسم'}
+    else{const r=rule(m),ls=memLoans(m.id),late=ls.filter(isLate).length;
+      mi.innerHTML=`<div class="row"><b>${esc(m.name)}</b><span class="pill ${m.type==='مدرس'?'p-amber':'p-blue'}">${esc(m.type)}</span></div><div>${esc(m.grade)} • معار حاليًا ${ls.length} من ${r.max} • مدة الإعارة ${r.days} يوم${late?` • <b style="color:var(--red)">لديه ${late} متأخر</b>`:''}</div>`;
+      if(late||ls.length>=r.max)mi.classList.add('bad');
+      if(!dueTouched)due.value=addDays(today(),r.days);}
+    if(!book.value.trim())bi.textContent='لم يُختر كتاب بعد';
+    else if(!b){bi.className='info bad';bi.textContent='لا يوجد كتاب بهذا الكود/العنوان'}
+    else{const a=avail(b);bi.innerHTML=`<div class="row"><b>${esc(b.title)}</b><span class="pill ${a>0?'p-green':'p-red'}">${a>0?'متاح '+a+' من '+b.copies:'غير متاح'}</span></div><div>${esc(b.author)} • ${esc(b.category)}${b.shelf?' • الرف '+esc(b.shelf):''}</div>`;if(!a)bi.classList.add('bad')}
+  }
+  mem.oninput=()=>{dueTouched=false;upd()};book.oninput=upd;
+  mem.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();book.focus()}};
+  book.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();$('#c_go').click()}};
+  $('#c_go').onclick=()=>{
+    const m=findMember(mem.value),b=findBook(book.value);
+    if(!m)return toast('اختاري عضوًا صحيحًا','err');
+    if(!b)return toast('اختاري كتابًا صحيحًا','err');
+    const r=rule(m),ls=memLoans(m.id);
+    if(avail(b)<1)return toast('لا توجد نسخة متاحة من هذا الكتاب','err');
+    if(ls.length>=r.max)return toast(`وصل ${m.name} للحد الأقصى (${r.max} كتب)`,'err');
+    if(ls.some(l=>l.bookId===b.id))return toast('هذا العضو يستعير نسخة من نفس الكتاب بالفعل','err');
+    if(ls.some(isLate)&&!confirm(`${m.name} لديه كتب متأخرة. هل تريدين تسجيل الإعارة رغم ذلك؟`))return;
+    const d=due.value||addDays(today(),r.days);
+    if(d<today())return toast('تاريخ الاستحقاق قبل اليوم','err');
+    db.loans.push({id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out:today(),due:d,returned:null});
+    save();renderNav();
+    toast(`تمت إعارة «${b.title}» إلى ${m.name} حتى ${fmt(d)}`,'ok');
+    book.value='';dueTouched=true;upd();book.focus();
+  };
+  mem.focus();
+};
+
+/* ---------- سجل الإعارات والمتأخرون ---------- */
+V.loans=function(){
+  const c={out:db.loans.filter(isOut).length,late:db.loans.filter(isLate).length,ret:db.loans.filter(l=>l.returned).length,all:db.loans.length};
+  const T=(k,t)=>`<button data-tab="${k}" class="${state.loanTab===k?'on':''}">${t}<b>${c[k]}</b></button>`;
+  $('#main').innerHTML=`
+  <h1>${state.loanTab==='late'?'المتأخرون عن الإرجاع':'سجل الإعارات'}</h1><p class="sub">${state.loanTab==='late'?'الكتب التي تجاوزت موعد الإرجاع':'إرجاع وتجديد ومتابعة جميع الإعارات'}</p>
+  <div class="print-head"><h2>${esc(db.settings.school)} — ${state.loanTab==='late'?'كشف المتأخرين':'سجل الإعارات'} (${fmt(today())})</h2></div>
+  <div class="tabs">${T('out','معارة حاليًا')}${T('late','متأخرة')}${T('ret','تم إرجاعها')}${T('all','الكل')}</div>
+  <div class="toolbar"><div class="grow"><input type="search" id="lq" placeholder="ابحثي باسم العضو أو الكتاب أو الكود..." value="${esc(state.loanQ)}"></div>
+  <button class="btn alt" onclick="window.print()">طباعة</button><button class="btn alt" data-act="export-loans">تصدير Excel</button></div>
+  <div class="tbl-wrap"><div id="tbl"></div></div>`;
+  $('#lq').oninput=e=>{state.loanQ=e.target.value;fillLoans()};
+  fillLoans();
+};
+function fillLoans(){
+  const q=norm(state.loanQ),t=state.loanTab;
+  let list=db.loans.filter(l=>t==='all'||(t==='out'&&isOut(l))||(t==='late'&&isLate(l))||(t==='ret'&&l.returned));
+  if(q)list=list.filter(l=>norm([memOf(l)?.name,memOf(l)?.code,bookOf(l)?.title,bookOf(l)?.code].join(' ')).includes(q));
+  list.sort(t==='ret'||t==='all'?byNewest:(a,b)=>a.due.localeCompare(b.due));
+  const showFine=+db.settings.fine>0;
+  $('#tbl').innerHTML=list.length?`<table><thead><tr><th>الكتاب</th><th>العضو</th><th>الإعارة</th><th>الاستحقاق</th><th>الإرجاع</th><th>الحالة</th>${showFine?'<th>الغرامة</th>':''}<th class="act"></th></tr></thead><tbody>${list.map(l=>{
+    const b=bookOf(l),m=memOf(l),late=isLate(l);
+    const st=l.returned?`<span class="pill p-green">أُرجع${lateDays(l)?' متأخرًا':''}</span>`:late?`<span class="pill p-red">متأخر ${lateDays(l)} يوم</span>`:`<span class="pill p-blue">معار</span>`;
+    const f=fineOf(l);
+    return`<tr><td>${esc(b?.title||'(كتاب محذوف)')}</td><td>${esc(m?.name||'(عضو محذوف)')} <span class="pill p-gray">${esc(m?.type||'')}</span></td><td>${fmt(l.out)}</td><td>${fmt(l.due)}</td><td>${fmt(l.returned)}</td><td>${st}</td>${showFine?`<td>${f?f+' ج':'—'}</td>`:''}
+    <td class="act">${l.returned?'':`<button class="btn sm" data-act="ret" data-id="${l.id}">إرجاع</button><button class="btn alt sm" data-act="renew" data-id="${l.id}">تجديد</button>`}<button class="btn danger sm" data-act="loan-del" data-id="${l.id}">حذف</button></td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${list.length} سجل</div>`:`<div class="empty">${t==='late'?'لا يوجد متأخرون 🎉':'لا توجد سجلات'}</div>`;labelTables();
+}
+
+/* ---------- نافذة سجل عضو/كتاب ---------- */
+function history(kind,id){
+  const isM=kind==='mem';const e=byId(isM?db.members:db.books,id);if(!e)return;
+  const ls=db.loans.filter(l=>isM?l.memberId===id:l.bookId===id).sort(byNewest);
+  modal(`<h3>${isM?'سجل العضو: ':'سجل الكتاب: '}${esc(isM?e.name:e.title)}</h3>
+  <p class="sub" style="margin-bottom:10px">${isM?`${esc(e.code)} • ${esc(e.type)} • ${esc(e.grade)}`:`${esc(e.code)} • ${esc(e.author)} • ${e.copies} نسخة`}</p>
+  ${ls.length?`<div class="tbl-wrap"><table><thead><tr><th>${isM?'الكتاب':'العضو'}</th><th>الإعارة</th><th>الاستحقاق</th><th>الإرجاع</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(isM?bookOf(l)?.title:memOf(l)?.name)}</td><td>${fmt(l.out)}</td><td>${fmt(l.due)}</td><td>${l.returned?fmt(l.returned):(isLate(l)?'<span class="pill p-red">متأخر</span>':'<span class="pill p-blue">معار</span>')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لا توجد إعارات مسجلة</div>'}
+  <div class="foot"><button class="btn alt" onclick="closeModal()">إغلاق</button></div>`);
+}
+
+/* ---------- التقارير ---------- */
+V.reports=function(){
+  const cnt=(key)=>{const m={};db.loans.forEach(l=>m[l[key]]=(m[l[key]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+  const topB=cnt('bookId').map(([id,n])=>[bookOf({bookId:id})?.title||'(محذوف)',n]);
+  const topM=cnt('memberId').map(([id,n])=>[memOf({memberId:id})?.name||'(محذوف)',n]);
+  const months=[];const now=new Date();
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=iso(d).slice(0,7);months.push({k,label:d.toLocaleDateString('ar-EG',{month:'long'}),n:db.loans.filter(l=>l.out.startsWith(k)).length})}
+  const mx=Math.max(1,...months.map(m=>m.n));
+  const catMap={};db.loans.forEach(l=>{const c=bookOf(l)?.category||'بدون تصنيف';catMap[c]=(catMap[c]||0)+1});
+  const cats=Object.entries(catMap).sort((a,b)=>b[1]-a[1]);
+  const byType={طالب:0,مدرس:0};db.loans.forEach(l=>{const t=memOf(l)?.type;if(t)byType[t]++});
+  const list=(a)=>a.length?`<ol class="rank">${a.map(([t,n],i)=>`<li><span class="n">${i+1}</span><span class="t">${esc(t)}</span><span class="c">${n} إعارة</span></li>`).join('')}</ol>`:'<div class="empty">لا توجد بيانات بعد</div>';
+  $('#main').innerHTML=`
+  <h1>التقارير</h1><p class="sub">إحصائيات الاستعارة بناءً على السجل الكامل</p>
+  <div class="btnrow" style="margin-bottom:18px"><button class="btn" data-act="export-xlsx">تصدير كل البيانات إلى Excel</button><button class="btn alt" onclick="window.print()">طباعة التقرير</button></div>
+  <div class="panel"><h2>الإعارات خلال آخر 6 أشهر</h2><div class="bars">${months.map(m=>`<div class="bar"><small>${m.n}</small><div style="height:${Math.round(m.n/mx*100)}%"></div><small>${m.label}</small></div>`).join('')}</div></div>
+  <div class="grid2">
+    <div class="panel"><h2>الكتب الأكثر استعارة</h2>${list(topB)}</div>
+    <div class="panel"><h2>الأعضاء الأكثر استعارة</h2>${list(topM)}</div>
+    <div class="panel"><h2>الإعارات حسب التصنيف</h2>${list(cats)}</div>
+    <div class="panel"><h2>الإعارات حسب نوع العضو</h2>${list(Object.entries(byType))}<p class="hint">إجمالي الإعارات المسجلة: ${db.loans.length}</p></div>
+  </div>`;
+};
+
+/* ---------- الإعدادات ---------- */
+V.settings=function(){
+  const s=db.settings;
+  $('#main').innerHTML=`
+  <h1>الإعدادات والمزامنة</h1><p class="sub">المزامنة بين الأجهزة وقواعد الإعارة وحفظ البيانات</p>
+  ${syncPanel()}
+  <div class="panel"><h2>قواعد الإعارة</h2>
+    <div style="max-width:420px;margin-bottom:12px"><label>اسم المكتبة / المدرسة</label><input type="text" id="s_school" value="${esc(s.school)}"></div>
+    <div class="set-row"><div></div><div><label>مدة الإعارة (أيام)</label></div><div><label>أقصى عدد كتب</label></div></div>
+    <div class="set-row"><b>الطالب</b><input type="number" min="1" id="s_sd" value="${s.student.days}"><input type="number" min="1" id="s_sm" value="${s.student.max}"></div>
+    <div class="set-row"><b>المدرس</b><input type="number" min="1" id="s_td" value="${s.teacher.days}"><input type="number" min="1" id="s_tm" value="${s.teacher.max}"></div>
+    <div class="set-row"><b>غرامة التأخير</b><input type="number" min="0" step="0.5" id="s_fine" value="${s.fine}"><span class="hint">جنيه عن كل يوم تأخير (اتركيها 0 لإلغاء الغرامة)</span></div>
+    <button class="btn" data-act="save-settings">حفظ الإعدادات</button></div>
+  <div class="grid2">
+  <div class="panel"><h2>نسخة احتياطية</h2>
+    <p class="hint" style="margin-top:0">البيانات محفوظة داخل المتصفح على هذا الجهاز. خذي نسخة بانتظام على فلاشة أو أرسليها لنفسك، خاصة قبل تغيير الجهاز أو مسح بيانات المتصفح.</p>
+    <p class="hint">آخر نسخة احتياطية: <b>${s&&db.meta.lastBackup?fmt(db.meta.lastBackup):'لم تؤخذ بعد'}</b></p>
+    <div class="btnrow"><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><button class="btn alt" data-act="restore">استرجاع من نسخة</button></div></div>
+  <div class="panel"><h2>Excel</h2>
+    <p class="hint" style="margin-top:0">استيراد الكتب والأعضاء (والإعارات القديمة) من ملف Excel بنفس تنسيق الملف الجاهز. الأكواد الموجودة تُحدَّث والجديدة تُضاف دون حذف شيء.</p>
+    <div class="btnrow"><button class="btn" data-act="import-xlsx">استيراد من Excel</button><button class="btn alt" data-act="export-xlsx">تصدير إلى Excel</button><button class="btn alt" data-act="template">تنزيل قالب فارغ</button></div></div>
+  </div>
+  <div class="panel"><h2>منطقة الخطر</h2><p class="hint" style="margin-top:0">حذف كل الكتب والأعضاء والإعارات نهائيًا. خذي نسخة احتياطية أولًا.</p><button class="btn danger" data-act="reset">مسح كل البيانات</button></div>`;
+};
+
+/* ============================================================
+   Excel: تصدير واستيراد
+   ============================================================ */
+const H_BOOK=['كود الكتاب','العنوان','المؤلف','التصنيف','عدد النسخ','مكان الرف'];
+const H_MEM=['كود العضو','الاسم','النوع','الصف / القسم','الهاتف'];
+const H_LOAN=['كود الكتاب','كود العضو','تاريخ الإعارة','تاريخ الاستحقاق','تاريخ الإرجاع'];
+function sheetsFromDb(){
+  return[
+    {name:'الكتب',headers:H_BOOK,widths:[14,38,26,20,12,12],rows:db.books.map(b=>[b.code,b.title,b.author,b.category,b.copies,b.shelf])},
+    {name:'الأعضاء',headers:H_MEM,widths:[14,30,12,24,18],rows:db.members.map(m=>[m.code,m.name,m.type,m.grade,m.phone])},
+    {name:'الإعارات',headers:H_LOAN,widths:[14,14,16,18,16],rows:db.loans.map(l=>[bookOf(l)?.code||'',memOf(l)?.code||'',l.out,l.due,l.returned||''])}
+  ];
+}
+function exportXlsx(sheets,name){download(XL.write(sheets),name+'_'+today()+'.xlsx');toast('تم تنزيل ملف Excel','ok')}
+function excelDate(v){
+  if(v===null||v===undefined||v==='')return null;
+  if(typeof v==='number'){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
+  let s=String(v).trim();
+  s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  let m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/.exec(s);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return null;
+}
+function rowsToObjs(rows,headers){
+  if(!rows||!rows.length)return[];
+  const hdr=(rows[0]||[]).map(h=>String(h??'').trim());
+  const idx=headers.map(h=>hdr.indexOf(h));
+  return rows.slice(1).filter(r=>r&&r.some(v=>v!==null&&v!==undefined&&String(v).trim()!=='')).map(r=>headers.map((h,i)=>idx[i]<0?null:r[idx[i]]));
+}
+const S=v=>v===null||v===undefined?'':String(v).trim();
+async function importXlsx(file){
+  try{
+    const wb=await XL.read(await file.arrayBuffer());
+    const names=Object.keys(wb);
+    const find=n=>names.find(x=>x.trim()===n);
+    const sb=find('الكتب'),sm=find('الأعضاء'),sl=find('الإعارات');
+    if(!sb&&!sm&&!sl)return toast('لم أجد أوراق (الكتب) أو (الأعضاء) في الملف. استخدمي القالب الجاهز.','err');
+    let nb=0,ub=0,nm=0,um=0,nl=0,skipped=0;
+    if(sb)rowsToObjs(wb[sb],H_BOOK).forEach(r=>{
+      const title=S(r[1]);if(!title){skipped++;return}
+      let code=S(r[0]);const ex=code&&db.books.find(b=>norm(b.code)===norm(code));
+      const rec={title,author:S(r[2]),category:S(r[3]),copies:Math.max(1,parseInt(r[4])||1),shelf:S(r[5])};
+      if(ex){Object.assign(ex,rec);touch(ex);ub++}else{db.books.push({id:uid(),u:Date.now(),cts:Date.now(),code:code||nextCode('B',db.books),...rec});nb++}
+    });
+    if(sm)rowsToObjs(wb[sm],H_MEM).forEach(r=>{
+      const name=S(r[1]);if(!name){skipped++;return}
+      const tv=S(r[2]);const type=/مدرس|معلم|teacher/i.test(tv)?'مدرس':'طالب';
+      let code=S(r[0]);const ex=code&&db.members.find(m=>norm(m.code)===norm(code));
+      const rec={name,type,grade:S(r[3]),phone:S(r[4])};
+      if(ex){Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),code:code||nextCode(memPrefix(type),db.members),...rec});nm++}
+    });
+    if(sl)rowsToObjs(wb[sl],H_LOAN).forEach(r=>{
+      const b=findBook(S(r[0])),m=findMember(S(r[1])),out=excelDate(r[2]);
+      if(!b||!m||!out){skipped++;return}
+      const due=excelDate(r[3])||addDays(out,rule(m).days),ret=excelDate(r[4]);
+      if(db.loans.some(l=>l.bookId===b.id&&l.memberId===m.id&&l.out===out)){skipped++;return}
+      db.loans.push({id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out,due,returned:ret});nl++;
+    });
+    save();render();
+    toast(`تم الاستيراد: كتب جديدة ${nb} (محدّثة ${ub}) • أعضاء جدد ${nm} (محدّثون ${um}) • إعارات ${nl}${skipped?' • صفوف متجاوزة '+skipped:''}`,'ok');
+  }catch(e){console.error(e);toast('تعذّر قراءة الملف: '+e.message,'err')}
+}
+
+/* ============================================================
+   النسخ الاحتياطي
+   ============================================================ */
+function backup(){
+  db.meta.lastBackup=today();save();
+  download(new Blob([JSON.stringify(db)],{type:'application/json'}),'نسخة_المكتبة_'+today()+'.json');
+  toast('تم تنزيل النسخة الاحتياطية. احفظيها في مكان آمن.','ok');render();
+}
+async function restore(file){
+  try{
+    const o=JSON.parse(await file.text());
+    if(!Array.isArray(o.books)||!Array.isArray(o.members)||!Array.isArray(o.loans))throw new Error('ملف غير صالح');
+    if(!confirm(`سيتم استبدال كل البيانات الحالية بالنسخة المختارة (${o.books.length} كتاب، ${o.members.length} عضو، ${o.loans.length} إعارة). متابعة؟`))return;
+    const d=defaults();db={...d,...o,settings:{...d.settings,...o.settings},meta:{...d.meta,...o.meta}};
+    migrate();const nowT=Date.now();['books','members','loans'].forEach(c=>db[c].forEach(r=>r.u=nowT));db.settingsU=nowT;save();render();toast('تم استرجاع النسخة الاحتياطية','ok');
+  }catch(e){toast('تعذّر الاسترجاع: '+e.message,'err')}
+}
+
+/* ============================================================
+   المزامنة بين الأجهزة (Firebase Auth + Firestore عبر REST)
+   - كل سجل (كتاب/عضو/إعارة) له وقت آخر تعديل u؛ الأحدث يفوز.
+   - الحذف يُسجَّل كشاهد (tombstone) حتى ينتقل للأجهزة الأخرى.
+   - يعمل أوفلاين: التغييرات تتراكم وتُرفع عند توفر الإنترنت.
+   ============================================================ */
+const SC_KEY='school_library_sync_v1';
+const COLS=['books','members','loans'];
+function loadSc(){try{return JSON.parse(localStorage.getItem(SC_KEY))||{}}catch(e){return{}}}
+let sc=loadSc();
+function saveSc(){try{localStorage.setItem(SC_KEY,JSON.stringify(sc))}catch(e){}}
+const FSB=()=>sc.fsBase||'https://firestore.googleapis.com/v1';
+const AUTHB=()=>sc.authBase||'https://identitytoolkit.googleapis.com/v1';
+const TOKB=()=>sc.tokBase||'https://securetoken.googleapis.com/v1';
+const syncCode=()=>[sc.apiKey||'',sc.projectId||'',sc.email||''].join('|');
+const normTs=t=>{if(!t)return'1970-01-01T00:00:00.000000000Z';const [a,b='']=t.replace(/Z$/,'').split('.');return a+'.'+b.padEnd(9,'0')+'Z'};
+
+function authMsg(code){
+  const c=String(code||'');
+  if(/EMAIL_EXISTS/.test(c))return'هذا البريد مسجّل من قبل. استخدمي «تسجيل الدخول».';
+  if(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c))return'البريد أو كلمة السر غير صحيحة.';
+  if(/WEAK_PASSWORD/.test(c))return'كلمة السر ضعيفة (6 أحرف على الأقل).';
+  if(/OPERATION_NOT_ALLOWED|ADMIN_ONLY/.test(c))return'فعّلي تسجيل الدخول بالبريد وكلمة السر في Firebase (Authentication ← Sign-in method).';
+  if(/API key|API_KEY/i.test(c))return'مفتاح API غير صحيح.';
+  if(/TOO_MANY/.test(c))return'محاولات كثيرة، انتظري قليلًا ثم أعيدي المحاولة.';
+  return c||'خطأ غير معروف';
+}
+const netErr=e=>e instanceof TypeError?new Error('تعذّر الاتصال بالإنترنت أو بخادم المزامنة.'):e;
+function setTokens(j){
+  sc.idToken=j.idToken||j.id_token;sc.refreshToken=j.refreshToken||j.refresh_token;
+  sc.expiresAt=Date.now()+(+(j.expiresIn||j.expires_in)||3600)*1000;
+  sc.uid=j.localId||j.user_id||sc.uid;
+}
+async function signIn(mode,email,pass){
+  try{
+    const r=await fetch(`${AUTHB()}/accounts:${mode==='up'?'signUp':'signInWithPassword'}?key=${encodeURIComponent(sc.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,returnSecureToken:true})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(authMsg(j.error&&j.error.message));
+    if(sc.uid&&sc.uid!==j.localId){sc.lastPull='';sc.lastPush=0}
+    setTokens(j);sc.email=email;saveSc();
+  }catch(e){throw netErr(e)}
+}
+async function refreshToken(){
+  const r=await fetch(`${TOKB()}/token?key=${encodeURIComponent(sc.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(sc.refreshToken)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error('انتهت جلسة تسجيل الدخول. سجّلي الدخول من جديد.');
+  setTokens(j);saveSc();
+}
+async function getToken(){
+  if(!sc.refreshToken)throw new Error('سجّلي الدخول أولًا.');
+  if(!sc.idToken||Date.now()>(sc.expiresAt||0)-60000)await refreshToken();
+  return sc.idToken;
+}
+async function fsCall(path,body,retry=true){
+  const t=await getToken();
+  let r;
+  try{r=await fetch(`${FSB()}/projects/${encodeURIComponent(sc.projectId)}/databases/(default)/documents${path}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)})}
+  catch(e){throw netErr(e)}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&retry){sc.idToken=null;return fsCall(path,body,false)}
+  if(!r.ok){
+    const m=(j.error&&j.error.message)||'';
+    if(r.status===403)throw new Error('تم رفض الوصول. تأكدي من قواعد الأمان (Rules) في Firestore ومن إنشاء قاعدة البيانات.');
+    if(r.status===404)throw new Error('لم يُعثر على المشروع أو قاعدة Firestore. تأكدي من Project ID وإنشاء Firestore.');
+    throw new Error(m||('خطأ من الخادم '+r.status));
+  }
+  return j;
+}
+const docBase=()=>`projects/${sc.projectId}/databases/(default)/documents/users/${sc.uid}/records/`;
+const toWrite=it=>({update:{name:docBase()+it.col+'_'+it.id,fields:{col:{stringValue:it.col},rid:{stringValue:String(it.id)},u:{integerValue:String(it.u)},deleted:{booleanValue:!!it.deleted},data:{stringValue:it.data}}},updateTransforms:[{fieldPath:'sv',setToServerValue:'REQUEST_TIME'}]});
+
+function localItems(since){
+  const items=[];
+  COLS.forEach(col=>db[col].forEach(r=>{if((r.u||0)>=since)items.push({col,id:r.id,u:r.u||0,deleted:false,data:JSON.stringify(r)})}));
+  db.deleted.forEach(t=>{if(t.u>=since)items.push({col:t.col,id:t.id,u:t.u,deleted:true,data:''})});
+  if((db.settingsU||0)>=since&&db.settingsU)items.push({col:'settings',id:'main',u:db.settingsU,deleted:false,data:JSON.stringify(db.settings)});
+  return items;
+}
+async function pushAll(start){
+  const items=localItems(sc.lastPush||0);
+  for(let i=0;i<items.length;i+=400)await fsCall(':commit',{writes:items.slice(i,i+400).map(toWrite)});
+  sc.lastPush=start;saveSc();
+  return items.length;
+}
+/* يطبّق سجلًا قادمًا من السحابة؛ يرجع 1 إن تغيّر شيء محليًا */
+function applyRemote(f){
+  const val=x=>x&&(x.stringValue!==undefined?x.stringValue:x.integerValue!==undefined?x.integerValue:x.booleanValue);
+  const col=val(f.col),id=val(f.rid),u=+val(f.u)||0,del=!!val(f.deleted),data=val(f.data);
+  if(col==='settings'){
+    if(u>(db.settingsU||0)){try{const o=JSON.parse(data);const d=defaults().settings;db.settings={...d,...o,student:{...d.student,...o.student},teacher:{...d.teacher,...o.teacher}};db.settingsU=u;return 1}catch(e){}}
+    return 0;
+  }
+  if(!COLS.includes(col))return 0;
+  const arr=db[col],idx=arr.findIndex(x=>x.id===id),local=idx>=0?arr[idx]:null;
+  const tb=db.deleted.find(t=>t.col===col&&t.id===id);
+  if(del){
+    let ch=0;
+    if(local&&(local.u||0)<=u){arr.splice(idx,1);ch=1}
+    if(!tb||tb.u<u){db.deleted=db.deleted.filter(t=>t!==tb);db.deleted.push({col,id,u})}
+    return ch;
+  }
+  if(tb&&tb.u>=u)return 0;           // حُذف محليًا بعد هذا التعديل
+  if(local&&(local.u||0)>=u)return 0; // النسخة المحلية أحدث
+  try{const rec=JSON.parse(data);rec.id=id;rec.u=u;if(local)arr[idx]=rec;else arr.push(rec);if(tb)db.deleted=db.deleted.filter(t=>t!==tb);return 1}catch(e){return 0}
+}
+async function pullAll(){
+  let cursor=normTs(sc.lastPull),changed=0;
+  for(let i=0;i<60;i++){
+    const res=await fsCall(`/users/${encodeURIComponent(sc.uid)}:runQuery`,{structuredQuery:{from:[{collectionId:'records'}],where:{fieldFilter:{field:{fieldPath:'sv'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:cursor}}},orderBy:[{field:{fieldPath:'sv'}}],limit:500}});
+    const docs=(Array.isArray(res)?res:[]).filter(x=>x.document).map(x=>x.document);
+    for(const d of docs){
+      changed+=applyRemote(d.fields||{});
+      const sv=d.fields&&d.fields.sv&&d.fields.sv.timestampValue;
+      if(sv&&normTs(sv)>cursor)cursor=normTs(sv);
+    }
+    if(docs.length<500)break;
+  }
+  sc.lastPull=cursor;saveSc();
+  return changed;
+}
+let syncing=false,syncStatus={s:'off',msg:''},syncTimer=null;
+async function syncNow(manual){
+  if(!sc.uid||syncing)return;
+  if(!navigator.onLine){setStatus('offline');if(manual)toast('لا يوجد إنترنت الآن. ستتم المزامنة تلقائيًا عند عودته.','err');return}
+  syncing=true;setStatus('syncing');
+  try{
+    const start=Date.now();
+    const changed=await pullAll();
+    if(changed){migrate();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+    const pushed=await pushAll(start);
+    sc.lastSync=Date.now();saveSc();setStatus('ok');
+    if(changed)softRender();
+    if(manual)toast(`تمت المزامنة (استلام ${changed} • إرسال ${pushed})`,'ok');
+  }catch(e){console.error(e);setStatus('err',e.message);if(manual)toast(e.message,'err')}
+  finally{syncing=false}
+}
+function schedSync(){if(!sc||!sc.uid)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),2500)}
+function softRender(){
+  renderNav();
+  if($('#modalBg')||state.view==='checkout'||state.view==='settings')return;
+  const a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('#main').contains(a))return;
+  render();
+}
+function setStatus(s,msg=''){syncStatus={s,msg};paintStatus()}
+function paintStatus(){
+  const b=$('#syncState');
+  let t,c='';
+  if(!sc.uid)t='☁ المزامنة غير مفعّلة';
+  else if(syncStatus.s==='syncing')t='↻ جارٍ المزامنة…';
+  else if(syncStatus.s==='err'){t='⚠ فشلت المزامنة';c='err'}
+  else if(!navigator.onLine)t='⚠ بدون إنترنت — ستتم المزامنة لاحقًا';
+  else if(sc.lastSync){t='✔ تمت المزامنة '+new Date(sc.lastSync).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});c='ok'}
+  else t='☁ في انتظار المزامنة';
+  if(b){b.textContent=t;b.className='sync-state '+c}
+  const m=$('#syncMsg');
+  if(m)m.textContent=syncStatus.s==='err'?'⚠ '+syncStatus.msg:(sc.lastSync?'آخر مزامنة: '+new Date(sc.lastSync).toLocaleString('ar-EG'):'لم تتم مزامنة بعد');
+}
+async function doAuth(mode){
+  const apiKey=$('#sy_key').value.trim(),projectId=$('#sy_proj').value.trim(),email=$('#sy_email').value.trim(),pass=$('#sy_pass').value;
+  if(!apiKey||!projectId||!email||!pass)return toast('املئي كل الحقول','err');
+  sc.apiKey=apiKey;sc.projectId=projectId;
+  try{
+    toast('جارٍ الاتصال…');
+    await signIn(mode,email,pass);
+    toast(mode==='up'?'تم إنشاء الحساب':'تم تسجيل الدخول','ok');
+    render();await syncNow(true);render();
+  }catch(e){toast(e.message,'err')}
+}
+function syncPanel(){
+  if(sc.uid)return`<div class="panel"><h2>☁ المزامنة بين الأجهزة</h2>
+    <p class="hint" style="margin-top:0">متصلة بالحساب <b dir="ltr">${esc(sc.email)}</b>. التغييرات تُرفع وتُنزَّل تلقائيًا عند توفر الإنترنت، وتعمل بدون إنترنت وتتزامن لاحقًا.</p>
+    <p class="hint" id="syncMsg"></p>
+    <label>رمز الإعداد للأجهزة الأخرى (الصقيه في صفحة المزامنة على الموبايل)</label>
+    <div class="kv"><input type="text" readonly id="sy_code" value="${esc(syncCode())}"><button class="btn alt" data-act="sync-copy">نسخ</button></div>
+    <div class="btnrow"><button class="btn" data-act="sync-now">مزامنة الآن</button><button class="btn alt" data-act="sync-full">مزامنة كاملة</button><button class="btn danger" data-act="sync-out">تسجيل الخروج</button></div></div>`;
+  return`<div class="panel"><h2>☁ المزامنة بين الأجهزة</h2>
+    <p class="hint" style="margin-top:0">على الجهاز الأول اختاري «إنشاء حساب»، وعلى كل جهاز آخر اختاري «تسجيل الدخول» بنفس البريد (وانسخي رمز الإعداد من الجهاز الأول). الخطوات كاملة في دليل الإعداد.</p>
+    <div class="form-grid">
+      <div class="full"><label>مفتاح Firebase API — أو الصقي رمز الإعداد كاملًا هنا</label><input type="text" id="sy_key" dir="ltr" autocomplete="off" value="${esc(sc.apiKey||'')}"></div>
+      <div><label>Project ID</label><input type="text" id="sy_proj" dir="ltr" autocomplete="off" value="${esc(sc.projectId||'')}"></div>
+      <div><label>البريد الإلكتروني</label><input type="text" id="sy_email" dir="ltr" autocomplete="username" value="${esc(sc.email||'')}"></div>
+      <div class="full"><label>كلمة السر (6 أحرف على الأقل)</label><input type="password" id="sy_pass" dir="ltr" autocomplete="current-password"></div>
+    </div>
+    <div class="btnrow" style="margin-top:12px"><button class="btn" data-act="sync-signup">إنشاء حساب (الجهاز الأول)</button><button class="btn alt" data-act="sync-signin">تسجيل الدخول (جهاز آخر)</button></div></div>`;
+}
+function afterRender(){
+  const k=$('#sy_key');
+  if(k)k.addEventListener('input',()=>{
+    if(k.value.includes('|')){const [a,b,c]=k.value.split('|');k.value=(a||'').trim();$('#sy_proj').value=(b||'').trim();if(c)$('#sy_email').value=c.trim()}
+  });
+  paintStatus();
+}
+function initSync(){
+  paintStatus();
+  if(sc.uid){syncNow();setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000)}
+  else{const iv=setInterval(()=>{if(sc.uid){clearInterval(iv);setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000)}},5000)}
+  window.addEventListener('online',()=>{paintStatus();syncNow()});
+  window.addEventListener('offline',paintStatus);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+}
+function registerSW(){
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+
+/* ============================================================
+   الأحداث العامة
+   ============================================================ */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const tab=e.target.closest('[data-tab]');if(tab){state.loanTab=tab.dataset.tab;render();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const id=a.dataset.id;
+  switch(a.dataset.act){
+    case'book-new':bookForm();break;
+    case'book-edit':bookForm(byId(db.books,id));break;
+    case'book-del':{const b=byId(db.books,id);
+      if(outCount(id))return toast('لا يمكن حذف كتاب لديه نسخ معارة حاليًا','err');
+      if(confirm(`حذف الكتاب «${b.title}»؟ سيبقى سجله في الإعارات القديمة بدون اسم.`)){db.books=db.books.filter(x=>x.id!==id);tomb('books',id);save();render();toast('تم الحذف')}break}
+    case'book-hist':history('book',id);break;
+    case'mem-new':memberForm();break;
+    case'mem-edit':memberForm(byId(db.members,id));break;
+    case'mem-del':{const m=byId(db.members,id);
+      if(memLoans(id).length)return toast('لا يمكن حذف عضو لديه كتب معارة لم تُرجع','err');
+      if(confirm(`حذف العضو «${m.name}»؟`)){db.members=db.members.filter(x=>x.id!==id);tomb('members',id);save();render();toast('تم الحذف')}break}
+    case'mem-hist':history('mem',id);break;
+    case'ret':{const l=byId(db.loans,id);const f=fineOf(l);l.returned=today();touch(l);save();render();
+      toast(`تم إرجاع «${bookOf(l)?.title}»${f?` — غرامة التأخير: ${f} ج`:''}`,f?'':'ok');break}
+    case'renew':{const l=byId(db.loans,id),m=memOf(l);const d=addDays(today(),(m?rule(m):db.settings.student).days);
+      if(confirm(`تجديد الإعارة حتى ${fmt(d)}؟`)){l.due=d;touch(l);save();render();toast('تم التجديد','ok')}break}
+    case'loan-del':if(confirm('حذف هذا السجل نهائيًا؟')){db.loans=db.loans.filter(x=>x.id!==id);tomb('loans',id);save();render()}break;
+    case'save-settings':{
+      const n=(i,min)=>Math.max(min,parseFloat($(i).value)||min);
+      db.settings={school:$('#s_school').value.trim()||'مكتبة المدرسة',student:{days:n('#s_sd',1),max:n('#s_sm',1)},teacher:{days:n('#s_td',1),max:n('#s_tm',1)},fine:n('#s_fine',0)};
+      db.settingsU=Date.now();save();render();toast('تم حفظ الإعدادات','ok');break}
+    case'sync-signup':doAuth('up');break;
+    case'sync-signin':doAuth('in');break;
+    case'sync-now':syncNow(true);break;
+    case'sync-full':sc.lastPull='';sc.lastPush=0;saveSc();syncNow(true);break;
+    case'sync-copy':{const i=$('#sy_code');i.select();try{navigator.clipboard.writeText(i.value)}catch(_){document.execCommand('copy')}toast('تم نسخ الرمز','ok');break}
+    case'sync-out':if(confirm('تسجيل الخروج من المزامنة؟ ستبقى البيانات على هذا الجهاز.')){sc.uid=sc.idToken=sc.refreshToken=null;sc.lastPull='';sc.lastPush=0;saveSc();setStatus('off');render();toast('تم تسجيل الخروج')}break;
+    case'backup':backup();break;
+    case'restore':$('#fileJ').click();break;
+    case'import-xlsx':$('#fileX').click();break;
+    case'export-xlsx':exportXlsx(sheetsFromDb(),'بيانات_المكتبة');break;
+    case'export-loans':exportXlsx([sheetsFromDb()[2]],'سجل_الإعارات');break;
+    case'template':exportXlsx([{name:'الكتب',headers:H_BOOK,widths:[14,38,26,20,12,12],rows:[]},{name:'الأعضاء',headers:H_MEM,widths:[14,30,12,24,18],rows:[]},{name:'الإعارات',headers:H_LOAN,widths:[14,14,16,18,16],rows:[]}],'قالب_المكتبة');break;
+    case'reset':if(confirm('سيتم حذف كل البيانات نهائيًا. هل أنتِ متأكدة؟')&&confirm('تأكيد أخير: مسح الكتب والأعضاء والإعارات؟')){['books','members','loans'].forEach(c=>db[c].forEach(r=>tomb(c,r.id)));const del=db.deleted;db=defaults();db.deleted=del;save();render();toast('تم مسح البيانات')}break;
+  }
+});
+$('#fileX').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&importXlsx(f)};
+$('#fileJ').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&restore(f)};
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+
+load();render();initSync();registerSW();
+</script>
+</body>
+</html>
