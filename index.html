@@ -369,6 +369,8 @@ td.note{min-width:150px;max-width:260px}td.note span{display:block;margin-bottom
 
 .bsum{margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:12px;max-height:200px;overflow:auto}.bsum p{margin:4px 0 0;line-height:1.7;font-size:14px}
 
+.mylist{margin-top:14px;display:flex;flex-direction:column;gap:8px}.myrow{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.myrow .tx{flex:1;min-width:0}.myrow .tx b{display:block}.myrow small{color:var(--muted)}.myrow .dts{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);text-align:end}.mycard-find .hero-f{max-width:560px}
+
 </style>
 </head>
 <body>
@@ -396,7 +398,7 @@ nav_members:['الطلاب / هيئة التدريس','Students / Faculty'],nav_
 nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير','Reports'],nav_settings:['الإعدادات والمزامنة','Settings & Sync'],
 hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['المدير','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
-gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اكتبي اسمك بالكامل كما هو مسجل في المكتبة لترى الكتب التي استعرتها وتواريخها.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['الاسم بالكامل أو كود العضو','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to borrow'],
 st_borrowed:['المستعار','Borrowed'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a borrowing?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -461,7 +463,7 @@ f_title_copies:['المتاح / نسخ العنوان','Available / copies'],
 auto_code_s:['تلقائي','auto'],
 mark_damaged:['الكتاب تالف','Book is damaged'],
 need_gen:['اكتبي الرقم العام للكتاب','Enter the general number'],
-gen_used:['الرقم العام مستخدم لكتاب آخر','This general number is already used'],
+gen_used:['الرقم العام مستخدم لكتاب آخر في نفس المجموعة (عربي/أجنبي)','This general number is already used in the same group (Arabic/foreign)'],code_used:['هذا الكود مستخدم لكتاب آخر','This code is already used'],code_uniq:['فريد — تلقائي ويمكن تعديله','unique — auto, editable'],
 dmg_out:['لا يمكن تعليم كتاب معار كتالف','Cannot mark a borrowed book as damaged'],
 available:['متاح','Available'],
 lang_fr:['فرنسي','French'],
@@ -830,7 +832,7 @@ function findMember(txt){
 }
 function findBook(txt){
   const q=norm(txt);if(!q)return null;
-  const ex=db.books.find(b=>b.gen&&norm(b.gen)===q)||db.books.find(b=>norm(b.code)===q)||db.books.find(b=>norm(`${b.gen||b.code} — ${b.title}`)===q);
+  const ex=db.books.find(b=>norm(b.code)===q)||db.books.filter(b=>b.gen&&norm(b.gen)===q).sort((a,b)=>(avail(b)>0)-(avail(a)>0))[0]||db.books.find(b=>norm(`${b.gen||b.code} — ${b.title}`)===q);
   if(ex)return ex;
   const c=db.books.filter(b=>norm(b.title)===q);
   return c.find(b=>avail(b)>0)||c[0]||null;
@@ -945,6 +947,14 @@ function bookSummary(b){
   if(b.summary)return b.summary;
   const k=titleKey(b),o=db.books.find(x=>x.summary&&titleKey(x)===k);return o?o.summary:'';
 }
+
+function nextGen(lang){
+  let max=0,pad=0;
+  db.books.forEach(b=>{if(codePrefix(b.lang)!==codePrefix(lang||'ar'))return;const g=String(b.gen||'');if(/^\d+$/.test(g)){max=Math.max(max,+g);if(g.length>1&&g[0]==='0')pad=Math.max(pad,g.length)}});
+  return String(max+1).padStart(pad,'0');
+}
+
+const sameGrp=(a,b)=>codePrefix(a.lang)===codePrefix(b.lang);
 
 /* ============================================================
    عناصر الواجهة: الأيقونات، النوافذ، الرسوم
@@ -1485,7 +1495,7 @@ function registerSW(){
    ============================================================ */
 const V={};
 const state={view:'dashboard',bookQ:'',bookSec:'',bookKind:'',bookLang:'',bt:'',ba:'',bg:'',bn:'',bookLimit:150,folder:null,memQ:'',memType:'طالب',loanQ:'',loanTab:'out',calY:null,calM:null,open:new Set()};
-const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['books','nav_books','book','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
+const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['books','nav_books','book','g3'],['mycard','nav_mycard','users','g2'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
 const sumCopies=()=>db.books.reduce((a,b)=>a+(+b.copies||0),0);
 const sumDamaged=()=>db.books.reduce((a,b)=>a+(+b.damaged||0),0);
 const outNow=()=>db.loans.filter(isOut).length;
@@ -1709,7 +1719,7 @@ function fillBooks(){
     <td class="act">${ad?`<button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button><button class="btn alt sm" data-act="book-copy" data-id="${b.id}">${esc(t('add_copy'))}</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_books',all.length))}${all.length>list.length?` — <button class="link" data-act="books-more">${esc(t('show_more'))}</button>`:''}</div>`:`<div class="empty">${esc(db.books.length?t('no_results'):t('no_books'))}</div>`;
   labelTables();
 }
-const BOOK_FIELDS=[['title','f_title'],['author','f_author'],['publisher','f_publisher'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes'],['summary','f_summary']];
+const BOOK_FIELDS=[['code','f_code'],['title','f_title'],['author','f_author'],['publisher','f_publisher'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes'],['summary','f_summary']];
 function bookForm(b,pre,opts){
   const edit=!!b;opts=opts||{};
   const d=b||{title:'',author:'',publisher:'',year:'',gen:'',dewey:'',lang:'ar',notes:'',summary:'',copies:1,damaged:0,...(pre||{})};
@@ -1722,28 +1732,30 @@ function bookForm(b,pre,opts){
     <div><label>${esc(t('f_author'))}</label><input type="text" id="f_author" value="${esc(d.author)}"></div>
     <div><label>${esc(t('f_publisher'))}</label><input type="text" id="f_pub" value="${esc(d.publisher)}"></div>
     <div><label>${esc(t('f_year'))}</label><input type="text" id="f_year" dir="ltr" value="${esc(d.year)}"></div>
-    <div><label>${esc(t('f_gen'))} *</label><input type="text" id="f_gen" dir="ltr" value="${esc(d.gen)}"></div>
+    <div><label>${esc(t('f_gen'))}</label><input type="text" id="f_gen" dir="ltr" value="${esc(d.gen)}" placeholder="${esc(t('auto_ph'))}"></div>
     <div><label>${esc(t('f_special'))}</label><input type="text" id="f_dw" dir="ltr" list="dwl" autocomplete="off" value="${esc(d.dewey)}" placeholder="${esc(t('special_ph'))}"><datalist id="dwl">${sectionDatalist()}</datalist></div>
     <div><label>${esc(t('f_lang'))}</label><select id="f_lang">${LANGS.map(l=>`<option value="${l}" ${d.lang===l?'selected':''}>${esc(langLabel(l))}</option>`).join('')}</select></div>
     <div class="full"><label>${esc(t('f_notes'))}</label><input type="text" id="f_notes" list="notel" value="${esc(d.notes)}" placeholder="${esc(t('notes_ph'))}"><datalist id="notel"><option value="نوفل"><option value="قصة"></datalist></div>
     <div class="full"><label>${esc(t('f_summary'))}</label><textarea id="f_summary" rows="4" placeholder="${esc(t('summary_ph'))}">${esc(d.summary||'')}</textarea><button type="button" class="btn alt sm" id="f_getsum" style="margin-top:6px">${esc(t('get_summary'))}</button></div>
     ${legacy?`<div><label>${esc(t('f_copies'))}</label><input type="number" id="f_copies" min="1" value="${b.copies}"></div><div><label>${esc(t('damaged'))}</label><input type="number" id="f_dmgn" min="0" value="${b.damaged||0}"></div>`
       :`<div class="full"><label class="chk"><input type="checkbox" id="f_dmg" ${+d.damaged?'checked':''}> ${esc(t('mark_damaged'))}</label></div>`}
-    <div class="full"><label>${esc(t('f_code'))} (${esc(t('auto_code_s'))})</label><input type="text" id="f_code" readonly dir="ltr" value="${esc(edit?b.code:nextCode(codePrefix(d.lang),db.books))}"></div>
+    <div class="full"><label>${esc(t('f_code'))} (${esc(t('code_uniq'))})</label><input type="text" id="f_code" dir="ltr" value="${esc(edit?b.code:nextCode(codePrefix(d.lang),db.books))}"></div>
   </div>
   <div class="foot"><button class="btn" id="f_save">${esc(t('save'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
     const pic=mountPic('pb_cover',420);
     if(!edit)$('#f_lang').onchange=e=>{$('#f_code').value=nextCode(codePrefix(e.target.value),db.books)};
     $('#f_save').onclick=async()=>{
       const title=$('#f_title').value.trim();if(!title)return toast(t('need_title'),'err');
-      const gen=latin($('#f_gen').value.trim());if(!gen)return toast(t('need_gen'),'err');
-      if(db.books.some(x=>(!edit||x.id!==b.id)&&x.gen&&norm(x.gen)===norm(gen)))return toast(t('gen_used'),'err');
       const lang=$('#f_lang').value;
+      const gen=latin($('#f_gen').value.trim())||(edit?'':nextGen(lang));if(!gen)return toast(t('need_gen'),'err');
+      if(db.books.some(x=>(!edit||x.id!==b.id)&&x.gen&&norm(x.gen)===norm(gen)&&sameGrp(x,{lang})))return toast(t('gen_used'),'err');
+      const code=latin($('#f_code').value.trim())||(edit?b.code:nextCode(codePrefix(lang),db.books));
+      if(db.books.some(x=>(!edit||x.id!==b.id)&&norm(x.code)===norm(code)))return toast(t('code_used'),'err');
       let copies=1,dmg=$('#f_dmg')&&$('#f_dmg').checked?1:0;
       if(legacy){copies=Math.max(1,parseInt($('#f_copies').value)||1);dmg=Math.max(0,parseInt($('#f_dmgn').value)||0);
         if(dmg>copies)return toast(t('dmg_gt'),'err');if(copies-dmg<outCount(b.id))return toast(t('copies_lt_out',outCount(b.id)),'err')}
       else if(edit&&dmg&&outCount(b.id))return toast(t('dmg_out'),'err');
-      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,notes:$('#f_notes').value.trim(),summary:$('#f_summary').value.trim(),copies,damaged:dmg};
+      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,code,notes:$('#f_notes').value.trim(),summary:$('#f_summary').value.trim(),copies,damaged:dmg};
       const pv=pic.get();
       if(edit){
         const diffs=[];
@@ -1755,7 +1767,7 @@ function bookForm(b,pre,opts){
         if(!ok)return;
         Object.assign(b,rec);applyPic(b,pv,'book');touch(b);addLog('book-edit',`${b.title} (${b.gen})`,b.gen);
       }else{
-        const nb={id:uid(),u:Date.now(),cts:Date.now(),added:today(),code:nextCode(codePrefix(lang),db.books),pic:'',...rec};
+        const nb={id:uid(),u:Date.now(),cts:Date.now(),added:today(),pic:'',...rec};
         if(pv!==undefined)applyPic(nb,pv,'book');else if(d._cover)nb.pic=imgPut('book',d._cover);
         db.books.push(nb);if(!nb.summary&&navigator.onLine)setTimeout(async()=>{try{const x=bookSummary(nb)||await fetchSummary(nb.title,nb.author,nb.lang);if(x){nb.summary=x;touch(nb);save()}}catch(e){}},50);addLog('book-add',`${nb.title} (${nb.gen})`,nb.gen);
         if(opts.linkLoan){const l=byId(db.loans,opts.linkLoan);if(l){l.bookId=nb.id;touch(l)}}
@@ -2257,16 +2269,40 @@ function openViewer(list,i){
   draw();
 }
 
-const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications'],guest:['dashboard','activities','books']};
+const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications'],guest:['dashboard','activities','books','mycard']};
 const viewAllowed=v=>{const r=VIEW_ROLES[me().r];return !r||r.includes(v)};
 const lastN=d=>{d=+d||183;const m=Math.round(d/30.4);return(m>=1&&Math.abs(m*30.4-d)<=5)?t('last_n_months',m):t('last_n_days',d)};
+
+V.mycard=function(){
+  const m=state.myCard?byId(db.members,state.myCard):null;
+  if(!m){
+    $('#main').innerHTML=`<div class="panel mycard-find"><h2>${ico('users',22)} ${esc(t('mc_h'))}</h2><p class="hint">${esc(t('mc_p'))}</p>
+    <form class="hero-f" id="mcF" autocomplete="off"><div class="hero-in"><input type="text" id="mc_q" placeholder="${esc(t('mc_ph'))}" style="border:1px solid var(--line)"></div><button class="btn" type="submit">${ico('search',16)} ${esc(t('mc_show'))}</button></form>
+    <div id="mc_msg" class="hint" style="margin-top:10px"></div></div>`;
+    $('#mcF').onsubmit=e=>{e.preventDefault();myCardFind($('#mc_q').value)};
+    return;
+  }
+  const ls=db.loans.filter(l=>l.memberId===m.id).sort(byNewest);
+  const bk=l=>db.books.find(b=>b.id===l.bookId);
+  const done=ls.filter(l=>l.returned);
+  $('#main').innerHTML=`<div class="panel"><div class="mcard">${avatar(m,92)}<div class="mi"><h3 style="margin:0 0 4px">${esc(m.name)}</h3><div class="hint">${esc(typeLabel(m.type))}${m.grade?' • '+esc(m.grade):''}</div>
+  <div class="chips"><span class="chip">${esc(t('mc_read'))}: <b>${done.length}</b></span><span class="chip">${esc(t('borrowed_now'))}: <b>${ls.filter(isOut).length}</b></span></div></div></div>
+  ${ls.length?`<div class="mylist">${ls.map(l=>{const b=bk(l);return`<div class="myrow">${b?coverThumb(b,52):''}<div class="tx"><b>${esc(loanTitle(l))}</b><small>${esc(b?.author||'')}</small></div><div class="dts"><span>${esc(t('borrow_date'))}: <b>${fmt(l.out)}</b></span><span>${esc(l.returned?t('return_date')+': ':t('due_date_s')+': ')}<b>${fmt(l.returned||l.due)}</b></span></div></div>`}).join('')}</div>`:`<div class="empty">${esc(t('mc_none'))}</div>`}
+  <div style="margin-top:14px"><button class="btn alt" data-act="my-clear">${esc(t('mc_exit'))}</button></div></div>`;
+};
+function myCardFind(q){
+  q=norm(q);const msg=$('#mc_msg');if(!q){msg.textContent=t('mc_need');return}
+  const c=db.members.filter(m=>norm(m.name)===q||norm(m.code)===q);
+  if(c.length===1){state.myCard=c[0].id;render();return}
+  msg.textContent=c.length?t('mc_many'):t('mc_nf');
+}
 
 /* ============================================================
    الإطار العام: القائمة، الشريط العلوي، البحث، اللغة، الأحداث
    ============================================================ */
 const adminName=()=>lget('lib_admin','');
 const ADMIN_ACTS=new Set(['book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
-const GUEST_OK=new Set(['toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
+const GUEST_OK=new Set(['my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
 function fmtClock(){
   const L=isAr()?'ar-EG':'en-US',n=new Date();
   const time=n.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'});
@@ -2317,7 +2353,7 @@ document.addEventListener('mousedown',e=>{if(!e.target.closest('#gsWrap'))closeD
 function renderShell(){
   $('#brandImg').src=logoSrc();{const[b1,b2]=brandLines();$('#brandName').innerHTML=`<span class="b1">${esc(b1)}</span>${b2?`<span class="b2">${esc(b2)}</span>`:''}`}$('#brandSub').textContent=t('app_name');
   const n=alertCount();
-  $('#nav').innerHTML=NAVI.filter(x=>viewAllowed(x[0])).map(([k,lb,ic,g])=>`<button data-go="${k}" class="${state.view===k?'on':''}"><span class="ni ${g}">${ico(ic,17)}</span><span>${esc(k==='books'&&isGuest()?t('nav_books_g'):t(lb))}</span>${k==='notifications'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('');
+  $('#nav').innerHTML=NAVI.filter(x=>viewAllowed(x[0])&&(x[0]!=='mycard'||isGuest())).map(([k,lb,ic,g])=>`<button data-go="${k}" class="${state.view===k?'on':''}"><span class="ni ${g}">${ico(ic,17)}</span><span>${esc(k==='books'&&isGuest()?t('nav_books_g'):t(lb))}</span>${k==='notifications'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('');
   const b=$('#bellBdg');if(b){b.textContent=n;b.hidden=!n}
   document.title=schoolName()+' — '+t('app_name');
 }
@@ -2344,15 +2380,15 @@ function setLang(l){LANG=l;lset('lib_lang',l);applyLang();buildTop();render()}
 /* ============================================================
    Excel: تصدير واستيراد
    ============================================================ */
-const H_BOOK=['الرقم العام','العنوان','المؤلف','الناشر','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات','الملخص'];
+const H_BOOK=['الرقم العام','كود الكتاب','العنوان','المؤلف','الناشر','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات','الملخص'];
 const H_MEM=['كود العضو','الاسم','النوع','الصف / القسم','الهاتف'];
-const H_LOAN=['الرقم العام','كود العضو','تاريخ الإعارة','تاريخ الاستحقاق','تاريخ الإرجاع','ملاحظات'];
+const H_LOAN=['الرقم العام','كود الكتاب','كود العضو','تاريخ الإعارة','تاريخ الاستحقاق','تاريخ الإرجاع','ملاحظات'];
 const LANG_AR={ar:'عربي',en:'إنجليزي',fr:'فرنسي',de:'ألماني',other:'أخرى'};
 function sheetsFromDb(){
   return[
-    {name:'الكتب',headers:H_BOOK,widths:[14,36,24,22,12,14,12,10,26,50],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.title,b.author,b.publisher,b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes,b.summary||''])},
+    {name:'الكتب',headers:H_BOOK,widths:[14,16,36,24,22,12,14,12,10,26,50],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.code,b.title,b.author,b.publisher,b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes,b.summary||''])},
     {name:'الأعضاء',headers:H_MEM,widths:[14,30,12,24,18],rows:db.members.map(m=>[m.code,m.name,m.type,m.grade,m.phone])},
-    {name:'الإعارات',headers:H_LOAN,widths:[14,14,16,18,16,30],rows:db.loans.filter(l=>l.bookId).map(l=>[bookOf(l)?.gen||bookOf(l)?.code||'',memOf(l)?.code||'',l.out,l.due,l.returned||'',l.note||''])}
+    {name:'الإعارات',headers:H_LOAN,widths:[14,16,14,16,18,16,30],rows:db.loans.filter(l=>l.bookId).map(l=>[bookOf(l)?.gen||'',bookOf(l)?.code||'',memOf(l)?.code||'',l.out,l.due,l.returned||'',l.note||''])}
   ];
 }
 function exportXlsx(sheets,name){download(XL.write(sheets),name+'_'+today()+'.xlsx');toast(t('xlsx_ok'),'ok')}
@@ -2384,7 +2420,8 @@ async function importXlsx(file){
     if(sb)rowObjs(wb[sb]).forEach(o=>{
       const title=S(o['العنوان']);if(!title){skip++;return}
       const gen=latin(S(o['الرقم العام']||o['رقم الجرد'])),oldCode=S(o['كود الكتاب']);
-      const ex=(gen&&db.books.find(b=>b.gen&&norm(b.gen)===norm(gen)))||(!gen&&oldCode&&db.books.find(b=>norm(b.code)===norm(oldCode)))||null;
+      const lg=parseLang(o['اللغة'],title);
+      const ex=(oldCode&&db.books.find(b=>norm(b.code)===norm(oldCode)))||(!oldCode&&gen&&db.books.find(b=>b.gen&&norm(b.gen)===norm(gen)&&sameGrp(b,{lang:lg})))||null;
       const rec={title};
       const set=(k,h,f)=>{if(h in o&&(S(o[h])!==''||!ex))rec[k]=f?f(o[h]):S(o[h])};
       set('author','المؤلف');set('publisher','الناشر');set('year','سنة النشر',v=>latin(S(v)));set('notes','ملاحظات');set('summary','الملخص');
@@ -2396,7 +2433,7 @@ async function importXlsx(file){
       if('التالف' in o&&S(o['التالف'])!==''){const v=S(o['التالف']);rec.damaged=parseInt(latin(v))||(/نعم|تالف|yes/i.test(v)?1:0)}
       if('اللغة' in o||!ex)rec.lang=parseLang(o['اللغة'],title);
       if(ex){Object.assign(ex,rec);if(ex.damaged>ex.copies)ex.damaged=ex.copies;touch(ex);ub++}
-      else{const lang=rec.lang||'ar';db.books.push({id:uid(),u:Date.now(),cts:Date.now(),added:today(),code:(oldCode&&!db.books.some(x=>norm(x.code)===norm(oldCode))?oldCode:nextCode(codePrefix(lang),db.books)),author:'',publisher:'',year:'',gen:'',notes:'',pic:'',copies:1,damaged:0,dewey:'',lang:'ar',...rec});nb++}
+      else{const lang=rec.lang||'ar';if(!rec.gen)rec.gen=nextGen(lang);db.books.push({id:uid(),u:Date.now(),cts:Date.now(),added:today(),code:(oldCode?oldCode:nextCode(codePrefix(lang),db.books)),author:'',publisher:'',year:'',gen:'',notes:'',pic:'',copies:1,damaged:0,dewey:'',lang:'ar',...rec});nb++}
     });
     if(sm)rowObjs(wb[sm]).forEach(o=>{
       const name=S(o['الاسم']);if(!name){skip++;return}
@@ -2405,7 +2442,7 @@ async function importXlsx(file){
       if(ex){Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',code:code||nextCode(memPrefix(type),db.members),...rec});nm++}
     });
     if(sl)rowObjs(wb[sl]).forEach(o=>{
-      const b=findBook(latin(S(o['الرقم العام']||o['كود الكتاب']))),m=findMember(S(o['كود العضو'])),out=excelDate(o['تاريخ الإعارة']);
+      const b=findBook(latin(S(o['كود الكتاب'])))||findBook(latin(S(o['الرقم العام']))),m=findMember(S(o['كود العضو'])),out=excelDate(o['تاريخ الإعارة']);
       if(!b||!m||!out){skip++;return}
       const due=excelDate(o['تاريخ الاستحقاق'])||addDays(out,rule(m).days),ret=excelDate(o['تاريخ الإرجاع']);
       if(db.loans.some(l=>l.bookId===b.id&&l.memberId===m.id&&l.out===out)){skip++;return}
@@ -2520,6 +2557,7 @@ document.addEventListener('click',async e=>{
   switch(act){
     case'close-modal':closeModal();break;
     case'set-lang':if(id!==LANG)setLang(id);break;
+    case'my-clear':state.myCard=null;render();break;
     case'toggle-view':DESK=!DESK;lset('lib_view',DESK?'desk':'mob');applyView();buildTop();render();break;
     case'toggle-theme':THEME=THEME==='dark'?'light':'dark';lset('lib_theme',THEME);applyLang();buildTop();render();break;
     case'fullscreen':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}break;
