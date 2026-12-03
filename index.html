@@ -287,6 +287,88 @@ td.note{min-width:150px;max-width:260px}td.note span{display:block;margin-bottom
 .gsearch .it .cvr{width:28px!important;height:38px!important}
 @media(max-width:700px){.mcard{flex-direction:column;text-align:center}.picbox{justify-content:center}.modal.sm{width:100%}}
 
+/* ===== v4 ===== */
+.brand b{display:block;line-height:1.25}
+.brand b .b1{display:block;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:21px;font-weight:700;font-style:italic;letter-spacing:.4px;background:linear-gradient(180deg,#fff3b0,#ffc61a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.brand b .b2{display:block;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:13.5px;font-weight:600;letter-spacing:3.2px;text-transform:uppercase;color:#cfd8ff;margin-top:3px}
+.clock{display:flex;flex-direction:column;align-items:center;line-height:1.35;padding:6px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-align:center}
+.clock b{font-size:20px;color:var(--blue);letter-spacing:.5px}
+.clock span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.admin .avi{border:2px solid var(--blue)}
+.hero{border-radius:22px;padding:20px 22px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#e8590c,#f59f00 55%,#ffb703);box-shadow:0 14px 34px rgba(232,89,12,.35)}
+.hero-t{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hero-ic{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.hero-t b{display:block;font-size:24px}.hero-t small{opacity:.95;font-size:14px}
+.hero-f{display:flex;gap:10px;flex-wrap:wrap}
+.hero-in{flex:1 1 260px;min-width:0}
+.hero-in .sgwrap{width:100%}
+.hero-in input{width:100%;height:56px;border-radius:16px;border:0;font-size:18px;padding:0 20px;background:#fff;color:#1a1a2e;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hbtn{background:#0a1a66!important;color:#fff!important;height:56px;border-radius:16px}
+.hcam{background:#7048e8!important;color:#fff!important;border:0;border-radius:16px}
+.hero-f .hcam{height:56px}
+.btn.hcam.sm{height:auto}
+.quick.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:16px}
+.quick.top button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.quick.top button:hover{transform:translateY(-2px)}
+.btn.ibtn{display:inline-flex;align-items:center;gap:6px;color:#fff;border:0}
+.btn.ibtn.tpl{background:#0c8599}.btn.ibtn.imp{background:#2f9e44}.btn.ibtn.exp{background:#7048e8}
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cls{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:2px;border-top:4px solid var(--c);color:var(--ink);cursor:pointer}
+.cls:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cls .cn{font-size:12px;font-weight:800;color:var(--c)}
+.cls b{font-size:14px}.cls strong{font-size:26px;color:var(--c)}.cls small{color:var(--muted)}
+.sl-stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/7;display:grid;place-items:center}
+.sl-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:opacity .16s}
+.sl-stage img.fade{opacity:0}
+.sl-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;display:grid;place-items:center;z-index:2}
+.sl-nav.l{left:10px}.sl-nav.r{right:10px}
+.sl-cap{position:absolute;bottom:0;left:0;right:0;padding:18px 14px 10px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.sl-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.sl-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sl-dots i.on{background:var(--blue);width:22px;border-radius:6px}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;padding:8px 0}
+.albums.sm{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.album{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;padding:12px 8px;border-radius:20px;transition:transform .15s}
+.album:hover{transform:translateY(-4px)}
+.album b{font-size:17px;line-height:1.3}.album small{color:var(--muted)}
+.acirc{width:140px;height:140px;border-radius:50%;overflow:hidden;border:5px solid var(--c);box-shadow:0 10px 24px rgba(0,0,0,.18),0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--card));display:grid;place-items:center;color:var(--c)}
+.albums.sm .acirc{width:96px;height:96px;border-width:4px}
+.acirc.big{width:150px;height:150px;flex-shrink:0}
+.acirc img{width:100%;height:100%;object-fit:cover}
+.ahead{display:flex;gap:20px;align-items:center;padding:18px;border-radius:22px;margin-bottom:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card))}
+.ahead h2{margin:0 0 4px;font-size:28px}.ahead p{margin:8px 0 0}
+.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink)}
+.swatches input[type=color]{width:42px;height:34px;padding:0;border:0;background:none}
+.alb-prev{display:grid;place-items:center;background:var(--soft);border-radius:16px;padding:8px}
+.viewer{position:fixed;inset:0;z-index:130;background:rgba(5,8,25,.94);display:grid;place-items:center}
+.viewer>img{max-width:92vw;max-height:80vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vnav,.vx{position:absolute;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.vnav{top:50%;transform:translateY(-50%);width:54px;height:54px}.vnav:hover,.vx:hover{background:rgba(255,255,255,.35)}
+.vnav.l{left:16px}.vnav.r{right:16px}.vx{top:14px;inset-inline-end:14px;width:42px;height:42px}
+.vcap{position:absolute;bottom:16px;left:0;right:0;display:flex;gap:12px;justify-content:center;align-items:center;color:#fff;flex-wrap:wrap}
+.sgwrap{position:relative;display:block}
+.sgwrap>input{width:100%}
+.sgdrop{position:absolute;z-index:60;top:calc(100% + 4px);inset-inline:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.22);max-height:340px;overflow:auto}
+.sgi{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.sgi:last-child{border:0}.sgi:hover,.sgi.on{background:var(--soft)}
+.sgt{flex:1;min-width:0}.sgt b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sgt small{color:var(--muted)}
+.login .users.big{grid-template-columns:1fr 1fr}.login .users.big button{padding:22px 10px}
+.login .users button:disabled{opacity:.5}
+.login{position:relative}.lx{position:absolute;top:10px;inset-inline-end:10px;border:0;background:var(--soft);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:var(--ink)}
+.best1 .b1{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}.best1 .b1 b{font-size:19px}
+.pill.p-gray{background:#e9ecef;color:#495057}[data-theme=dark] .pill.p-gray{background:#343a40;color:#ced4da}
+@media(max-width:700px){.clock{display:none}.hero-t b{font-size:19px}.ahead{flex-direction:column;text-align:center}.sl-stage{aspect-ratio:4/3}.vnav{width:42px;height:42px}}
+.sync-state[hidden]{display:none!important}
+
+.topb .rank .cvr{flex-shrink:0}
+.newb{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:14px}
+.nb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.nb b{font-size:13px;line-height:1.3}.nb small{color:var(--muted);font-size:11.5px}
+
+.vbtn{display:none}@media(max-width:700px),(pointer:coarse){.vbtn{display:grid}}
+
+.bsum{margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:12px;max-height:200px;overflow:auto}.bsum p{margin:4px 0 0;line-height:1.7;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -310,11 +392,11 @@ const DEFAULT_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAA
 const T={
 app_name:['نظام إدارة المكتبة الذكية','Smart Library Management System'],
 nav_dashboard:['الرئيسية','Dashboard'],nav_books:['إدارة الكتب','Books Management'],nav_sections:['أقسام الكتب (الرقم الخاص)','Sections (Class No.)'],
-nav_members:['الطلاب والمدرسون','Students & Teachers'],nav_borrow:['استعارة كتاب','Borrow a Book'],nav_loans:['الإعارة والإرجاع','Borrowing & Returns'],
+nav_members:['الطلاب / هيئة التدريس','Students / Faculty'],nav_borrow:['استعارة كتاب','Borrow a Book'],nav_loans:['الإعارة والإرجاع','Borrowing & Returns'],
 nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير','Reports'],nav_settings:['الإعدادات والمزامنة','Settings & Sync'],
-hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['مرحبًا بعودتك إلى مكتبتك الذكية','Welcome back to your Smart Library'],
+hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['المدير','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
-gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to borrow'],
 st_borrowed:['المستعار','Borrowed'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a borrowing?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -371,7 +453,7 @@ special_ph:['مثال: 892.7 أو 371.37','e.g. 892.7 or 371.37'],
 f_cover:['صورة الغلاف','Cover photo'],
 f_photo:['الصورة الشخصية','Photo'],
 f_notes:['ملاحظات','Notes'],
-notes_ph:['اكتبي «نوفل» أو «قصة» ليُحتسب في الإحصائيات','Write "novel" or "story" to count it in statistics'],
+notes_ph:['اكتبي «نوفل» أو «رواية» أو «قصة» ليُحتسب في الإحصائيات','Write "novel" or "story" to count it in statistics'],
 f_note:['ملاحظة','Note'],
 f_date:['التاريخ','Date'],
 f_desc:['وصف','Description'],
@@ -385,12 +467,12 @@ available:['متاح','Available'],
 lang_fr:['فرنسي','French'],
 lang_de:['ألماني','German'],
 all_langs:['كل اللغات','All languages'],
-k_novel:['نوفل','Novels'],
+k_novel:['روايات','Novels'],
 k_story:['قصص','Stories'],
-k_new:['ورد حديثًا','New arrivals'],
+k_new:['ورد حديثًا','New arrivals'],top_books_h:['الكتب الأكثر قراءة','Most Read Books'],times:['مرة','times'],
 k_avail:['المتاح فقط','Available only'],
 k_out:['المعار فقط','Borrowed only'],
-k_novel_s:['نوفل','Novel'],
+k_novel_s:['رواية','Novel'],
 k_story_s:['قصة','Story'],
 k_new_s:['جديد','New'],
 last_n_days:['آخر {0} يوم','Last {0} days'],
@@ -437,7 +519,7 @@ quick_h:['استعارة سريعة بالتصوير','Quick borrow by photo'],
 quick_p:['صوّري صفحة عنوان الكتاب الآن وسجّلي الاستعارة، واستكملي بياناته لاحقًا من «الإعارة والإرجاع» عندما تتفرغين.','Photograph the title page now and record the loan; complete the book data later from Borrowing & Returns.'],
 quick_btn:['استعارة سريعة بالصورة','Quick borrow (photo)'],
 quick_photo:['صورة صفحة العنوان','Title page photo'],
-quick_title:['عنوان الكتاب (إن عرفتِه — اختياري)','Book title (optional)'],
+quick_title:['عنوان الكتاب','Book title'],
 quick_need:['التقطي صورة أو اكتبي العنوان','Take a photo or type the title'],
 quick_ok:['سُجّلت استعارة سريعة لـ {0}. استكملي بيانات الكتاب لاحقًا.','Quick loan recorded for {0}. Complete the book data later.'],
 quick_untitled:['كتاب (بيانات ناقصة)','Book (incomplete)'],
@@ -479,7 +561,7 @@ rec_p:['اكتبي رمز الاسترداد، أو كلمة سر حساب ال�
 rec_go:['تحقق','Verify'],
 rec_bad:['الرمز أو كلمة السر غير صحيحة','Incorrect code or password'],
 users_h:['المستخدمون والصلاحيات','Users & permissions'],
-users_p:['المدير فقط يدخل الإعدادات والمزامنة ويضيف ويعدّل ويحذف. أي أخصائي تضيفينه هنا يدخل برقمه السري ويسجّل الإعارات والإرجاع.','Only the admin can open settings and sync, add, edit and delete. Specialists added here sign in with their own PIN and record loans and returns.'],
+users_p:['المدير فقط يدخل الإعدادات والمزامنة ويضيف ويعدّل ويحذف ويدير الألبومات. أي أخصائي تضيفينه هنا يدخل برقمه السري ويسجّل الإعارات والإرجاع فقط.','Only the admin opens settings and sync, edits data and manages albums. Specialists added here sign in with their own PIN and only record loans and returns.'],
 staff_h:['الأخصائيون','Specialists'],
 staff_add:['إضافة أخصائي','Add specialist'],
 staff_edit:['تعديل أخصائي','Edit specialist'],
@@ -487,7 +569,7 @@ staff_pin:['الرقم السري','PIN'],
 leave_blank:['اتركيه فارغًا بلا تغيير','leave empty to keep'],
 no_staff:['لا يوجد أخصائيون بعد','No specialists yet'],
 del_staff_q:['حذف حساب «{0}»؟','Delete account "{0}"?'],
-staff_can:['صلاحيات الأخصائي: تسجيل الإعارة والإرجاع والاستعارة السريعة، إضافة ملاحظات، البحث والاطلاع، إضافة عضو جديد، رفع صور الأنشطة. بلا تعديل أو حذف.','Specialist can: record loans/returns/quick loans, add notes, search, add a new member, upload activity photos. No edit or delete.'],
+staff_can:['صلاحيات الأخصائي: تسجيل الإعارة والإرجاع والاستعارة السريعة وإضافة ملاحظات عليها، والبحث عن الكتب والاطلاع. لا يضيف ولا يعدّل ولا يحذف، ولا يدخل الإعدادات.','Specialist can only: record loans, returns and quick loans, add notes, and search. No add/edit/delete and no settings.'],
 log_h:['آخر العمليات','Recent activity'],
 log_when:['الوقت','When'],
 log_by:['بواسطة','By'],
@@ -497,11 +579,11 @@ new_days_h:['مدة «ورد حديثًا» (أيام)','"New arrivals" window (
 new_days_hint:['الكتاب يُعدّ حديثًا خلال هذه المدة من تاريخ إضافته','A book counts as new for this many days after being added'],
 rp_total:['إجمالي الكتب (نسخ)','Total books (copies)'],
 rp_titles:['عدد العناوين','Distinct titles'],
-rp_kinds:['النوفل والقصص','Novels & stories'],
+rp_kinds:['الروايات والقصص','Novels & stories'],
 rp_count:['العدد','Count'],
 rp_foreign:['أجنبي','Foreign'],
 rp_other:['باقي الكتب','Other books'],
-rp_kinds_hint:['يُحسب تلقائيًا من خانة «ملاحظات»: اكتبي نوفل أو قصة.','Counted automatically from the Notes field: write novel or story.'],
+rp_kinds_hint:['يُحسب تلقائيًا من خانة «ملاحظات»: اكتبي نوفل أو رواية أو قصة.','Counted automatically from the Notes field: write novel or story.'],
 act_h:['أنشطة المكتبة','Library activities'],
 act_hint:['أنشئي مجلدًا لكل نشاط وضعي فيه صور الطلاب','Create a folder per activity and add student photos'],
 folder_new:['مجلد جديد','New folder'],
@@ -526,7 +608,53 @@ lg_quick:['استعارة سريعة','Quick loan'],
 'lg_book-del':['حذف كتاب','Book deleted'],
 'lg_mem-add':['إضافة عضو','Member added'],
 'lg_mem-edit':['تعديل عضو','Member edited'],
-'lg_mem-del':['حذف عضو','Member deleted']
+'lg_mem-del':['حذف عضو','Member deleted'],
+nav_books_g:['البحث عن كتاب','Find a Book'],
+guest:['مستفيد','Visitor'],
+guest_role:['واجهة المستفيد','Visitor view'],
+welcome_g:['ابحثي عن أي كتاب وتصفّحي صور أنشطة المكتبة','Search any book and browse library activity photos'],
+guest_welcome:['أهلًا بك في مكتبة المدرسة. ابحث عن أي كتاب من الأعلى.','Welcome to the school library. Search for any book above.'],
+need_login:['سجّلي الدخول أولًا','Please sign in first'],
+login_admin_s:['بالرقم السري','With PIN'],
+login_staff_s:['تسجيل إعارة وإرجاع','Loans & returns'],
+pick_staff:['اختاري اسمك','Choose your name'],
+hero_h:['ابحث عن كتاب','Find a book'],
+hero_s:['بالعنوان أو المؤلف أو الرقم العام','By title, author or general number'],
+hero_ph:['اكتب أول حروف العنوان أو الرقم العام…','Type the first letters of the title or the general number…'],
+hero_btn:['بحث','Search'],
+cls_h:['الكتب حسب الأقسام','Books by class'],
+albums_h:['ألبومات الأنشطة','Activity albums'],
+all_time:['كل الأوقات','All time'],
+last_n_months:['آخر {0} شهور','Last {0} months'],
+tab_students:['الطلاب','Students'],
+tab_faculty:['هيئة التدريس','Faculty'],
+tpl_books:['قالب','Template'],
+import_books:['استيراد','Import'],
+export_books:['تصدير','Export'],
+tpl_books_h:['تنزيل قالب Excel فارغ لتسجيل الكتب','Download an empty Excel template for books'],
+import_books_h:['استيراد كتب من ملف Excel','Import books from Excel'],
+export_books_h:['تصدير كل الكتب إلى Excel','Export all books to Excel'],
+tpl_mem_h:['تنزيل قالب Excel: الاسم والصف والهاتف، والكود يُنشأ تلقائيًا','Excel template: name, grade, phone; code is generated automatically'],
+import_mem_h:['استيراد من Excel (الكود يُنشأ تلقائيًا إن تُرك فارغًا)','Import from Excel (code auto-generated if empty)'],
+export_mem_h:['تصدير القائمة الحالية إلى Excel','Export the current list to Excel'],
+out_future:['تاريخ الاستعارة لا يكون في المستقبل','Borrow date cannot be in the future'],
+adm_h:['حساب المدير','Admin profile'],
+adm_name:['اسم المدير الظاهر','Display name'],
+adm_photo:['صورة المدير','Photo'],
+act_hint_g:['تصفّحي صور الأنشطة','Browse activity photos'],
+no_photos_g:['لا توجد صور بعد','No photos yet'],
+alb_cover:['صورة غلاف الألبوم (تظهر دائرية)','Album cover (shown round)'],
+alb_color:['لون الألبوم','Album color'],
+alb_font:['خط العنوان','Title font'],
+alb_tcolor:['لون العنوان','Title color'],
+alb_custom:['لون مخصص','Custom'],
+f_def:['افتراضي','Default'],
+f_classic:['كلاسيكي','Classic'],
+f_naskh:['نسخ عربي','Naskh'],
+f_bold:['عريض','Bold'],
+f_hand:['يدوي','Handwriting'],
+upload_fail_h:['تعذّر رفع بعض الصور','Some photos failed'],
+upload_fail_p:['تعذّر رفع {0} صورة (الصيغة غير مدعومة غالبًا، استخدمي JPG أو PNG):','{0} photo(s) failed (format likely unsupported, use JPG or PNG):']
 };
 
 'use strict';
@@ -544,127 +672,23 @@ const t=(k,...a)=>{const e=T[k];let s=e?(isAr()?e[0]:e[1]):k;a.forEach((v,i)=>{s
 
 /* ---------- ديوي العشري: [الرقم، الأب، عربي، إنجليزي] ---------- */
 const DEWEY=[
-['000','','علوم الحاسب والمعلومات والمعارف العامة','Computer science, information & general works'],
+['000','','المعارف العامة','General works'],
 ['100','','الفلسفة وعلم النفس','Philosophy & psychology'],
-['200','','الدين','Religion'],
+['200','','الديانات','Religions'],
 ['300','','العلوم الاجتماعية','Social sciences'],
-['400','','اللغات','Language'],
-['500','','العلوم الطبيعية والرياضيات','Science'],
-['600','','التكنولوجيا والعلوم التطبيقية','Technology'],
-['700','','الفنون والترفيه','Arts & recreation'],
+['400','','اللغات','Languages'],
+['500','','العلوم الطبيعية والرياضيات','Natural sciences & mathematics'],
+['600','','العلوم التطبيقية (التكنولوجيا)','Applied sciences (technology)'],
+['700','','الفنون والرياضة','Arts & recreation'],
 ['800','','الأدب','Literature'],
-['900','','التاريخ والجغرافيا','History & geography'],
-['004','000','الحاسب والبرمجة','Computing & programming'],
-['010','000','الببليوجرافيا','Bibliography'],
-['020','000','علوم المكتبات والمعلومات','Library & information sciences'],
-['030','000','الموسوعات العامة','General encyclopedic works'],
-['050','000','الدوريات والمجلات','Magazines, journals & serials'],
-['060','000','الجمعيات والمنظمات والمتاحف','Associations, organizations & museums'],
-['070','000','الصحافة والإعلام والنشر','News media, journalism & publishing'],
-['080','000','الاقتباسات والمختارات','Quotations'],
-['090','000','المخطوطات والكتب النادرة','Manuscripts & rare books'],
-['110','100','ما وراء الطبيعة','Metaphysics'],
-['120','100','نظرية المعرفة','Epistemology'],
-['130','100','الباراسيكولوجي والغيبيات','Parapsychology & occultism'],
-['140','100','المذاهب الفلسفية','Philosophical schools of thought'],
-['150','100','علم النفس','Psychology'],
-['160','100','المنطق','Logic'],
-['170','100','الأخلاق','Ethics'],
-['180','100','الفلسفة القديمة والوسيطة والشرقية','Ancient, medieval & eastern philosophy'],
-['190','100','الفلسفة الغربية الحديثة','Modern western philosophy'],
-['210','200','فلسفة الدين ونظرياته','Philosophy & theory of religion'],
-['220','200','الكتاب المقدس','The Bible'],
-['230','200','المسيحية واللاهوت المسيحي','Christianity & Christian theology'],
-['240','200','الممارسات المسيحية','Christian practice & observance'],
-['250','200','الخدمة الكنسية','Christian pastoral practice'],
-['260','200','التنظيم الكنسي والعبادة','Christian organization & worship'],
-['270','200','تاريخ المسيحية','History of Christianity'],
-['280','200','الطوائف المسيحية','Christian denominations'],
-['290','200','الأديان الأخرى','Other religions'],
-['297','290','الإسلام والعلوم الإسلامية','Islam'],
-['297.1','297','مصادر الإسلام','Sources of Islam'],
-['297.122','297.1','القرآن الكريم وعلومه','The Qur\'an'],
-['297.124','297.1','الحديث النبوي','Hadith'],
-['297.2','297','العقيدة الإسلامية','Islamic doctrine'],
-['297.3','297','العبادات والشعائر الإسلامية','Islamic worship & practice'],
-['297.4','297','التصوف','Sufism'],
-['297.5','297','الأخلاق والحياة الدينية في الإسلام','Islamic ethics & religious life'],
-['297.8','297','الفرق والمذاهب الإسلامية','Islamic sects & schools'],
-['310','300','الإحصاء','Statistics'],
-['320','300','العلوم السياسية','Political science'],
-['330','300','الاقتصاد','Economics'],
-['340','300','القانون','Law'],
-['350','300','الإدارة العامة والعلوم العسكرية','Public administration & military science'],
-['360','300','المشكلات والخدمات الاجتماعية','Social problems & services'],
-['370','300','التربية والتعليم','Education'],
-['380','300','التجارة والاتصالات والنقل','Commerce, communications & transportation'],
-['390','300','العادات والتقاليد والفولكلور','Customs, etiquette & folklore'],
-['410','400','علم اللغة','Linguistics'],
-['420','400','اللغة الإنجليزية','English'],
-['430','400','اللغة الألمانية','German'],
-['440','400','اللغة الفرنسية','French'],
-['450','400','اللغة الإيطالية والرومانية','Italian, Romanian & related'],
-['460','400','الإسبانية والبرتغالية','Spanish & Portuguese'],
-['470','400','اللغة اللاتينية','Latin'],
-['480','400','اللغة اليونانية','Classical & modern Greek'],
-['490','400','لغات أخرى','Other languages'],
-['492','490','اللغات السامية (ومنها العربية)','Semitic languages (incl. Arabic)'],
-['492.7','492','اللغة العربية','Arabic language'],
-['510','500','الرياضيات','Mathematics'],
-['520','500','الفلك','Astronomy'],
-['530','500','الفيزياء','Physics'],
-['540','500','الكيمياء','Chemistry'],
-['550','500','علوم الأرض والجيولوجيا','Earth sciences & geology'],
-['560','500','الحفريات والحياة القديمة','Fossils & prehistoric life'],
-['570','500','علوم الحياة (الأحياء)','Biology'],
-['580','500','النباتات','Plants (Botany)'],
-['590','500','الحيوانات','Animals (Zoology)'],
-['610','600','الطب والصحة','Medicine & health'],
-['620','600','الهندسة','Engineering'],
-['630','600','الزراعة','Agriculture'],
-['640','600','الاقتصاد المنزلي وتدبير الأسرة','Home & family management'],
-['650','600','الإدارة والعلاقات العامة','Management & public relations'],
-['660','600','الهندسة الكيميائية','Chemical engineering'],
-['670','600','الصناعات التحويلية','Manufacturing'],
-['680','600','الصناعات المتخصصة','Manufacture for specific uses'],
-['690','600','البناء والتشييد','Building & construction'],
-['710','700','تنسيق المواقع والتخطيط العمراني','Landscaping & area planning'],
-['720','700','العمارة','Architecture'],
-['730','700','النحت والخزف والمعادن','Sculpture, ceramics & metalwork'],
-['740','700','الرسم والفنون الزخرفية','Drawing & decorative arts'],
-['750','700','التصوير الزيتي','Painting'],
-['760','700','الفنون الجرافيكية','Graphic arts'],
-['770','700','التصوير الفوتوغرافي وفن الحاسب','Photography & computer art'],
-['780','700','الموسيقى','Music'],
-['790','700','الرياضة والألعاب والترفيه','Sports, games & entertainment'],
-['810','800','الأدب الأمريكي بالإنجليزية','American literature in English'],
-['820','800','الأدب الإنجليزي','English literature'],
-['830','800','الأدب الألماني','German literature'],
-['840','800','الأدب الفرنسي','French literature'],
-['850','800','الأدب الإيطالي والروماني','Italian & Romanian literature'],
-['860','800','الأدب الإسباني والبرتغالي','Spanish & Portuguese literature'],
-['870','800','الأدب اللاتيني','Latin literature'],
-['880','800','الأدب اليوناني','Greek literature'],
-['890','800','آداب لغات أخرى','Other literatures'],
-['892','890','الآداب السامية (ومنها الأدب العربي)','Semitic literatures (incl. Arabic)'],
-['892.7','892','الأدب العربي','Arabic literature'],
-['910','900','الجغرافيا وأدب الرحلات','Geography & travel'],
-['920','900','السير والتراجم','Biography & genealogy'],
-['930','900','تاريخ العالم القديم','History of the ancient world'],
-['940','900','تاريخ أوروبا','History of Europe'],
-['950','900','تاريخ آسيا','History of Asia'],
-['960','900','تاريخ أفريقيا','History of Africa'],
-['962','960','تاريخ مصر','History of Egypt'],
-['970','900','تاريخ أمريكا الشمالية','History of North America'],
-['980','900','تاريخ أمريكا الجنوبية','History of South America'],
-['990','900','تاريخ مناطق أخرى','History of other areas']
+['900','','التاريخ والتراجم والجغرافيا','History, biography & geography']
 ];
 const OLDCAT={'أدب وروايات':'892','تراث':'892','علوم إسلامية':'297','علوم':'500','حاسب وتقنية':'004','تاريخ وجغرافيا':'900','شعر':'892','قصص أطفال':'800','مراجع وقواميس':'030','تنمية ذاتية':'150'};
 
 /* ---------- البيانات ---------- */
 const defaults=()=>({
   books:[],members:[],loans:[],sections:[],logs:[],inventories:[],staff:[],folders:[],deleted:[],settingsU:0,
-  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:30,adminPin:'',adminRec:''},
+  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat El Maadi American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:183,newMig:1,adminName:'',adminPic:'',adminPin:'',adminRec:''},
   meta:{lastBackup:null,nextId:1}
 });
 function mergeSettings(o){const d=defaults().settings;o=o||{};return{...d,...o,student:{...d.student,...o.student},teacher:{...d.teacher,...o.teacher}}}
@@ -688,6 +712,8 @@ function migrate(){
   });
   ['sections','logs','inventories','staff','folders'].forEach(c=>{db[c]=db[c]||[];db[c].forEach(r=>{if(!r.u)r.u=now})});
   db.deleted=db.deleted||[];db.settingsU=db.settingsU||0;
+  if(db.settings.schoolEn==='Manarat American School'){db.settings.schoolEn='Manarat El Maadi American School'}
+  if(db.settings.school==='مدرسة المنارة المعادي الأمريكية'&&!db.settingsU)db.settings.school='مدرسة المنارة الأمريكية'
   if(db.settings.school==='مكتبة المدرسة'&&!db.settingsU){db.settings.school=defaults().settings.school;db.settings.schoolEn=defaults().settings.schoolEn}
   db.books.forEach(b=>{
     if(b.publisher===undefined)b.publisher='';
@@ -701,15 +727,19 @@ function migrate(){
     if(b.dewey===undefined)b.dewey=OLDCAT[b.category]||'';
     if(b.added===undefined)b.added=b.cts>1e12?iso(new Date(b.cts)):'';
   });
+  if(!db.settings.newMig){db.settings.newMig=1;if((+db.settings.newDays||30)===30)db.settings.newDays=183}
   seedSections();
 }
 function seedSections(){
   const have=new Set(db.sections.map(s=>s.id));
+  db.sections=db.sections.filter(s=>!(s.builtin&&s.parent));
   DEWEY.forEach(([code,parent,ar,en])=>{
-    const id='dw'+code;
+    const id='dw'+code;const ex=db.sections.find(s=>s.id===id);if(ex){ex.ar=ar;ex.en=en}
     if(have.has(id)||db.deleted.some(x=>x.col==='sections'&&x.id===id))return;
     db.sections.push({id,code,parent,ar,en,u:1,cts:1,builtin:true});
   });
+  const codes=new Set(db.sections.map(s=>s.code));
+  db.sections.forEach(s=>{if(s.parent&&!codes.has(s.parent)){const m=/^(\d)/.exec(s.code);s.parent=m?m[1]+'00':''}});
 }
 let saveWarned=false;
 function save(){
@@ -738,13 +768,17 @@ let SESS=null;
 const lockOn=()=>!!db.settings.adminPin;
 function loadSess(){try{SESS=JSON.parse(lget('lib_sess','null'))}catch(e){SESS=null}}
 function setSess(o){SESS=o;lset('lib_sess',o?JSON.stringify(o):'')}
+const adminDisp=()=>db.settings.adminName||lget('lib_admin','')||t('admin');
 function me(){
-  if(!lockOn())return{r:'admin',name:lget('lib_admin','')||t('admin')};
-  if(SESS&&SESS.r==='admin')return{r:'admin',name:lget('lib_admin','')||t('admin')};
-  if(SESS&&SESS.r==='staff'){const s=byId(db.staff,SESS.id);if(s)return{r:'staff',id:s.id,name:s.name}}
-  return null;
+  if(!lockOn())return{r:'admin',name:adminDisp(),pic:db.settings.adminPic};
+  if(SESS&&SESS.r==='admin')return{r:'admin',name:adminDisp(),pic:db.settings.adminPic};
+  if(SESS&&SESS.r==='staff'){const s=byId(db.staff,SESS.id);if(s)return{r:'staff',id:s.id,name:s.name,pic:''}}
+  return{r:'guest',name:t('guest'),pic:''};
 }
-const isAdmin=()=>{const m=me();return !!m&&m.r==='admin'};
+const isStaff=()=>me().r==='staff';
+const isGuest=()=>me().r==='guest';
+const isUser=()=>!isGuest();
+const isAdmin=()=>me().r==='admin';
 const meName=()=>{const m=me();return m?m.name:''};
 async function hashPin(p){
   const s='lib|'+String(p).trim();
@@ -807,8 +841,8 @@ const codePrefix=lang=>lang==='ar'?'AR-':'FO-';
 const titleKey=b=>norm(b.title)+'|'+norm(b.author);
 function titleStats(){const m={};db.books.forEach(b=>{const k=titleKey(b),e=m[k]||(m[k]={n:0,av:0});e.n+=(+b.copies||1);e.av+=avail(b)});return m}
 const loanTitle=l=>{const b=bookOf(l);return b?b.title:(l.tmpTitle||t('quick_untitled'))};
-function doBorrow(m,b,due,note){
-  const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out:today(),due,returned:null,note:note||'',by:meName()};
+function doBorrow(m,b,due,note,out){
+  const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out:out||today(),due,returned:null,note:note||'',by:meName()};
   db.loans.push(l);addLog('borrow',`${m.name} ← ${b.title}`,b.gen||b.code);save();return l;
 }
 function doQuick(m,pic,tmpTitle,due,note){
@@ -894,10 +928,30 @@ function waLink(m,l){
   return'https://wa.me/'+p+'?text='+encodeURIComponent(t('wa_msg',schoolName(),loanTitle(l),fmt(l.due)));
 }
 
+/* ملخص الكتاب من Google Books (يحتاج إنترنت) */
+async function fetchSummary(title,author,lang){
+  const q=encodeURIComponent('intitle:'+title+(author?' inauthor:'+author:''));
+  const lr=lang==='ar'?'&langRestrict=ar':lang==='en'?'&langRestrict=en':lang==='fr'?'&langRestrict=fr':lang==='de'?'&langRestrict=de':'';
+  const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+q+lr+'&maxResults=5&printType=books');
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();
+  for(const it of (j.items||[])){
+    const d=it.volumeInfo&&it.volumeInfo.description;
+    if(d){const x=d.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(x.length>20)return x.slice(0,700)}
+  }
+  return '';
+}
+function bookSummary(b){
+  if(b.summary)return b.summary;
+  const k=titleKey(b),o=db.books.find(x=>x.summary&&titleKey(x)===k);return o?o.summary:'';
+}
+
 /* ============================================================
    عناصر الواجهة: الأيقونات، النوافذ، الرسوم
    ============================================================ */
 const ICON={
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -926,6 +980,11 @@ const ICON={
   camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
   lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/>',
+  chevl:'<path d="M15 18l-6-6 6-6"/>',
+  chevr:'<path d="M9 18l6-6-6-6"/>',
+  x:'<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>'
 };
 const ico=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]||''}</svg>`;
@@ -984,7 +1043,7 @@ function spark(vals,color){
 function imageToDataURL(file,max=256){
   return new Promise((res,rej)=>{
     const img=new Image(),url=URL.createObjectURL(file);
-    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    img.onload=()=>{const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.min(1,max/Math.max(iw,ih)),c=document.createElement('canvas');
       c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/png'))};
     img.onerror=()=>rej(new Error('bad image'));img.src=url;
   });
@@ -1007,10 +1066,17 @@ function ask(o){
 }
 
 /* ---------- الصور: ضغط، كاميرا، مربع اختيار ---------- */
-function loadImg(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('bad image'))};img.src=url})}
+function loadImg(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);res(img)};
+    img.onerror=async()=>{URL.revokeObjectURL(url);try{if(window.createImageBitmap){const bm=await createImageBitmap(file);return res(bm)}}catch(e){}rej(new Error((file.type||file.name.split('.').pop()||'?')+' — '+t('img_bad')))};
+    img.src=url;
+  });
+}
 async function fileToJpeg(file,max=300,q=.78){
-  const img=await loadImg(file),k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  const img=await loadImg(file),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.min(1,max/Math.max(iw,ih)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(iw*k));c.height=Math.max(1,Math.round(ih*k));
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   return c.toDataURL('image/jpeg',q);
 }
@@ -1044,6 +1110,28 @@ const avatar=(m,sz=38)=>{const src=picSrc(m.pic);return src?`<span class="avi" s
 const coverThumb=(b,sz=40)=>{const src=picSrc(b.pic);return src?`<img class="cvr" src="${src}" style="width:${sz}px;height:${Math.round(sz*1.35)}px" data-act="show-img" data-id="${b.pic}" alt="">`:`<span class="cvr ph" style="width:${sz}px;height:${Math.round(sz*1.35)}px">${ico('book',Math.round(sz*.5))}</span>`};
 function showImg(src,name){
   modal(`<h3>${esc(name||'')}</h3><div style="text-align:center"><img src="${src}" style="max-width:100%;max-height:70vh;border-radius:12px" alt=""></div><div class="foot"><a class="btn alt" href="${src}" download="${esc((name||'image').replace(/[\\/:*?"<>|]/g,'_'))}.jpg">${esc(t('download'))}</a><button class="btn alt" data-act="close-modal">${esc(t('close'))}</button></div>`,null,true);
+}
+
+/* ---------- اقتراحات فورية أثناء الكتابة ---------- */
+function suggest(inp,source,onPick){
+  if(!inp||inp._sg)return;inp._sg=1;
+  const wrap=document.createElement('div');wrap.className='sgwrap';inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const dd=document.createElement('div');dd.className='sgdrop';dd.hidden=true;wrap.appendChild(dd);
+  let items=[],cur=-1;
+  const close=()=>{dd.hidden=true;cur=-1};
+  const hi=()=>dd.querySelectorAll('.sgi').forEach((e,i)=>e.classList.toggle('on',i===cur));
+  const show=()=>{items=inp.value.trim()?(source(inp.value)||[]):[];if(!items.length){close();return}dd.innerHTML=items.map((it,i)=>`<div class="sgi" data-i="${i}">${it.html}</div>`).join('');dd.hidden=false;cur=-1};
+  const pick=i=>{const it=items[i];if(!it)return;inp.value=it.value;close();onPick&&onPick(it)};
+  inp.addEventListener('input',show);inp.addEventListener('focus',show);
+  inp.addEventListener('keydown',e=>{
+    if(dd.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();cur=Math.min(items.length-1,cur+1);hi()}
+    else if(e.key==='ArrowUp'){e.preventDefault();cur=Math.max(0,cur-1);hi()}
+    else if(e.key==='Enter'&&cur>=0){e.preventDefault();e.stopImmediatePropagation();pick(cur)}
+    else if(e.key==='Escape'){close()}
+  },true);
+  dd.addEventListener('mousedown',e=>{const el=e.target.closest('.sgi');if(el){e.preventDefault();pick(+el.dataset.i)}});
+  inp.addEventListener('blur',()=>setTimeout(close,120));
 }
 
 const XL=(()=>{
@@ -1339,7 +1427,7 @@ function paintStatus(){
   else if(!navigator.onLine)t='⚠ بدون إنترنت — ستتم المزامنة لاحقًا';
   else if(sc.lastSync){t='✔ تمت المزامنة '+new Date(sc.lastSync).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});c='ok'}
   else t='☁ في انتظار المزامنة';
-  if(b){b.textContent=t;b.className='sync-state '+c}
+  if(b){b.hidden=!isAdmin();b.textContent=t;b.className='sync-state '+c}
   const m=$('#syncMsg');
   if(m)m.textContent=syncStatus.s==='err'?'⚠ '+syncStatus.msg:(sc.lastSync?'آخر مزامنة: '+new Date(sc.lastSync).toLocaleString('ar-EG'):'لم تتم مزامنة بعد');
 }
@@ -1396,8 +1484,8 @@ function registerSW(){
    الصفحات
    ============================================================ */
 const V={};
-const state={view:'dashboard',bookQ:'',bookSec:'',bookKind:'',bookLang:'',bt:'',ba:'',bg:'',bn:'',bookLimit:150,folder:null,memQ:'',memType:'',loanQ:'',loanTab:'out',calY:null,calM:null,open:new Set()};
-const NAVI=[['dashboard','nav_dashboard','home','g1'],['books','nav_books','book','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['activities','nav_activities','camera','g3'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
+const state={view:'dashboard',bookQ:'',bookSec:'',bookKind:'',bookLang:'',bt:'',ba:'',bg:'',bn:'',bookLimit:150,folder:null,memQ:'',memType:'طالب',loanQ:'',loanTab:'out',calY:null,calM:null,open:new Set()};
+const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['books','nav_books','book','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
 const sumCopies=()=>db.books.reduce((a,b)=>a+(+b.copies||0),0);
 const sumDamaged=()=>db.books.reduce((a,b)=>a+(+b.damaged||0),0);
 const outNow=()=>db.loans.filter(isOut).length;
@@ -1406,7 +1494,76 @@ const dayShort=d=>new Date(d+'T00:00:00').toLocaleDateString(isAr()?'ar-EG':'en-
 const statBox=(go,ic,g,label,val,sub,color,vals)=>`<div class="stat" data-go="${go}"><div class="row"><div class="ic ${g}">${ico(ic,26)}</div><div><small>${esc(label)}</small><strong style="--c:${color}">${num(val)}</strong><em>${esc(sub)}</em></div></div>${spark(vals,color)}</div>`;
 
 /* ---------- لوحة التحكم ---------- */
+const CLS_COLORS=['#3b5bdb','#7048e8','#e8830c','#2f9e44','#0c8599','#d6336c','#f59f00','#e03131','#1098ad','#5f3dc4'];
+
+function topBooks(n){
+  const m={};
+  db.loans.forEach(l=>{const b=db.books.find(x=>x.id===l.bookId);if(!b)return;const k=titleKey(b),e=m[k]||(m[k]={n:0,b});e.n++;if(!e.b.pic&&b.pic)e.b=b});
+  return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,n);
+}
+function topBooksHTML(){
+  const L=topBooks(5);
+  return`<div class="card topb"><h2>⭐ ${esc(t('top_books_h'))}</h2>${L.length?`<ul class="rank">${L.map((e,i)=>`<li><span class="n">${i+1}</span>${coverThumb(e.b,44)}<span class="tx"><b>${esc(e.b.title)}</b><small>${esc(e.b.author||'')}</small></span><span class="c">${e.n} <small>${esc(t('times'))}</small></span></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>`;
+}
+function newBooksHTML(){
+  const seen=new Set(),L=[];
+  db.books.filter(isNewBook).sort((a,b)=>String(b.added||'').localeCompare(String(a.added||''))).forEach(b=>{const k=titleKey(b);if(!seen.has(k)){seen.add(k);L.push(b)}});
+  return`<div class="panel"><h2>🆕 ${esc(t('k_new'))} <small class="hint">(${esc(lastN(db.settings.newDays))})</small></h2>${L.length?`<div class="newb">${L.slice(0,12).map(b=>`<div class="nb">${coverThumb(b,70)}<b>${esc(b.title)}</b><small>${esc(b.author||'')}</small></div>`).join('')}</div>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>`;
+}
+function searchHero(){
+  return`<div class="hero"><div class="hero-t"><span class="hero-ic">${ico('search',30)}</span><div><b>${esc(t('hero_h'))}</b><small>${esc(t('hero_s'))}</small></div></div>
+  <form class="hero-f" id="heroF" autocomplete="off"><div class="hero-in"><input type="search" id="hs" placeholder="${esc(t('hero_ph'))}"></div><button class="btn big hbtn" type="submit">${ico('search',18)} ${esc(t('hero_btn'))}</button>${isUser()?`<button class="btn big hcam" type="button" data-act="quick-new">${ico('camera',18)} ${esc(t('quick_btn'))}</button>`:''}</form></div>`;
+}
+function heroInit(){
+  const f=$('#heroF');if(!f)return;
+  const go2=q=>{state.bookQ=q;state.bookSec=state.bookKind=state.bookLang=state.bt=state.ba=state.bg=state.bn='';state.bookLimit=150;go('books')};
+  f.onsubmit=e=>{e.preventDefault();go2($('#hs').value)};
+  suggest($('#hs'),bookSuggest,it=>go2(it.value));
+}
+function bookSuggest(q){
+  const n=norm(latin(q));if(!n)return[];
+  const sc=b=>{const g=norm(latin(b.gen||'')),c=norm(b.code),ti=norm(b.title);
+    if(g===n||c===n)return 0;if(g.startsWith(n)||c.startsWith(n))return 1;if(ti.startsWith(n))return 2;
+    if(ti.split(' ').some(w=>w.startsWith(n)))return 3;if(ti.includes(n))return 4;if(norm(b.author).includes(n))return 5;if(g.includes(n))return 6;return 9};
+  return db.books.map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||((avail(a[1])>0?0:1)-(avail(b[1])>0?0:1))).slice(0,8).map(([_,b])=>{
+    const a=avail(b);
+    return{value:b.gen||b.code,html:`${coverThumb(b,30)}<span class="sgt"><b>${esc(b.title)}</b><small>${esc(b.gen||b.code)}${b.author?' • '+esc(b.author):''}</small></span><span class="pill ${a>0?'p-green':'p-amber'}">${esc(a>0?t('available'):t('borrowed'))}</span>`};
+  });
+}
+function memberSuggest(q){
+  const n=norm(latin(q));if(!n)return[];
+  return db.members.filter(m=>norm([m.code,m.name,m.grade].join(' ')).includes(n)).sort((a,b)=>(norm(a.name).startsWith(n)?0:1)-(norm(b.name).startsWith(n)?0:1)).slice(0,8).map(m=>({value:m.code,html:`${avatar(m,32)}<span class="sgt"><b>${esc(m.name)}</b><small>${esc(m.code)}${m.grade?' • '+esc(m.grade):''}</small></span><span class="pill ${m.type==='مدرس'?'p-amber':'p-blue'}">${esc(typeLabel(m.type))}</span>`}));
+}
+/* عرض صور الأنشطة المتحرك */
+const slidePhotos=()=>Object.values(IMGS).filter(x=>x.kind==='act'&&byId(db.folders,x.folder)).sort((a,b)=>(b.cts||0)-(a.cts||0)).slice(0,24);
+function slideHTML(){
+  const ps=slidePhotos();if(!ps.length)return'';
+  return`<div class="panel slide" id="slide"><h2>${ico('camera',20)} ${esc(t('act_h'))}<button class="more" data-go="activities">${esc(t('view_all'))}</button></h2>
+  <div class="sl-stage"><button class="sl-nav l" data-act="slide-l" aria-label="prev">${ico('chevl',22)}</button><img id="slImg" src="${ps[0].data}" data-act="slide-open" alt=""><button class="sl-nav r" data-act="slide-r" aria-label="next">${ico('chevr',22)}</button><div class="sl-cap" id="slCap"></div></div>
+  <div class="sl-dots" id="slDots">${ps.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
+}
+let slideIdx=0;
+function slideShow(i){
+  const ps=slidePhotos();if(!ps.length||!$('#slImg'))return;
+  slideIdx=(i+ps.length)%ps.length;const p=ps[slideIdx],f=byId(db.folders,p.folder);
+  const im=$('#slImg');im.classList.add('fade');setTimeout(()=>{im.src=p.data;im.classList.remove('fade')},160);
+  $('#slCap').textContent=f?f.name:'';$('#slDots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===slideIdx));
+}
+function slideInit(){
+  clearInterval(window._slT);slideIdx=0;if(!$('#slide'))return;
+  const ps=slidePhotos(),f=byId(db.folders,ps[0].folder);$('#slCap').textContent=f?f.name:'';
+  window._slT=setInterval(()=>{if(!$('#slide')){clearInterval(window._slT);return}slideShow(slideIdx+1)},4500);
+}
+function bestReader(){
+  const ym=today().slice(0,7),mk=a=>{const r={};a.forEach(l=>r[l.memberId]=(r[l.memberId]||0)+1);return Object.entries(r).sort((x,y)=>y[1]-x[1]).map(([id,n])=>[byId(db.members,id),n]).filter(x=>x[0])};
+  const m=mk(db.loans.filter(l=>l.out.startsWith(ym)));return m.length?{list:m,month:true}:{list:mk(db.loans),month:false};
+}
+function albumsStrip(){
+  const fs=db.folders.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
+  return fs.length?`<div class="panel"><h2>${ico('folder',20)} ${esc(t('albums_h'))}<button class="more" data-go="activities">${esc(t('view_all'))}</button></h2><div class="albums sm">${fs.map(albumCard).join('')}</div></div>`:'';
+}
 V.dashboard=function(){
+  if(isGuest())return guestDash();
   const td=today(),ym=td.slice(0,7),copies=sumCopies(),dmg=sumDamaged(),out=outNow(),late=db.loans.filter(isLate).length,av=Math.max(0,copies-dmg-out);
   const d7=lastDays(7);
   const sBooks=d7.map(d=>db.books.filter(b=>b.added&&b.added<=d).length);
@@ -1417,16 +1574,18 @@ V.dashboard=function(){
   const langs={ar:0,en:0,fr:0,de:0,other:0};db.books.forEach(b=>{const k=langs[b.lang]!==undefined?b.lang:'other';langs[k]+=(+b.copies||1)});
   const nov=db.books.filter(b=>kindOf(b)==='novel'),sto=db.books.filter(b=>kindOf(b)==='story'),nw=db.books.filter(isNewBook),tcount=a=>new Set(a.map(titleKey)).size;
   const mini=(k,lb,v,sub,c)=>`<div class="sum click" style="--c:${c}" data-act="kf" data-id="${k}"><small>${esc(lb)}</small><strong>${num(v)}</strong><em>${esc(sub)}</em></div>`;
-  const ad=isAdmin();
-  const rd={};db.loans.filter(l=>l.out.startsWith(ym)).forEach(l=>rd[l.memberId]=(rd[l.memberId]||0)+1);
-  const readers=Object.entries(rd).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>[byId(db.members,id),n]).filter(x=>x[0]);
+  const ad=isAdmin(),br=bestReader(),readers=br.list.slice(0,3);
   const nots=notifList().slice(0,4);
-  const lastB=db.meta.lastBackup,needB=isAdmin()&&(db.books.length||db.members.length)&&(!lastB||diffDays(lastB,td)>=7);
-  const quick=[['userplus','g1','q_add_member','member-new'],['swap','g4','q_borrow','go:checkout'],['activity','g3','q_return','go:loans'],['plus','g1','q_add_book','book-new'],['upload','g5','q_import','import-xlsx'],['chart','g2','nav_reports','go:reports'],['cloud','g6','q_backup','backup'],['camera','g3','nav_activities','go:activities']].filter(q=>ad||!['book-new','import-xlsx','backup'].includes(q[3]));
+  const lastB=db.meta.lastBackup,needB=ad&&(db.books.length||db.members.length)&&(!lastB||diffDays(lastB,td)>=7);
+  const st=secStats(),tops=childrenOf(''),uncls=db.books.filter(b=>!resolveSec(b.dewey)).length;
+  const classes=tops.map((s,i)=>{const e=st[s.code]||{titles:0,copies:0};return`<button class="cls" style="--c:${CLS_COLORS[i%10]}" data-act="kf-sec" data-id="${s.code}"><span class="cn">${esc(s.code)}</span><b>${esc(secName(s))}</b><strong>${num(e.copies)}</strong><small>${esc(t('n_titles',e.titles))}</small></button>`}).join('')+(uncls?`<button class="cls" style="--c:#868e96" data-act="kf-sec" data-id="none"><span class="cn">—</span><b>${esc(t('no_section'))}</b><strong>${num(uncls)}</strong><small>&nbsp;</small></button>`:'');
+  const staffOK=['go:checkout','go:loans','quick-new','go:activities'];
+  const quick=[['swap','g4','q_borrow','go:checkout'],['activity','g3','q_return','go:loans'],['plus','g1','q_add_book','book-new'],['userplus','g1','q_add_member','member-new'],['upload','g5','q_import','import-xlsx'],['chart','g2','nav_reports','go:reports'],['cloud','g6','q_backup','backup']].filter(q=>ad||staffOK.includes(q[3]));
   $('#main').innerHTML=`
   ${needB?`<div class="alert"><span>⚠️ ${esc(lastB?t('backup_old',fmt(lastB)):t('backup_none'))}</span><button class="btn warn sm" data-act="backup">${esc(t('backup_now'))}</button></div>`:''}
   ${ad&&!lockOn()?`<div class="alert"><span>🔒 ${esc(t('pin_warn'))}</span><button class="btn warn sm" data-act="pin-set">${esc(t('pin_set'))}</button></div>`:''}
   ${ad&&!db.books.length?`<div class="alert"><span>📥 ${esc(t('start_hint'))}</span><button class="btn warn sm" data-act="import-xlsx">${esc(t('import_excel'))}</button></div>`:''}
+  ${searchHero()}
   <div class="dash"><div class="dash-main">
     <div class="stats">
       ${statBox('books','book','g1',t('st_total'),copies,t('st_total_s'),'#3b5bdb',sBooks)}
@@ -1434,14 +1593,7 @@ V.dashboard=function(){
       ${statBox('loans','swap','g3',t('st_borrowed'),out,t('st_borrowed_s'),'#9c36b5',sOut)}
       ${statBox('overdue','clock','g4',t('st_overdue'),late,t('st_overdue_s'),'#e03131',sLate)}
     </div>
-    <div class="sumrow">${mini('novel',t('k_novel'),nov.length,t('n_titles',tcount(nov)),'#7048e8')}${mini('story',t('k_story'),sto.length,t('n_titles',tcount(sto)),'#e8830c')}${mini('new',t('k_new'),nw.length,t('last_n_days',db.settings.newDays||30),'#2f9e44')}${mini('dmg',t('damaged'),dmg,' ','#e03131')}</div>
-    <div class="banner"><h2>${esc(t('banner_h'))}</h2><p>${esc(t('banner_p'))}</p>
-      <div class="tiles">
-        <button class="tile" data-go="checkout"><span class="ic g2">${ico('swap',28)}</span>${esc(t('tile_borrow'))}</button>
-        <button class="tile" data-go="loans"><span class="ic g3">${ico('activity',28)}</span>${esc(t('tile_return'))}</button>
-        <button class="tile" data-act="focus-search"><span class="ic g1">${ico('search',28)}</span>${esc(t('tile_search'))}</button>
-        <button class="tile" data-act="book-new"><span class="ic g5">${ico('plus',28)}</span>${esc(t('tile_add'))}</button>
-      </div></div>
+    <div class="sumrow">${mini('novel',t('k_novel'),nov.length,t('n_titles',tcount(nov)),'#7048e8')}${mini('story',t('k_story'),sto.length,t('n_titles',tcount(sto)),'#e8830c')}${mini('new',t('k_new'),nw.length,lastN(db.settings.newDays),'#2f9e44')}${mini('dmg',t('damaged'),dmg,' ','#e03131')}</div>
     <div class="panel"><div class="charts">
       <div class="chartc"><h3>${esc(t('ov_h'))}</h3><p>${esc(t('ov_s'))}</p><div class="donut-wrap">${donut([{v:mOut,c:'#7048e8'},{v:mRet,c:'#2f9e44'},{v:mNew,c:'#3b5bdb'},{v:late,c:'#e03131'}],num(mOut+mRet+mNew+late),t('ov_total'))}
         <div class="legend"><div><i style="background:#7048e8"></i>${esc(t('ov_borrowed'))}<b>${mOut}</b></div><div><i style="background:#2f9e44"></i>${esc(t('ov_returned'))}<b>${mRet}</b></div><div><i style="background:#3b5bdb"></i>${esc(t('ov_new'))}<b>${mNew}</b></div><div><i style="background:#e03131"></i>${esc(t('ov_overdue'))}<b>${late}</b></div></div></div></div>
@@ -1449,15 +1601,27 @@ V.dashboard=function(){
         <div class="legend"><div><i style="background:#f59f00"></i>${esc(t('lang_ar'))}<b>${num(langs.ar)}</b></div><div><i style="background:#3b5bdb"></i>${esc(t('lang_en'))}<b>${num(langs.en)}</b></div><div><i style="background:#e03131"></i>${esc(t('lang_fr'))}<b>${num(langs.fr)}</b></div><div><i style="background:#2f9e44"></i>${esc(t('lang_de'))}<b>${num(langs.de)}</b></div>${langs.other?`<div><i style="background:#868e96"></i>${esc(t('lang_other'))}<b>${num(langs.other)}</b></div>`:''}</div></div></div>
       <div class="chartc"><h3>${esc(t('trend_h'))}</h3><p>${esc(t('trend_s'))}</p>${lineChart(sOut,d7.map(dayShort))}</div>
     </div></div>
-    <div class="panel"><h2>${esc(t('quick_h'))}</h2><div class="quick">${quick.map(([i,g,k,a])=>`<button ${a.startsWith('go:')?`data-go="${a.slice(3)}"`:`data-act="${a}"`}><span class="ic ${g}">${ico(i,24)}</span>${esc(t(k))}</button>`).join('')}</div></div>
+    <div class="panel"><h2>${ico('layers',20)} ${esc(t('cls_h'))}<button class="more" data-go="sections">${esc(t('view_all'))}</button></h2><div class="classes">${classes}</div></div>
+    ${slideHTML()}
   </div>
   <div class="dash-side">
-    <div class="card"><h2>🏆 ${esc(t('best_h'))} <small class="hint">(${esc(t('this_month'))})</small></h2>${readers.length?`<ul class="rank">${readers.map(([m,n],i)=>`<li><span class="n">${i+1}</span>${avatar(m,38)}<span class="tx"><b>${esc(m.name)}</b><small>${esc(m.grade)}</small></span><span class="cnt">${n}<small>${esc(t('books_w'))}</small></span></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>
-    <div class="card"><h2>🔔 ${esc(t('nav_notif'))}<button class="more" data-go="notifications">${esc(t('view_all'))}</button></h2>${nots.length?`<ul class="nlist">${nots.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',17)}</span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><span class="w">${esc(n.when)}</span></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>
+    <div class="card"><h2>🏆 ${esc(t('best_h'))} <small class="hint">(${esc(br.month?t('this_month'):t('all_time'))})</small></h2>${readers.length?`<ul class="rank">${readers.map(([m,n],i)=>`<li><span class="n">${i+1}</span>${avatar(m,38)}<span class="tx"><b>${esc(m.name)}</b><small>${esc(m.grade)}</small></span><span class="cnt">${n}<small>${esc(t('books_w'))}</small></span></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>
+    <div class="card"><h2>🔔 ${esc(t('nav_notif'))}<button class="more" data-go="notifications">${esc(t('view_all'))}</button></h2>${nots.length?`<ul class="nlist">${nots.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',15)}</span><span><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><em>${esc(n.when)}</em></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>
+    ${topBooksHTML()}
     <div class="card" id="calCard">${calendarHTML()}</div>
   </div></div>
+  <div class="quick top">${quick.map(([i,g,k,a])=>`<button ${a.startsWith('go:')?`data-go="${a.slice(3)}"`:`data-act="${a}"`}><span class="ic ${g}">${ico(i,24)}</span>${esc(t(k))}</button>`).join('')}</div>
   <div class="foot-line"><span>© ${new Date().getFullYear()} ${esc(schoolName())} — ${esc(t('app_name'))}</span><span class="live">${esc(t('synced'))}</span></div>`;
+  heroInit();slideInit();
 };
+function guestDash(){
+  const br=bestReader(),top=br.list[0];
+  $('#main').innerHTML=`${searchHero()}
+  <div class="dash"><div class="dash-main">${slideHTML()}${newBooksHTML()}${albumsStrip()}${!slidePhotos().length&&!db.folders.length?`<div class="panel"><div class="empty">${esc(t('guest_welcome'))}</div></div>`:''}</div>
+  <div class="dash-side"><div class="card best1"><h2>🏆 ${esc(t('best_h'))}</h2>${top?`<div class="b1">${avatar(top[0],110)}<b>${esc(top[0].name)}</b><small>${esc(top[0].grade)}</small></div>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>${topBooksHTML()}</div></div>`;
+  heroInit();slideInit();
+}
+
 function calendarHTML(){
   const now=new Date();if(state.calY==null){state.calY=now.getFullYear();state.calM=now.getMonth()}
   const y=state.calY,m=state.calM,first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),start=first.getDay();
@@ -1477,9 +1641,9 @@ V.books=function(){
   $('#main').innerHTML=`
   <div class="toolbar">
     <div class="grow"><input type="search" id="bq" placeholder="${esc(t('book_search_ph'))}" value="${esc(state.bookQ)}"></div>
-    <select id="bk">${KIND_OPTS.map(([v,k])=>`<option value="${v}" ${state.bookKind===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select>
+    <select id="bk">${KIND_OPTS.filter(([v])=>!isGuest()||['','novel','story','new'].includes(v)).map(([v,k])=>`<option value="${v}" ${state.bookKind===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select>
     <select id="bl"><option value="">${esc(t('all_langs'))}</option>${LANGS.map(l=>`<option value="${l}" ${state.bookLang===l?'selected':''}>${esc(langLabel(l))}</option>`).join('')}</select>
-    ${ad?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button><button class="btn alt" data-act="import-xlsx">${esc(t('import_excel'))}</button>`:''}
+    ${ad?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button><button class="btn ibtn tpl" data-act="template-books" title="${esc(t('tpl_books_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-books" title="${esc(t('import_books_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-books" title="${esc(t('export_books_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
   </div>
   <div class="toolbar adv">
     <input type="search" id="bt" placeholder="${esc(t('f_title'))}" value="${esc(state.bt)}">
@@ -1521,7 +1685,19 @@ function filterBooks(){
     return !q||norm([b.gen,b.code,b.title,b.author,b.publisher,b.dewey,b.year,b.notes].join(' ')).includes(q);
   }).sort(genSort);
 }
+function fillBooksGuest(){
+  const all=filterBooks(),list=all.slice(0,state.bookLimit||150);
+  $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_title'))}</th><th>${esc(t('f_author'))}</th><th>${esc(t('f_publisher'))}</th><th>${esc(t('f_gen'))}</th><th>${esc(t('f_special'))}</th><th>${esc(t('status'))}</th></tr></thead><tbody>${list.map(b=>{
+    const dm=(+b.damaged||0)>=(+b.copies||1),a=avail(b)>0,k=kindOf(b);
+    return`<tr><td>${coverThumb(b,34)}</td><td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title)}</button>${k?` <span class="pill ${k==='novel'?'p-purple':'p-amber'}">${esc(t(k==='novel'?'k_novel_s':'k_story_s'))}</span>`:''}${isNewBook(b)?` <span class="pill p-green">${esc(t('k_new_s'))}</span>`:''}</td><td>${esc(b.author)}</td><td>${esc(b.publisher)}</td><td><b>${esc(b.gen||'—')}</b></td><td>${esc(b.dewey||'—')}</td><td><span class="pill ${dm?'p-gray':a?'p-green':'p-amber'}">${esc(dm?t('unavailable'):a?t('available'):t('borrowed'))}</span></td></tr>`}).join('')}</tbody></table>${all.length>list.length?`<div class="hint" style="padding:8px 12px"><button class="link" data-act="books-more">${esc(t('show_more'))}</button></div>`:''}`:`<div class="empty">${esc(t('no_results'))}</div>`;
+  labelTables();
+}
+function bookInfo(id){
+  const b=byId(db.books,id);if(!b)return;const dm=(+b.damaged||0)>=(+b.copies||1),a=avail(b)>0,sc=secByCode(resolveSec(b.dewey));
+  modal(`<div class="mcard">${coverThumb(b,90)}<div class="mi"><h3 style="margin:0 0 6px">${esc(b.title)}</h3><div class="hint">${esc(b.author)}${b.publisher?' • '+esc(b.publisher):''}${b.year?' • '+esc(b.year):''}</div><div class="chips"><span class="chip">${esc(t('f_gen'))}: <b>${esc(b.gen||'—')}</b></span>${b.dewey?`<span class="chip">${esc(t('f_special'))}: <b>${esc(b.dewey)}</b></span>`:''}${sc?`<span class="chip">${esc(secName(sc))}</span>`:''}<span class="chip">${esc(langLabel(b.lang))}</span></div>${bookSummary(b)?`<div class="bsum"><b>${esc(t('f_summary'))}</b><p>${esc(bookSummary(b))}</p></div>`:''}<p style="margin:10px 0 0"><span class="pill ${dm?'p-gray':a?'p-green':'p-amber'}">${esc(dm?t('unavailable'):a?t('available'):t('borrowed'))}</span></p></div></div><div class="foot"><button class="btn alt" data-act="close-modal">${esc(t('close'))}</button></div>`,null,true);
+}
 function fillBooks(){
+  if(isGuest())return fillBooksGuest();
   const ad=isAdmin(),ts=titleStats(),all=filterBooks(),list=all.slice(0,state.bookLimit||150);
   $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_gen'))}</th><th>${esc(t('f_title'))}</th><th>${esc(t('f_author'))}</th><th>${esc(t('f_publisher'))}</th><th>${esc(t('f_special'))}</th><th>${esc(t('f_title_copies'))}</th><th>${esc(t('status'))}</th><th class="act"></th></tr></thead><tbody>${list.map(b=>{
     const [cls,lb]=bookStatus(b),tsn=ts[titleKey(b)]||{av:0,n:1},k=kindOf(b),sc=secByCode(resolveSec(b.dewey));
@@ -1533,10 +1709,10 @@ function fillBooks(){
     <td class="act">${ad?`<button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button><button class="btn alt sm" data-act="book-copy" data-id="${b.id}">${esc(t('add_copy'))}</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_books',all.length))}${all.length>list.length?` — <button class="link" data-act="books-more">${esc(t('show_more'))}</button>`:''}</div>`:`<div class="empty">${esc(db.books.length?t('no_results'):t('no_books'))}</div>`;
   labelTables();
 }
-const BOOK_FIELDS=[['title','f_title'],['author','f_author'],['publisher','f_publisher'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes']];
+const BOOK_FIELDS=[['title','f_title'],['author','f_author'],['publisher','f_publisher'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes'],['summary','f_summary']];
 function bookForm(b,pre,opts){
   const edit=!!b;opts=opts||{};
-  const d=b||{title:'',author:'',publisher:'',year:'',gen:'',dewey:'',lang:'ar',notes:'',copies:1,damaged:0,...(pre||{})};
+  const d=b||{title:'',author:'',publisher:'',year:'',gen:'',dewey:'',lang:'ar',notes:'',summary:'',copies:1,damaged:0,...(pre||{})};
   const legacy=edit&&(+b.copies||1)>1;
   const cover=edit?picSrc(b.pic):(d._cover||'');
   modal(`<h3>${esc(edit?t('edit_book'):t('new_book'))}</h3>
@@ -1550,6 +1726,7 @@ function bookForm(b,pre,opts){
     <div><label>${esc(t('f_special'))}</label><input type="text" id="f_dw" dir="ltr" list="dwl" autocomplete="off" value="${esc(d.dewey)}" placeholder="${esc(t('special_ph'))}"><datalist id="dwl">${sectionDatalist()}</datalist></div>
     <div><label>${esc(t('f_lang'))}</label><select id="f_lang">${LANGS.map(l=>`<option value="${l}" ${d.lang===l?'selected':''}>${esc(langLabel(l))}</option>`).join('')}</select></div>
     <div class="full"><label>${esc(t('f_notes'))}</label><input type="text" id="f_notes" list="notel" value="${esc(d.notes)}" placeholder="${esc(t('notes_ph'))}"><datalist id="notel"><option value="نوفل"><option value="قصة"></datalist></div>
+    <div class="full"><label>${esc(t('f_summary'))}</label><textarea id="f_summary" rows="4" placeholder="${esc(t('summary_ph'))}">${esc(d.summary||'')}</textarea><button type="button" class="btn alt sm" id="f_getsum" style="margin-top:6px">${esc(t('get_summary'))}</button></div>
     ${legacy?`<div><label>${esc(t('f_copies'))}</label><input type="number" id="f_copies" min="1" value="${b.copies}"></div><div><label>${esc(t('damaged'))}</label><input type="number" id="f_dmgn" min="0" value="${b.damaged||0}"></div>`
       :`<div class="full"><label class="chk"><input type="checkbox" id="f_dmg" ${+d.damaged?'checked':''}> ${esc(t('mark_damaged'))}</label></div>`}
     <div class="full"><label>${esc(t('f_code'))} (${esc(t('auto_code_s'))})</label><input type="text" id="f_code" readonly dir="ltr" value="${esc(edit?b.code:nextCode(codePrefix(d.lang),db.books))}"></div>
@@ -1566,7 +1743,7 @@ function bookForm(b,pre,opts){
       if(legacy){copies=Math.max(1,parseInt($('#f_copies').value)||1);dmg=Math.max(0,parseInt($('#f_dmgn').value)||0);
         if(dmg>copies)return toast(t('dmg_gt'),'err');if(copies-dmg<outCount(b.id))return toast(t('copies_lt_out',outCount(b.id)),'err')}
       else if(edit&&dmg&&outCount(b.id))return toast(t('dmg_out'),'err');
-      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,notes:$('#f_notes').value.trim(),copies,damaged:dmg};
+      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,notes:$('#f_notes').value.trim(),summary:$('#f_summary').value.trim(),copies,damaged:dmg};
       const pv=pic.get();
       if(edit){
         const diffs=[];
@@ -1580,10 +1757,17 @@ function bookForm(b,pre,opts){
       }else{
         const nb={id:uid(),u:Date.now(),cts:Date.now(),added:today(),code:nextCode(codePrefix(lang),db.books),pic:'',...rec};
         if(pv!==undefined)applyPic(nb,pv,'book');else if(d._cover)nb.pic=imgPut('book',d._cover);
-        db.books.push(nb);addLog('book-add',`${nb.title} (${nb.gen})`,nb.gen);
+        db.books.push(nb);if(!nb.summary&&navigator.onLine)setTimeout(async()=>{try{const x=bookSummary(nb)||await fetchSummary(nb.title,nb.author,nb.lang);if(x){nb.summary=x;touch(nb);save()}}catch(e){}},50);addLog('book-add',`${nb.title} (${nb.gen})`,nb.gen);
         if(opts.linkLoan){const l=byId(db.loans,opts.linkLoan);if(l){l.bookId=nb.id;touch(l)}}
       }
       save();closeModal();toast(t('saved'),'ok');render();
+    };
+    $('#f_getsum').onclick=async()=>{
+      const ti=$('#f_title').value.trim();if(!ti)return toast(t('need_title'),'err');
+      const btn=$('#f_getsum');btn.disabled=true;btn.textContent=t('sum_loading');
+      try{const x=await fetchSummary(ti,$('#f_author').value.trim(),$('#f_lang').value);if(x){$('#f_summary').value=x;toast(t('sum_ok'),'ok')}else toast(t('sum_none'),'err')}
+      catch(e){toast(t('sum_offline'),'err')}
+      btn.disabled=false;btn.textContent=t('get_summary');
     };
     bindEnter('#f_save');
   });
@@ -1648,30 +1832,29 @@ function sectionForm(s,parent){
 
 /* ---------- الأعضاء ---------- */
 V.members=function(){
-  const ad=isAdmin();
+  const ad=isAdmin(),ty=state.memType||'طالب';state.memType=ty;
+  const cnt=k=>db.members.filter(m=>m.type===k).length;
   $('#main').innerHTML=`
+  <div class="tabs"><button data-mtab="طالب" class="${ty==='طالب'?'on':''}">${esc(t('tab_students'))}<b>${cnt('طالب')}</b></button><button data-mtab="مدرس" class="${ty==='مدرس'?'on':''}">${esc(t('tab_faculty'))}<b>${cnt('مدرس')}</b></button></div>
   <div class="toolbar">
     <div class="grow"><input type="search" id="mq" placeholder="${esc(t('mem_search_ph'))}" value="${esc(state.memQ)}"></div>
-    <select id="mt"><option value="">${esc(t('all'))}</option><option value="طالب" ${state.memType==='طالب'?'selected':''}>${esc(t('student'))}</option><option value="مدرس" ${state.memType==='مدرس'?'selected':''}>${esc(t('teacher'))}</option></select>
-    <button class="btn" data-act="member-new">＋ ${esc(t('new_member'))}</button>
-    ${ad?`<button class="btn alt" data-act="import-xlsx">${esc(t('import_excel'))}</button>`:''}
+    ${ad?`<button class="btn" data-act="member-new">＋ ${esc(t('new_member'))}</button><button class="btn ibtn tpl" data-act="template-members" title="${esc(t('tpl_mem_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-members" title="${esc(t('import_mem_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-members" title="${esc(t('export_mem_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
   </div><div class="tbl"><div id="tbl"></div></div>`;
   $('#mq').oninput=e=>{state.memQ=e.target.value;fillMembers()};
-  $('#mt').onchange=e=>{state.memType=e.target.value;fillMembers()};
   fillMembers();
 };
 function fillMembers(){
   const ad=isAdmin(),q=norm(state.memQ);
-  const list=db.members.filter(m=>(!state.memType||m.type===state.memType)&&(!q||norm([m.code,m.name,m.grade,m.phone].join(' ')).includes(q))).sort(codeSort);
-  $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_code'))}</th><th>${esc(t('f_name'))}</th><th>${esc(t('f_type'))}</th><th>${esc(t('f_grade'))}</th><th>${esc(t('f_phone'))}</th><th>${esc(t('borrowed_now'))}</th><th class="act"></th></tr></thead><tbody>${list.map(m=>{const ls=memLoans(m.id),late=ls.some(isLate);return`<tr>
+  const list=db.members.filter(m=>m.type===(state.memType||'طالب')&&(!q||norm([m.code,m.name,m.grade,m.phone].join(' ')).includes(q))).sort(codeSort);
+  $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_code'))}</th><th>${esc(t('f_name'))}</th><th>${esc(t('f_grade'))}</th><th>${esc(t('f_phone'))}</th><th>${esc(t('borrowed_now'))}</th><th class="act"></th></tr></thead><tbody>${list.map(m=>{const ls=memLoans(m.id),late=ls.some(isLate);return`<tr>
     <td>${avatar(m,38)}</td><td>${esc(m.code)}</td><td><button class="link" data-act="mem-hist" data-id="${m.id}">${esc(m.name)}</button></td>
-    <td><span class="pill ${m.type==='مدرس'?'p-amber':'p-blue'}">${esc(typeLabel(m.type))}</span></td><td>${esc(m.grade)}</td><td>${esc(m.phone)}</td>
+    <td>${esc(m.grade)}</td><td>${esc(m.phone)}</td>
     <td>${ls.length?`<span class="pill ${late?'p-red':'p-green'}">${ls.length} / ${rule(m).max}${late?' • '+esc(t('late')):''}</span>`:'—'}</td>
     <td class="act"><button class="btn alt sm" data-act="mem-hist" data-id="${m.id}">${esc(t('card'))}</button>${ad?`<button class="btn alt sm" data-act="member-edit" data-id="${m.id}">${esc(t('edit'))}</button><button class="btn danger sm" data-act="member-del" data-id="${m.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_members',list.length))}</div>`:`<div class="empty">${esc(db.members.length?t('no_results'):t('no_members'))}</div>`;
   labelTables();
 }
 function memberForm(m){
-  const edit=!!m;m=m||{code:'',name:'',type:'طالب',grade:'',phone:'',pic:''};
+  const edit=!!m;m=m||{code:'',name:'',type:state.memType||'طالب',grade:'',phone:'',pic:''};
   modal(`<h3>${esc(edit?t('edit_member'):t('new_member'))}</h3>
   <div class="form-grid">
     <div class="full"><label>${esc(t('f_photo'))}</label>${picBoxHTML('pb_mem',picSrc(m.pic))}</div>
@@ -1711,50 +1894,54 @@ V.checkout=function(){
   $('#main').innerHTML=`<p class="hint" style="margin:6px 0 14px">${esc(t('borrow_hint'))}</p>
   <div class="two">
     <div class="panel"><div class="step"><i>1</i>${esc(t('step_member'))}</div>
-      <input type="text" id="c_mem" list="memlist" placeholder="${esc(t('member_ph'))}" autocomplete="off">
-      <datalist id="memlist">${db.members.map(m=>`<option value="${esc(m.code)} — ${esc(m.name)}">`).join('')}</datalist>
+      <input type="text" id="c_mem" placeholder="${esc(t('member_ph'))}" autocomplete="off">
       <div class="info" id="c_memInfo"></div></div>
-    <div class="panel"><div class="step"><i>2</i>${esc(t('step_book'))}</div>
-      <input type="text" id="c_book" list="booklist" placeholder="${esc(t('book_ph'))}" autocomplete="off">
-      <datalist id="booklist">${db.books.map(b=>`<option value="${esc(b.gen||b.code)} — ${esc(b.title)}">`).join('')}</datalist>
+    <div class="panel"><div class="step"><i>2</i>${esc(t('step_book'))}<button class="btn hcam sm" data-act="quick-new" style="margin-inline-start:auto">${ico('camera',16)} ${esc(t('quick_btn'))}</button></div>
+      <input type="text" id="c_book" placeholder="${esc(t('book_ph'))}" autocomplete="off">
       <div class="info" id="c_bookInfo"></div></div>
   </div>
   <div class="panel"><div class="step"><i>3</i>${esc(t('step_confirm'))}</div>
-    <div class="form-grid" style="max-width:760px;align-items:end">
+    <div class="form-grid" style="max-width:860px;align-items:end">
+      <div><label>${esc(t('borrow_date'))}</label><input type="date" id="c_out" max="${today()}" value="${today()}"></div>
       <div><label>${esc(t('due_date'))}</label><input type="date" id="c_due"></div>
-      <div><label>${esc(t('loan_note'))}</label><input type="text" id="c_note" placeholder="${esc(t('loan_note_ph'))}"></div>
+      <div class="full"><label>${esc(t('loan_note'))}</label><input type="text" id="c_note" placeholder="${esc(t('loan_note_ph'))}"></div>
       <div class="full"><button class="btn big" id="c_go" style="width:100%">${esc(t('record_borrow'))}</button></div>
-    </div></div>
-  <div class="panel quickp"><div class="qrow"><div><b>📷 ${esc(t('quick_h'))}</b><p class="hint" style="margin:4px 0 0">${esc(t('quick_p'))}</p></div><button class="btn alt" data-act="quick-new">${ico('camera',17)} ${esc(t('quick_btn'))}</button></div></div>`;
-  const mem=$('#c_mem'),book=$('#c_book'),due=$('#c_due');
+    </div></div>`;
+  const mem=$('#c_mem'),book=$('#c_book'),due=$('#c_due'),outd=$('#c_out');
   let touched=false;due.oninput=()=>touched=true;
+  const days=()=>{const m=findMember(mem.value);return m?rule(m).days:(+db.settings.student.days||7)};
+  const setDue=()=>{if(!touched)due.value=addDays(outd.value||today(),days())};
+  outd.oninput=setDue;
   function upd(){
     const m=findMember(mem.value),b=findBook(book.value),mi=$('#c_memInfo'),bi=$('#c_bookInfo');mi.className='info';bi.className='info';
     if(!mem.value.trim())mi.textContent=t('no_member_chosen');
     else if(!m){mi.className='info bad';mi.textContent=t('member_nf')}
     else{const r=rule(m),ls=memLoans(m.id),late=ls.filter(isLate).length;
       mi.innerHTML=`<div class="row"><span class="rowl">${avatar(m,44)}<b>${esc(m.name)}</b></span><span class="pill ${m.type==='مدرس'?'p-amber':'p-blue'}">${esc(typeLabel(m.type))}</span></div><div>${esc(m.grade)} • ${esc(t('borrowed_now'))} ${ls.length}/${r.max} • ${esc(t('loan_period'))} ${r.days} ${esc(t('days'))}${late?` • <b>${esc(t('has_late',late))}</b>`:''}</div>`;
-      if(late||ls.length>=r.max)mi.classList.add('bad');
-      if(!touched)due.value=addDays(today(),r.days);}
+      if(late||ls.length>=r.max)mi.classList.add('bad');}
+    setDue();
     if(!book.value.trim())bi.textContent=t('no_book_chosen');
     else if(!b){bi.className='info bad';bi.textContent=t('book_nf')}
     else{const a=avail(b),ts=titleStats()[titleKey(b)]||{av:a,n:1};
       bi.innerHTML=`<div class="row"><span class="rowl">${coverThumb(b,34)}<b>${esc(b.title)}</b></span><span class="pill ${a>0?'p-green':'p-red'}">${a>0?esc(t('available')):esc(t('unavailable'))}</span></div><div>${esc(b.author)} • ${esc(t('f_gen'))} ${esc(b.gen||b.code)}${b.dewey?' • '+esc(t('f_special'))+' '+esc(b.dewey):''} • ${esc(t('title_avail',ts.av,ts.n))}</div>`;if(!a)bi.classList.add('bad')}
   }
   upd();
-  mem.oninput=()=>{touched=false;upd()};book.oninput=upd;
+  suggest(mem,memberSuggest,()=>{touched=false;upd();book.focus()});
+  suggest(book,bookSuggest,()=>{upd();due.focus()});
+  mem.addEventListener('input',()=>{touched=false;upd()});book.addEventListener('input',upd);
   mem.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();book.focus()}};
   book.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();$('#c_go').click()}};
   $('#c_go').onclick=async()=>{
     const m=findMember(mem.value),b=findBook(book.value);
     if(!m)return toast(t('pick_member'),'err');if(!b)return toast(t('pick_book'),'err');
-    const r=rule(m),ls=memLoans(m.id);
+    const r=rule(m),ls=memLoans(m.id),od=outd.value||today();
+    if(od>today())return toast(t('out_future'),'err');
     if(avail(b)<1)return toast(t('none_avail'),'err');
     if(ls.length>=r.max)return toast(t('max_reached',m.name,r.max),'err');
     if(ls.some(l=>{const x=bookOf(l);return x&&titleKey(x)===titleKey(b)}))return toast(t('same_book'),'err');
     if(ls.some(isLate)&&!await ask({title:t('late_h'),body:`<p>${esc(t('late_confirm',m.name))}</p>`,ok:t('record_anyway')}))return;
-    const d=due.value||addDays(today(),r.days);if(d<today())return toast(t('due_past'),'err');
-    doBorrow(m,b,d,$('#c_note').value.trim());renderShell();
+    const d=due.value||addDays(od,r.days);if(d<od)return toast(t('due_past'),'err');
+    doBorrow(m,b,d,$('#c_note').value.trim(),od);renderShell();
     toast(t('borrowed_ok',b.title,m.name,fmt(d)),'ok');
     book.value='';$('#c_note').value='';touched=true;upd();book.focus();
   };
@@ -1765,7 +1952,7 @@ V.checkout=function(){
 function quickForm(){
   modal(`<h3>📷 ${esc(t('quick_h'))}</h3><p class="hint" style="margin-top:0">${esc(t('quick_p'))}</p>
   <div class="form-grid">
-    <div class="full"><label>${esc(t('f_member'))} *</label><input type="text" id="q_mem" list="memlist2" autocomplete="off" placeholder="${esc(t('member_ph'))}"><datalist id="memlist2">${db.members.map(m=>`<option value="${esc(m.code)} — ${esc(m.name)}">`).join('')}</datalist><div class="info" id="q_info"></div></div>
+    <div class="full"><label>${esc(t('f_member'))} *</label><input type="text" id="q_mem" autocomplete="off" placeholder="${esc(t('member_ph'))}"><div class="info" id="q_info"></div></div>
     <div class="full"><label>${esc(t('quick_photo'))}</label>${picBoxHTML('pb_q','')}</div>
     <div class="full"><label>${esc(t('quick_title'))}</label><input type="text" id="q_title"></div>
     <div><label>${esc(t('due_date_s'))}</label><input type="date" id="q_due"></div>
@@ -1779,7 +1966,7 @@ function quickForm(){
       i.className='info';const r=rule(m),ls=memLoans(m.id);
       i.innerHTML=`<div class="row"><span class="rowl">${avatar(m,40)}<b>${esc(m.name)}</b></span><span>${esc(t('borrowed_now'))} ${ls.length}/${r.max}</span></div>`;
       if(!touched)$('#q_due').value=addDays(today(),r.days)};
-    $('#q_mem').oninput=()=>{touched=false;upd()};upd();
+    $('#q_mem').oninput=()=>{touched=false;upd()};upd();suggest($('#q_mem'),memberSuggest,()=>{touched=false;upd()});
     $('#f_save').onclick=()=>{
       const m=findMember($('#q_mem').value);if(!m)return toast(t('pick_member'),'err');
       const pv=pic.get(),title=$('#q_title').value.trim();
@@ -1797,11 +1984,11 @@ function quickComplete(id){
   modal(`<h3>${esc(t('quick_done_h'))}</h3>
   <p class="hint" style="margin-top:0">${esc(m?m.name:'')} • ${fmt(l.out)}${l.tmpTitle?' • '+esc(l.tmpTitle):''}</p>
   ${l.pic&&picSrc(l.pic)?`<div style="text-align:center;margin-bottom:12px"><img src="${picSrc(l.pic)}" style="max-width:100%;max-height:300px;border-radius:12px" alt=""></div>`:''}
-  <label>${esc(t('step_book'))}</label><input type="text" id="qc_book" list="qclist" autocomplete="off" placeholder="${esc(t('book_ph'))}"><datalist id="qclist">${db.books.map(b=>`<option value="${esc(b.gen||b.code)} — ${esc(b.title)}">`).join('')}</datalist><div class="info" id="qc_info"></div>
+  <label>${esc(t('step_book'))}</label><input type="text" id="qc_book" autocomplete="off" placeholder="${esc(t('book_ph'))}"><div class="info" id="qc_info"></div>
   <div class="foot"><button class="btn" id="f_save">${esc(t('quick_link'))}</button>${isAdmin()?`<button class="btn alt" id="qc_new">＋ ${esc(t('quick_newbook'))}</button>`:''}<button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
     const upd=()=>{const b=findBook($('#qc_book').value),i=$('#qc_info');i.className='info';
       if(!$('#qc_book').value.trim())i.textContent='';else if(!b){i.className='info bad';i.textContent=t('book_nf')}else i.innerHTML=`<b>${esc(b.title)}</b> • ${esc(b.author)} • ${esc(t('f_gen'))} ${esc(b.gen||b.code)}`};
-    $('#qc_book').oninput=upd;
+    $('#qc_book').oninput=upd;suggest($('#qc_book'),bookSuggest,upd);
     $('#f_save').onclick=()=>{
       const b=findBook($('#qc_book').value);if(!b)return toast(t('pick_book'),'err');
       if(avail(b)<1)return toast(t('none_avail'),'err');
@@ -1916,7 +2103,7 @@ V.reports=function(){
   </div>
   <div class="two">
   <div class="panel"><h2>${esc(t('rp_kinds'))}</h2><div class="tbl"><table><thead><tr><th></th><th>${esc(t('rp_count'))}</th><th>${esc(t('lang_ar'))}</th><th>${esc(t('rp_foreign'))}</th></tr></thead><tbody>${kr('novel',t('k_novel'))}${kr('story',t('k_story'))}<tr><td><b>${esc(t('rp_other'))}</b></td><td>${other}</td><td colspan="2"></td></tr></tbody></table></div><p class="hint">${esc(t('rp_kinds_hint'))}</p></div>
-  <div class="panel"><h2>${esc(t('k_new'))} <small class="hint">(${esc(t('last_n_days',db.settings.newDays||30))})</small></h2>${news.length?`<ol class="rank">${news.slice(0,15).map(b=>`<li><span class="tx"><b>${esc(b.title)}</b><small>${esc(b.author)} • ${esc(t('f_gen'))} ${esc(b.gen||b.code)}</small></span><span class="cnt">${fmt(b.added)}</span></li>`).join('')}</ol>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>
+  <div class="panel"><h2>${esc(t('k_new'))} <small class="hint">(${esc(lastN(db.settings.newDays))})</small></h2>${news.length?`<ol class="rank">${news.slice(0,15).map(b=>`<li><span class="tx"><b>${esc(b.title)}</b><small>${esc(b.author)} • ${esc(t('f_gen'))} ${esc(b.gen||b.code)}</small></span><span class="cnt">${fmt(b.added)}</span></li>`).join('')}</ol>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>
   </div>
   <div class="panel"><h2>${esc(t('rep_months'))}</h2>${lineChart(months.map(m=>m.n),months.map(m=>m.l))}</div>
   <div class="two"><div class="panel"><h2>${esc(t('rep_top_books'))}</h2>${list(topB)}</div><div class="panel"><h2>${esc(t('rep_top_members'))}</h2>${list(topM)}</div>
@@ -1925,6 +2112,9 @@ V.reports=function(){
 };
 
 /* ---------- الإعدادات (للمدير فقط) ---------- */
+function adminPanel(){
+  return`<div class="panel"><h2>${ico('users',20)} ${esc(t('adm_h'))}</h2><div class="form-grid" style="align-items:end"><div class="full"><label>${esc(t('adm_photo'))}</label>${picBoxHTML('pb_adm',picSrc(db.settings.adminPic))}</div><div class="full"><label>${esc(t('adm_name'))}</label><input type="text" id="ad_name" value="${esc(db.settings.adminName||'')}" placeholder="${esc(t('admin'))}"></div><div class="full"><button class="btn" data-act="admin-save">${esc(t('save'))}</button></div></div></div>`;
+}
 function usersPanel(){
   return`<div class="panel"><h2>${ico('lock',20)} ${esc(t('users_h'))}</h2>
   <p class="hint" style="margin-top:0">${esc(t('users_p'))}</p>
@@ -1941,7 +2131,7 @@ function logPanel(){
 V.settings=function(){
   const s=db.settings;
   $('#main').innerHTML=`${!lockOn()?`<div class="alert"><span>🔒 ${esc(t('pin_warn'))}</span><button class="btn warn sm" data-act="pin-set">${esc(t('pin_set'))}</button></div>`:''}
-  ${usersPanel()}${syncPanel()}
+  ${adminPanel()}${usersPanel()}${syncPanel()}
   <div class="panel"><h2>${esc(t('school_h'))}</h2>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><img class="logo-prev" src="${esc(logoSrc())}" alt=""><div class="btnrow"><button class="btn alt" data-act="logo-pick">${esc(t('change_logo'))}</button>${s.logo?`<button class="btn alt" data-act="logo-reset">${esc(t('reset_logo'))}</button>`:''}</div></div>
     <div class="form-grid"><div><label>${esc(t('school_ar'))}</label><input type="text" id="s_school" value="${esc(s.school)}"></div><div><label>${esc(t('school_en'))}</label><input type="text" id="s_schoolEn" dir="ltr" value="${esc(s.schoolEn)}"></div></div></div>
@@ -1959,49 +2149,75 @@ V.settings=function(){
     <div class="btnrow"><button class="btn" data-act="import-xlsx">${esc(t('import_excel'))}</button><button class="btn alt" data-act="export-xlsx">${esc(t('export_excel'))}</button><button class="btn alt" data-act="template">${esc(t('template'))}</button></div></div></div>
   ${logPanel()}
   <div class="panel"><h2>${esc(t('danger_h'))}</h2><p class="hint" style="margin-top:0">${esc(t('danger_p'))}</p><button class="btn danger" data-act="reset">${esc(t('reset_all'))}</button></div>`;
-  labelTables();
+  window._admPic=mountPic('pb_adm',260,'user');labelTables();
 };
 
-/* ---------- أنشطة المكتبة ---------- */
+/* ---------- أنشطة المكتبة (ألبومات) ---------- */
+const ALB_COLORS=['#3b5bdb','#e8590c','#2f9e44','#9c36b5','#0c8599','#d6336c','#f59f00','#e03131'];
+const FONTS={def:['f_def','inherit'],classic:['f_classic',"Georgia,'Palatino Linotype',serif"],naskh:['f_naskh',"'Traditional Arabic','Amiri','Times New Roman',serif"],bold:['f_bold',"'Arial Black','Segoe UI Black',Impact,sans-serif"],hand:['f_hand',"'Segoe Print','Comic Sans MS','Bradley Hand',cursive"]};
 const actPhotos=fid=>Object.values(IMGS).filter(x=>x.kind==='act'&&x.folder===fid).sort((a,b)=>(b.cts||0)-(a.cts||0));
+const albColor=f=>f.color||ALB_COLORS[[...String(f.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%ALB_COLORS.length];
+const albFont=f=>(FONTS[f.font]||FONTS.def)[1];
+function albCover(f){const own=f.cover&&picSrc(f.cover);if(own)return own;const p=actPhotos(f.id)[0];return p?(p.th||p.data):''}
+function albumCard(f){
+  const c=albColor(f),src=albCover(f),n=actPhotos(f.id).length;
+  return`<div class="album" data-act="folder-open" data-id="${f.id}" style="--c:${c}"><div class="acirc">${src?`<img src="${src}" alt="">`:ico('folder',54)}</div><b style="font-family:${albFont(f)};${f.tcolor?'color:'+f.tcolor:''}">${esc(f.name)}</b><small>${fmt(f.date)} • ${esc(t('n_photos',n))}</small></div>`;
+}
 V.activities=function(){
   const f=state.folder?byId(db.folders,state.folder):null;
   if(state.folder&&!f)state.folder=null;
   const ad=isAdmin();
   if(!f){
     const fs=db.folders.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||byNewest(a,b));
-    $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('act_h'))}</b> <span class="hint">${esc(t('act_hint'))}</span></div><button class="btn" data-act="folder-new">＋ ${esc(t('folder_new'))}</button></div>
-    ${fs.length?`<div class="folders">${fs.map(x=>{const ps=actPhotos(x.id),c=ps[0];return`<div class="fcard" data-act="folder-open" data-id="${x.id}"><div class="fcov">${c?`<img src="${c.th||c.data}" alt="">`:ico('folder',44)}</div><div class="fin"><b>${esc(x.name)}</b><small>${fmt(x.date)} • ${esc(t('n_photos',ps.length))}</small></div></div>`}).join('')}</div>`:`<div class="panel"><div class="empty">${esc(t('no_folders'))}</div></div>`}`;
+    $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('act_h'))}</b> <span class="hint">${esc(ad?t('act_hint'):t('act_hint_g'))}</span></div>${ad?`<button class="btn" data-act="folder-new">＋ ${esc(t('folder_new'))}</button>`:''}</div>
+    ${fs.length?`<div class="albums">${fs.map(albumCard).join('')}</div>`:`<div class="panel"><div class="empty">${esc(t('no_folders'))}</div></div>`}`;
     return;
   }
-  const ps=actPhotos(f.id);
-  $('#main').innerHTML=`<div class="toolbar"><button class="btn alt" data-act="folder-back">${isAr()?'→':'←'} ${esc(t('back'))}</button><div class="grow"><b style="font-size:18px">${esc(f.name)}</b> <span class="hint">${fmt(f.date)} • ${esc(t('n_photos',ps.length))}</span></div>
-    <button class="btn" data-act="photo-up">${ico('upload',16)} ${esc(t('photo_up'))}</button>
-    ${ps.length?`<button class="btn alt" data-act="folder-zip" data-id="${f.id}">${esc(t('folder_zip'))}</button>`:''}
-    ${ad?`<button class="btn alt" data-act="folder-edit" data-id="${f.id}">${esc(t('edit'))}</button><button class="btn danger" data-act="folder-del" data-id="${f.id}">${esc(t('delete'))}</button>`:''}</div>
-    ${f.desc?`<p class="hint">${esc(f.desc)}</p>`:''}
-    ${ps.length?`<div class="gallery">${ps.map(p=>`<div class="gph"><img loading="lazy" src="${p.th||p.data}" data-act="show-img" data-id="${p.id}" alt="">${ad?`<button class="x" data-act="photo-del" data-id="${p.id}" title="${esc(t('delete'))}">×</button>`:''}</div>`).join('')}</div>`:`<div class="panel"><div class="empty">${esc(t('no_photos'))}</div></div>`}`;
+  const ps=actPhotos(f.id),c=albColor(f),src=albCover(f);
+  $('#main').innerHTML=`<div class="toolbar"><button class="btn alt" data-act="folder-back">${isAr()?'→':'←'} ${esc(t('back'))}</button><div class="grow"></div>
+    ${ad?`<button class="btn" data-act="photo-up">${ico('upload',16)} ${esc(t('photo_up'))}</button>${ps.length?`<button class="btn alt" data-act="folder-zip" data-id="${f.id}">${esc(t('folder_zip'))}</button>`:''}<button class="btn alt" data-act="folder-edit" data-id="${f.id}">${esc(t('edit'))}</button><button class="btn danger" data-act="folder-del" data-id="${f.id}">${esc(t('delete'))}</button>`:''}</div>
+    <div class="ahead" style="--c:${c}"><div class="acirc big">${src?`<img src="${src}" alt="">`:ico('folder',64)}</div><div><h2 style="font-family:${albFont(f)};${f.tcolor?'color:'+f.tcolor:''}">${esc(f.name)}</h2><div class="hint">${fmt(f.date)} • ${esc(t('n_photos',ps.length))}</div>${f.desc?`<p>${esc(f.desc)}</p>`:''}</div></div>
+    ${ps.length?`<div class="gallery">${ps.map(p=>`<div class="gph"><img loading="lazy" src="${p.th||p.data}" data-act="open-photo" data-id="${p.id}" alt="">${ad?`<button class="x" data-act="photo-del" data-id="${p.id}" title="${esc(t('delete'))}">×</button>`:''}</div>`).join('')}</div>`:`<div class="panel"><div class="empty">${esc(ad?t('no_photos'):t('no_photos_g'))}</div></div>`}`;
 };
 function folderForm(f){
-  const edit=!!f;f=f||{name:'',date:today(),desc:''};
-  modal(`<h3>${esc(edit?t('folder_edit'):t('folder_new'))}</h3><div class="form-grid"><div class="full"><label>${esc(t('folder_name'))} *</label><input type="text" id="fo_name" value="${esc(f.name)}"></div><div><label>${esc(t('f_date'))}</label><input type="date" id="fo_date" value="${esc(f.date)}"></div><div class="full"><label>${esc(t('f_desc'))}</label><input type="text" id="fo_desc" value="${esc(f.desc)}"></div></div>
+  const edit=!!f;f=f||{name:'',date:today(),desc:'',color:ALB_COLORS[db.folders.length%ALB_COLORS.length],tcolor:'',font:'def',cover:''};
+  const col=albColor(f);
+  modal(`<h3>${esc(edit?t('folder_edit'):t('folder_new'))}</h3><div class="form-grid">
+    <div class="full"><label>${esc(t('folder_name'))} *</label><input type="text" id="fo_name" value="${esc(f.name)}"></div>
+    <div><label>${esc(t('f_date'))}</label><input type="date" id="fo_date" value="${esc(f.date)}"></div>
+    <div><label>${esc(t('f_desc'))}</label><input type="text" id="fo_desc" value="${esc(f.desc||'')}"></div>
+    <div class="full"><label>${esc(t('alb_cover'))}</label>${picBoxHTML('pb_acov',picSrc(f.cover))}</div>
+    <div class="full"><label>${esc(t('alb_color'))}</label><div class="swatches" id="sw">${ALB_COLORS.map(c=>`<button type="button" class="sw ${c===col?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}<input type="color" id="fo_color" value="${col}"></div></div>
+    <div><label>${esc(t('alb_font'))}</label><select id="fo_font">${Object.entries(FONTS).map(([k,[lk]])=>`<option value="${k}" ${(f.font||'def')===k?'selected':''}>${esc(t(lk))}</option>`).join('')}</select></div>
+    <div><label>${esc(t('alb_tcolor'))}</label><div class="swatches"><input type="color" id="fo_tcolor" value="${f.tcolor||'#1a237e'}"><label class="chk"><input type="checkbox" id="fo_tc_on" ${f.tcolor?'checked':''}> ${esc(t('alb_custom'))}</label></div></div>
+    <div class="full"><div class="alb-prev" id="alb_prev"></div></div>
+  </div>
   <div class="foot"><button class="btn" id="f_save">${esc(t('save'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
+    const pic=mountPic('pb_acov',520);
+    const prev=()=>{const c=$('#fo_color').value,tc=$('#fo_tc_on').checked?$('#fo_tcolor').value:'';$('#alb_prev').innerHTML=`<div class="album" style="--c:${c}"><div class="acirc">${ico('folder',54)}</div><b style="font-family:${(FONTS[$('#fo_font').value]||FONTS.def)[1]};${tc?'color:'+tc:''}">${esc($('#fo_name').value||t('folder_name'))}</b></div>`};
+    $('#sw').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;$('#fo_color').value=b.dataset.c;$('#sw').querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));prev()};
+    ['fo_color','fo_tcolor','fo_font','fo_name','fo_tc_on'].forEach(i=>$('#'+i).addEventListener('input',prev));prev();
     $('#f_save').onclick=()=>{
       const name=$('#fo_name').value.trim();if(!name)return toast(t('need_name'),'err');
-      const rec={name,date:$('#fo_date').value||today(),desc:$('#fo_desc').value.trim()};
-      if(edit){Object.assign(f,rec);touch(f)}else{const n={id:uid(),u:Date.now(),cts:Date.now(),...rec};db.folders.push(n);state.folder=n.id}
+      const rec={name,date:$('#fo_date').value||today(),desc:$('#fo_desc').value.trim(),color:$('#fo_color').value,tcolor:$('#fo_tc_on').checked?$('#fo_tcolor').value:'',font:$('#fo_font').value};
+      const pv=pic.get();let tgt=f;
+      if(edit){Object.assign(f,rec);touch(f)}else{tgt={id:uid(),u:Date.now(),cts:Date.now(),cover:'',...rec};db.folders.push(tgt);state.folder=tgt.id}
+      if(pv!==undefined){if(tgt.cover)imgDel(tgt.cover);tgt.cover=pv?imgPut('cov',pv):'';touch(tgt)}
       save();closeModal();render();
     };bindEnter('#f_save');
   });
 }
 async function uploadPhotos(files){
-  const fid=state.folder;if(!fid||!files.length)return;
-  let ok=0;
+  const fid=state.folder;if(!fid||!files.length||!isAdmin())return;
+  let ok=0;const bad=[];
   for(let i=0;i<files.length;i++){
     toast(t('uploading',i+1,files.length));
-    try{const data=await fileToJpeg(files[i],1280,.72),th=await fileToJpeg(files[i],320,.7);imgPut('act',data,{folder:fid,th,name:files[i].name});ok++}catch(e){console.warn(e)}
+    try{const data=await fileToJpeg(files[i],1280,.72),th=await fileToJpeg(files[i],320,.7);imgPut('act',data,{folder:fid,th,name:files[i].name});ok++}
+    catch(e){console.warn(e);bad.push(files[i].name+(e&&e.message?' ('+e.message+')':''))}
   }
-  save();render();toast(t('uploaded',ok),'ok');
+  save();render();
+  if(bad.length)await ask({title:t('upload_fail_h'),body:`<p>${esc(t('upload_fail_p',bad.length))}</p><ul class="diff">${bad.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,ok:t('ok')});
+  else toast(t('uploaded',ok),'ok');
 }
 async function zipFolder(id){
   const f=byId(db.folders,id);if(!f)return;
@@ -2009,35 +2225,87 @@ async function zipFolder(id){
   const files=ps.map((p,i)=>{const b=atob(p.data.split(',')[1]);const u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return{name:`${f.name.replace(/[\\/:*?"<>|]/g,'_')}/${String(i+1).padStart(3,'0')}.jpg`,data:u}});
   download(XL.zip(files,'application/zip'),f.name.replace(/[\\/:*?"<>|]/g,'_')+'.zip');
 }
+/* عارض الصور بالأسهم */
+function openViewer(list,i){
+  list=list.slice();let idx=i;const ad=isAdmin();
+  const bg=document.createElement('div');bg.className='viewer';document.body.appendChild(bg);
+  const close=()=>{bg.remove();document.removeEventListener('keydown',kd,true)};
+  const step=d=>{idx=(idx+d+list.length)%list.length;draw()};
+  const left=()=>step(isAr()?1:-1),right=()=>step(isAr()?-1:1);
+  const draw=()=>{
+    const p=list[idx],f=byId(db.folders,p.folder);
+    bg.innerHTML=`<button class="vx" data-v="close" aria-label="close">${ico('x',24)}</button><button class="vnav l" data-v="left" aria-label="prev">${ico('chevl',32)}</button><img src="${p.data}" alt=""><button class="vnav r" data-v="right" aria-label="next">${ico('chevr',32)}</button>
+    <div class="vcap"><b>${esc(f?f.name:'')}</b><span>${idx+1} / ${list.length}</span>${ad?`<a class="btn alt sm" href="${p.data}" download="${esc((f?f.name:'photo').replace(/[\\/:*?"<>|]/g,'_'))}_${idx+1}.jpg">${esc(t('download'))}</a><button class="btn danger sm" data-v="del">${esc(t('delete'))}</button>`:''}</div>`;
+  };
+  const kd=e=>{if(e.target&&e.target.closest&&e.target.closest('#askOk,#askNo,#askIn'))return;if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='ArrowLeft'){e.preventDefault();left()}else if(e.key==='ArrowRight'){e.preventDefault();right()}};
+  document.addEventListener('keydown',kd,true);
+  bg.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-v]');
+    if(!b){if(e.target===bg)close();return}
+    const v=b.dataset.v;
+    if(v==='close')close();else if(v==='left')left();else if(v==='right')right();
+    else if(v==='del'&&ad){
+      if(await ask({title:t('confirm_del_h'),body:`<p>${esc(t('del_photo_q'))}</p>`,ok:t('delete'),danger:true})){
+        imgDel(list[idx].id);list.splice(idx,1);save();
+        if(!list.length){close();render();return}
+        idx=Math.min(idx,list.length-1);draw();if(state.view==='activities')render();toast(t('deleted'));
+      }
+    }
+  });
+  let x0=null;bg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  bg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx>0?left():right()}});
+  draw();
+}
+
+const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications'],guest:['dashboard','activities','books']};
+const viewAllowed=v=>{const r=VIEW_ROLES[me().r];return !r||r.includes(v)};
+const lastN=d=>{d=+d||183;const m=Math.round(d/30.4);return(m>=1&&Math.abs(m*30.4-d)<=5)?t('last_n_months',m):t('last_n_days',d)};
 
 /* ============================================================
    الإطار العام: القائمة، الشريط العلوي، البحث، اللغة، الأحداث
    ============================================================ */
 const adminName=()=>lget('lib_admin','');
-const ADMIN_ACTS=new Set(['book-new','book-edit','book-del','book-copy','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','export-xlsx','export-loans','template','reset','pin-set','staff-add','staff-edit','staff-del','folder-edit','folder-del','photo-del']);
-function applyLang(){
+const ADMIN_ACTS=new Set(['book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
+const GUEST_OK=new Set(['toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
+function fmtClock(){
+  const L=isAr()?'ar-EG':'en-US',n=new Date();
+  const time=n.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'});
+  const g=n.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let h='';try{h=n.toLocaleDateString(isAr()?'ar-SA-u-ca-islamic-umalqura':'en-US-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}); if(!/هـ|AH/.test(h))h+=(isAr()?' هـ':' AH')}catch(e){}
+  return{time,g,h};
+}
+function tickClock(){const c=fmtClock(),a=$('#clkT');if(!a)return;a.textContent=c.time;$('#clkG').textContent=c.g;$('#clkH').textContent=c.h}
+setInterval(tickClock,15000);
+const brandLines=()=>{const n=(db.settings.schoolEn||db.settings.school||'').trim(),w=n.split(/\s+/);if(w.length>=4){const k=w.length-2;return[w.slice(0,k).join(' '),w.slice(k).join(' ')]}if(w.length===3)return[w.slice(0,2).join(' '),w[2]];return[n,'']};
+
+let DESK=lget('lib_view','')==='desk';
+function applyView(){const m=document.querySelector('meta[name=viewport]');if(m)m.content=DESK?'width=1100':'width=device-width,initial-scale=1'}
+function applyLang(){applyView();
   document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';
   document.documentElement.setAttribute('data-theme',THEME);
 }
 function buildTop(){
   $('#top').innerHTML=`<div class="greet"><h1 id="greetH"></h1><p id="greetP"></p></div>
   <div class="gsearch" id="gsWrap">${ico('search',18)}<input type="search" id="gs" autocomplete="off" placeholder="${esc(t('gs_ph'))}"><div class="drop" id="gsDrop" hidden></div></div>
+  <div class="clock"><b id="clkT"></b><span id="clkG"></span><span id="clkH"></span></div>
   <div class="tools">
     <div class="pillbtn"><button data-act="set-lang" data-id="en" class="${LANG==='en'?'on':''}">EN</button><button data-act="set-lang" data-id="ar" class="${LANG==='ar'?'on':''}">عربي</button></div>
-    <button class="rbtn" data-go="notifications" title="${esc(t('nav_notif'))}">${ico('bell',20)}<span class="bdg" id="bellBdg" hidden></span></button>
+    ${isUser()?`<button class="rbtn" data-go="notifications" title="${esc(t('nav_notif'))}">${ico('bell',20)}<span class="bdg" id="bellBdg" hidden></span></button>`:''}
+    <button class="rbtn vbtn" data-act="toggle-view" title="${esc(t(DESK?'view_mob':'view_desk'))}">${ico(DESK?'phone':'monitor',20)}</button>
     <button class="rbtn" data-act="toggle-theme" title="${esc(t('theme'))}">${ico(THEME==='dark'?'sun':'moon',20)}</button>
     <button class="rbtn" data-act="fullscreen" title="${esc(t('fullscreen'))}">${ico('max',19)}</button>
-    <button class="admin" data-act="user-menu" style="cursor:pointer"><span class="av">${esc(initials(meName()||'?'))}</span><span style="text-align:start"><b>${esc(meName()||'—')}</b><small>${esc(isAdmin()?t('librarian'):t('specialist'))}</small></span>${lockOn()?ico('logout',16):''}</button>
+    <button class="admin" data-act="user-menu" style="cursor:pointer">${avatar({name:meName()||'?',pic:me().pic},38)}<span style="text-align:start"><b>${esc(meName())}</b><small>${esc(isAdmin()?t('librarian'):isStaff()?t('specialist'):t('guest_role'))}</small></span>${ico(isGuest()?'lock':'logout',16)}</button>
   </div>`;
   const g=$('#gs');
   g.addEventListener('input',()=>gsearch(g.value));
   g.addEventListener('focus',()=>gsearch(g.value));
+  tickClock();
 }
 function gsearch(v){
   const d=$('#gsDrop'),q=norm(v);
   if(!q){d.hidden=true;return}
   const bs=db.books.filter(b=>norm([b.gen,b.code,b.title,b.author,b.publisher,b.dewey].join(' ')).includes(q)).slice(0,6);
-  const ms=db.members.filter(m=>norm([m.code,m.name,m.grade].join(' ')).includes(q)).slice(0,4);
+  const ms=isGuest()?[]:db.members.filter(m=>norm([m.code,m.name,m.grade].join(' ')).includes(q)).slice(0,4);
   let h='';
   if(bs.length)h+=`<h6>${esc(t('nav_books'))}</h6>`+bs.map(b=>`<div class="it" data-act="gs-book" data-id="${b.id}">${coverThumb(b,28)}<span><b>${esc(b.title)}</b><br><small>${esc(b.author)} • ${esc(b.gen||b.code)}</small></span></div>`).join('');
   if(ms.length)h+=`<h6>${esc(t('nav_members'))}</h6>`+ms.map(m=>`<div class="it" data-act="gs-mem" data-id="${m.id}">${avatar(m,34)}<span><b>${esc(m.name)}</b><br><small>${esc(typeLabel(m.type))} • ${esc(m.grade)}</small></span></div>`).join('');
@@ -2047,27 +2315,28 @@ function closeDrops(){const d=$('#gsDrop');if(d)d.hidden=true}
 document.addEventListener('mousedown',e=>{if(!e.target.closest('#gsWrap'))closeDrops()});
 
 function renderShell(){
-  $('#brandImg').src=logoSrc();$('#brandName').textContent=schoolName();$('#brandSub').textContent=t('app_name');
+  $('#brandImg').src=logoSrc();{const[b1,b2]=brandLines();$('#brandName').innerHTML=`<span class="b1">${esc(b1)}</span>${b2?`<span class="b2">${esc(b2)}</span>`:''}`}$('#brandSub').textContent=t('app_name');
   const n=alertCount();
-  $('#nav').innerHTML=NAVI.filter(x=>x[0]!=='settings'||isAdmin()).map(([k,lb,ic,g])=>`<button data-go="${k}" class="${state.view===k?'on':''}"><span class="ni ${g}">${ico(ic,17)}</span><span>${esc(t(lb))}</span>${k==='notifications'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('');
+  $('#nav').innerHTML=NAVI.filter(x=>viewAllowed(x[0])).map(([k,lb,ic,g])=>`<button data-go="${k}" class="${state.view===k?'on':''}"><span class="ni ${g}">${ico(ic,17)}</span><span>${esc(k==='books'&&isGuest()?t('nav_books_g'):t(lb))}</span>${k==='notifications'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('');
   const b=$('#bellBdg');if(b){b.textContent=n;b.hidden=!n}
   document.title=schoolName()+' — '+t('app_name');
 }
 const renderNav=renderShell;
 function go(v){
-  if(v==='settings'&&!isAdmin())return toast(t('need_admin'),'err');
+  if(v==='settings'&&!isAdmin()){if(isGuest())showLogin('admin');else toast(t('need_admin'),'err');return}
+  if(!viewAllowed(v==='overdue'?'loans':v))return toast(t('need_login'),'err');
   if(v==='overdue'){state.loanTab='late';v='loans'}
   else if(v==='loans'&&state.view!=='loans')state.loanTab='out';
   state.view=v;$('#side').classList.remove('open');render();window.scrollTo(0,0);
 }
 function render(){
-  if(!me()){showLogin();return}
-  if(state.view==='settings'&&!isAdmin())state.view='dashboard';
+  if(!viewAllowed(state.view))state.view='dashboard';
+  clearInterval(window._slT);
   renderShell();
   const dash=state.view==='dashboard';
   const item=NAVI.find(x=>x[0]===state.view);
-  $('#greetH').textContent=dash?t('hello',meName()):t(item[1]);
-  $('#greetP').textContent=dash?t('welcome'):'';
+  $('#greetH').textContent=dash?t('hello',meName()):(state.view==='books'&&isGuest()?t('nav_books_g'):t(item[1]));
+  $('#greetP').textContent=dash?t(isGuest()?'welcome_g':'welcome'):'';
   V[state.view]();afterRender();
 }
 function setLang(l){LANG=l;lset('lib_lang',l);applyLang();buildTop();render()}
@@ -2075,13 +2344,13 @@ function setLang(l){LANG=l;lset('lib_lang',l);applyLang();buildTop();render()}
 /* ============================================================
    Excel: تصدير واستيراد
    ============================================================ */
-const H_BOOK=['الرقم العام','العنوان','المؤلف','الناشر','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات'];
+const H_BOOK=['الرقم العام','العنوان','المؤلف','الناشر','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات','الملخص'];
 const H_MEM=['كود العضو','الاسم','النوع','الصف / القسم','الهاتف'];
 const H_LOAN=['الرقم العام','كود العضو','تاريخ الإعارة','تاريخ الاستحقاق','تاريخ الإرجاع','ملاحظات'];
 const LANG_AR={ar:'عربي',en:'إنجليزي',fr:'فرنسي',de:'ألماني',other:'أخرى'};
 function sheetsFromDb(){
   return[
-    {name:'الكتب',headers:H_BOOK,widths:[14,36,24,22,12,14,12,10,26],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.title,b.author,b.publisher,b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes])},
+    {name:'الكتب',headers:H_BOOK,widths:[14,36,24,22,12,14,12,10,26,50],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.title,b.author,b.publisher,b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes,b.summary||''])},
     {name:'الأعضاء',headers:H_MEM,widths:[14,30,12,24,18],rows:db.members.map(m=>[m.code,m.name,m.type,m.grade,m.phone])},
     {name:'الإعارات',headers:H_LOAN,widths:[14,14,16,18,16,30],rows:db.loans.filter(l=>l.bookId).map(l=>[bookOf(l)?.gen||bookOf(l)?.code||'',memOf(l)?.code||'',l.out,l.due,l.returned||'',l.note||''])}
   ];
@@ -2118,7 +2387,7 @@ async function importXlsx(file){
       const ex=(gen&&db.books.find(b=>b.gen&&norm(b.gen)===norm(gen)))||(!gen&&oldCode&&db.books.find(b=>norm(b.code)===norm(oldCode)))||null;
       const rec={title};
       const set=(k,h,f)=>{if(h in o&&(S(o[h])!==''||!ex))rec[k]=f?f(o[h]):S(o[h])};
-      set('author','المؤلف');set('publisher','الناشر');set('year','سنة النشر',v=>latin(S(v)));set('notes','ملاحظات');
+      set('author','المؤلف');set('publisher','الناشر');set('year','سنة النشر',v=>latin(S(v)));set('notes','ملاحظات');set('summary','الملخص');
       if(gen)rec.gen=gen;
       const sp=o['الرقم الخاص']!==undefined&&S(o['الرقم الخاص'])!==''?S(o['الرقم الخاص']):(S(o['رقم ديوي'])!==''?S(o['رقم ديوي']):null);
       if(sp!==null)rec.dewey=latin(sp);
@@ -2131,7 +2400,7 @@ async function importXlsx(file){
     });
     if(sm)rowObjs(wb[sm]).forEach(o=>{
       const name=S(o['الاسم']);if(!name){skip++;return}
-      const type=/مدرس|معلم|teacher/i.test(S(o['النوع']))?'مدرس':'طالب',code=latin(S(o['كود العضو'])),ex=code&&db.members.find(m=>norm(m.code)===norm(code));
+      const raw=S(o['النوع']),type=raw?(/مدرس|معلم|هيئة|teacher|faculty/i.test(raw)?'مدرس':'طالب'):(state.importType||'طالب'),code=latin(S(o['كود العضو'])),ex=code&&db.members.find(m=>norm(m.code)===norm(code));
       const rec={name,type,grade:S(o['الصف / القسم']),phone:S(o['الهاتف'])};
       if(ex){Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',code:code||nextCode(memPrefix(type),db.members),...rec});nm++}
     });
@@ -2142,7 +2411,7 @@ async function importXlsx(file){
       if(db.loans.some(l=>l.bookId===b.id&&l.memberId===m.id&&l.out===out)){skip++;return}
       db.loans.push({id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out,due,returned:ret,note:S(o['ملاحظات']),by:meName()});nl++;
     });
-    save();render();
+    save();state.importType=null;render();
     toast(t('import_done',nb,ub,nm,um,nl,skip),'ok');
   }catch(e){console.error(e);toast(t('xlsx_fail')+e.message,'err')}
 }
@@ -2205,41 +2474,59 @@ async function recoverPin(bg){
   if(!ok)return toast(t('rec_bad'),'err');
   if(await setNewPin(true)){bg.remove();buildTop();render()}
 }
-function showLogin(){
+function showLogin(pre){
   if($('#loginBg'))return;
   const bg=document.createElement('div');bg.id='loginBg';bg.className='login-bg';document.body.appendChild(bg);
-  const users=()=>[{r:'admin',name:adminName()||t('admin'),sub:t('librarian')},...db.staff.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>({r:'staff',id:s.id,name:s.name,sub:t('specialist')}))];
-  const head=`<img src="${esc(logoSrc())}" alt=""><h2>${esc(schoolName())}</h2>`;
-  const pick=()=>{const us=users();bg.innerHTML=`<div class="login">${head}<p>${esc(t('login_h'))}</p><div class="users">${us.map((u,i)=>`<button data-u="${i}">${avatar({name:u.name},46)}<b>${esc(u.name)}</b><small>${esc(u.sub)}</small></button>`).join('')}</div></div>`;
-    bg.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>pin(us[b.dataset.u]))};
+  const close=()=>{bg.remove();document.removeEventListener('keydown',kd,true)};
+  const kd=e=>{if(e.key==='Escape'&&!e.target.closest('#askIn')){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+  bg.addEventListener('mousedown',e=>{if(e.target===bg)close()});
+  const head=`<button class="lx" id="lclose" aria-label="close">${ico('x',20)}</button><img src="${esc(logoSrc())}" alt=""><h2>${esc(schoolName())}</h2>`;
+  const done=()=>{close();state.view='dashboard';buildTop();render();toast(t('welcome_user',meName()),'ok')};
+  const role=()=>{
+    bg.innerHTML=`<div class="login">${head}<p>${esc(t('login_h'))}</p><div class="users big"><button data-r="admin">${ico('lock',30)}<b>${esc(t('admin'))}</b><small>${esc(t('login_admin_s'))}</small></button><button data-r="staff" ${db.staff.length?'':'disabled'}>${ico('users',30)}<b>${esc(t('specialist'))}</b><small>${esc(db.staff.length?t('login_staff_s'):t('no_staff'))}</small></button></div></div>`;
+    $('#lclose').onclick=close;
+    bg.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>b.dataset.r==='admin'?pin({r:'admin',name:adminDisp(),pic:db.settings.adminPic}):staffList());
+  };
+  const staffList=()=>{
+    const us=db.staff.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    bg.innerHTML=`<div class="login">${head}<p>${esc(t('pick_staff'))}</p><div class="users">${us.map((u,i)=>`<button data-u="${i}">${avatar({name:u.name},46)}<b>${esc(u.name)}</b></button>`).join('')}</div><button class="btn alt" id="lback" style="width:100%;margin-top:12px">${esc(t('back'))}</button></div>`;
+    $('#lclose').onclick=close;$('#lback').onclick=role;
+    bg.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>pin({r:'staff',id:us[b.dataset.u].id,name:us[b.dataset.u].name}));
+  };
   const pin=u=>{
-    bg.innerHTML=`<div class="login">${head}<div class="uchip">${avatar({name:u.name},52)}<b>${esc(u.name)}</b></div><input type="password" id="lpin" inputmode="numeric" autocomplete="off" placeholder="${esc(t('pin_ph'))}"><div class="err" id="lerr"></div><button class="btn big" id="lgo" style="width:100%">${esc(t('login_go'))}</button><button class="btn alt" id="lback" style="width:100%;margin-top:8px">${esc(t('back'))}</button>${u.r==='admin'?`<button class="link" id="lforgot" style="margin-top:10px">${esc(t('pin_forgot'))}</button>`:''}</div>`;
+    bg.innerHTML=`<div class="login">${head}<div class="uchip">${avatar({name:u.name,pic:u.pic},52)}<b>${esc(u.name)}</b></div><input type="password" id="lpin" inputmode="numeric" autocomplete="off" placeholder="${esc(t('pin_ph'))}"><div class="err" id="lerr"></div><button class="btn big" id="lgo" style="width:100%">${esc(t('login_go'))}</button><button class="btn alt" id="lback" style="width:100%;margin-top:8px">${esc(t('back'))}</button>${u.r==='admin'?`<button class="link" id="lforgot" style="margin-top:10px">${esc(t('pin_forgot'))}</button>`:''}</div>`;
+    $('#lclose').onclick=close;
     const go=async()=>{
       const h=await hashPin($('#lpin').value.trim());
       const ok=u.r==='admin'?h===db.settings.adminPin:(byId(db.staff,u.id)||{}).pin===h;
       if(!ok){$('#lerr').textContent=t('pin_bad');$('#lpin').value='';$('#lpin').focus();return}
-      setSess(u.r==='admin'?{r:'admin'}:{r:'staff',id:u.id});bg.remove();state.view='dashboard';buildTop();render();toast(t('welcome_user',meName()),'ok');
+      setSess(u.r==='admin'?{r:'admin'}:{r:'staff',id:u.id});done();
     };
-    $('#lgo').onclick=go;$('#lpin').onkeydown=e=>{if(e.key==='Enter')go()};$('#lback').onclick=pick;
+    $('#lgo').onclick=go;$('#lpin').onkeydown=e=>{if(e.key==='Enter')go()};$('#lback').onclick=role;
     const fg=$('#lforgot');if(fg)fg.onclick=()=>recoverPin(bg);
     $('#lpin').focus();
   };
-  pick();
+  if(pre==='admin')pin({r:'admin',name:adminDisp(),pic:db.settings.adminPic});else role();
 }
 
 document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const tab=e.target.closest('[data-tab]');if(tab){state.loanTab=tab.dataset.tab;render();return}
+  const mt=e.target.closest('[data-mtab]');if(mt){state.memType=mt.dataset.mtab;state.memQ='';render();return}
   const a=e.target.closest('[data-act]');if(!a)return;
   const id=a.dataset.id,act=a.dataset.act;
+  if(isGuest()&&!GUEST_OK.has(act)){if(act!=='quick-new')return;return showLogin()}
   if(ADMIN_ACTS.has(act)&&!isAdmin())return toast(t('need_admin'),'err');
   switch(act){
     case'close-modal':closeModal();break;
     case'set-lang':if(id!==LANG)setLang(id);break;
+    case'toggle-view':DESK=!DESK;lset('lib_view',DESK?'desk':'mob');applyView();buildTop();render();break;
     case'toggle-theme':THEME=THEME==='dark'?'light':'dark';lset('lib_theme',THEME);applyLang();buildTop();render();break;
     case'fullscreen':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}break;
+    case'login':showLogin();break;
     case'user-menu':{
-      if(!lockOn()){const n=await ask({title:t('admin_prompt'),input:true,value:adminName(),ok:t('save')});if(n!==null){lset('lib_admin',n.trim());buildTop();render()}break}
+      if(!lockOn()){go('settings');break}
+      if(isGuest()){showLogin();break}
       if(await ask({title:t('logout_h'),body:`<p>${esc(t('logout_q',meName()))}</p>`,ok:t('logout')})){setSess(null);closeModal();buildTop();render()}
       break}
     case'focus-search':{const gi=$('#gs');gi.focus();window.scrollTo(0,0);break}
@@ -2253,7 +2540,13 @@ document.addEventListener('click',async e=>{
     case'book-edit':bookForm(byId(db.books,id));break;
     case'book-copy':{const b=byId(db.books,id);if(b)bookForm(null,{title:b.title,author:b.author,publisher:b.publisher,year:b.year,dewey:b.dewey,lang:b.lang,notes:b.notes,gen:'',_cover:picSrc(b.pic)});break}
     case'book-del':deleteBook(id);break;
-    case'book-hist':history('book',id);break;
+    case'book-hist':isGuest()?bookInfo(id):history('book',id);break;
+    case'kf-sec':state.bookSec=id==='none'?'':id;state.bookQ=state.bookKind=state.bookLang=state.bt=state.ba=state.bg=state.bn='';state.bookLimit=150;go('books');break;
+    case'open-photo':{const l=actPhotos(state.folder),i=l.findIndex(x=>x.id===id);if(i>=0)openViewer(l,i);break}
+    case'slide-l':slideShow(slideIdx+(isAr()?1:-1));break;
+    case'slide-r':slideShow(slideIdx+(isAr()?-1:1));break;
+    case'slide-open':{const l=slidePhotos();if(l.length)openViewer(l,Math.min(slideIdx,l.length-1));break}
+    case'admin-save':{const n=$('#ad_name').value.trim(),v=window._admPic&&window._admPic.get();db.settings.adminName=n;if(v!==undefined){if(db.settings.adminPic)imgDel(db.settings.adminPic);db.settings.adminPic=v?imgPut('adm',v):''}db.settingsU=Date.now();save();buildTop();render();toast(t('saved'),'ok');break}
     case'member-new':memberForm();break;
     case'member-edit':memberForm(byId(db.members,id));break;
     case'member-del':deleteMember(id);break;
@@ -2301,6 +2594,12 @@ document.addEventListener('click',async e=>{
     case'backup':backup();break;
     case'restore':$('#fileJ').click();break;
     case'import-xlsx':$('#fileX').click();break;
+    case'import-books':$('#fileX').click();break;
+    case'import-members':state.importType=state.memType;$('#fileX').click();break;
+    case'export-books':exportXlsx([sheetsFromDb()[0]],'books');break;
+    case'export-members':{const sh=sheetsFromDb()[1];exportXlsx([{...sh,rows:db.members.filter(m=>m.type===state.memType).map(m=>[m.code,m.name,m.type,m.grade,m.phone])}],state.memType==='مدرس'?'faculty':'students');break}
+    case'template-books':exportXlsx([{...sheetsFromDb()[0],rows:[]}],'books_template');break;
+    case'template-members':{const sh=sheetsFromDb()[1];exportXlsx([{...sh,rows:[]}],state.memType==='مدرس'?'faculty_template':'students_template');break}
     case'export-xlsx':exportXlsx(sheetsFromDb(),'library_data');break;
     case'export-loans':exportXlsx([sheetsFromDb()[2]],'loans');break;
     case'template':exportXlsx(sheetsFromDb().map(s=>({...s,rows:[]})),'library_template');break;
