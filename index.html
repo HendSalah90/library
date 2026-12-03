@@ -371,6 +371,8 @@ td.note{min-width:150px;max-width:260px}td.note span{display:block;margin-bottom
 
 .mylist{margin-top:14px;display:flex;flex-direction:column;gap:8px}.myrow{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.myrow .tx{flex:1;min-width:0}.myrow .tx b{display:block}.myrow small{color:var(--muted)}.myrow .dts{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);text-align:end}.mycard-find .hero-f{max-width:560px}
 
+#mc_msg{display:flex;flex-direction:column;gap:6px;max-width:560px}.mc-pick{display:flex;align-items:center;gap:10px;text-align:start;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.mc-pick:hover{background:var(--soft)}.mc-pick span b{display:block}.mc-pick small{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -398,7 +400,7 @@ nav_members:['الطلاب / هيئة التدريس','Students / Faculty'],nav_
 nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير','Reports'],nav_settings:['الإعدادات والمزامنة','Settings & Sync'],
 hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['المدير','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
-gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اكتبي اسمك بالكامل كما هو مسجل في المكتبة لترى الكتب التي استعرتها وتواريخها.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['الاسم بالكامل أو كود العضو','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اختاري المرحلة / الصف أولًا','Choose your grade first'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to borrow'],
 st_borrowed:['المستعار','Borrowed'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a borrowing?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -2277,9 +2279,10 @@ V.mycard=function(){
   const m=state.myCard?byId(db.members,state.myCard):null;
   if(!m){
     $('#main').innerHTML=`<div class="panel mycard-find"><h2>${ico('users',22)} ${esc(t('mc_h'))}</h2><p class="hint">${esc(t('mc_p'))}</p>
-    <form class="hero-f" id="mcF" autocomplete="off"><div class="hero-in"><input type="text" id="mc_q" placeholder="${esc(t('mc_ph'))}" style="border:1px solid var(--line)"></div><button class="btn" type="submit">${ico('search',16)} ${esc(t('mc_show'))}</button></form>
+    <form class="hero-f" id="mcF" autocomplete="off"><div class="hero-in"><select id="mc_g" style="width:100%;height:56px;border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-bottom:10px"><option value="">${esc(t('mc_pickgrade'))}</option>${myGrades().map(g=>`<option value="${esc(g)}">${esc(g==='\u0001T'?t('tab_faculty'):g)}</option>`).join('')}</select><input type="text" id="mc_q" placeholder="${esc(t('mc_ph'))}" style="border:1px solid var(--line)"></div><button class="btn" type="submit">${ico('search',16)} ${esc(t('mc_show'))}</button></form>
     <div id="mc_msg" class="hint" style="margin-top:10px"></div></div>`;
     $('#mcF').onsubmit=e=>{e.preventDefault();myCardFind($('#mc_q').value)};
+    $('#mc_q').oninput=e=>myCardList(e.target.value);$('#mc_g').onchange=()=>myCardList($('#mc_q').value);
     return;
   }
   const ls=db.loans.filter(l=>l.memberId===m.id).sort(byNewest);
@@ -2290,11 +2293,27 @@ V.mycard=function(){
   ${ls.length?`<div class="mylist">${ls.map(l=>{const b=bk(l);return`<div class="myrow">${b?coverThumb(b,52):''}<div class="tx"><b>${esc(loanTitle(l))}</b><small>${esc(b?.author||'')}</small></div><div class="dts"><span>${esc(t('borrow_date'))}: <b>${fmt(l.out)}</b></span><span>${esc(l.returned?t('return_date')+': ':t('due_date_s')+': ')}<b>${fmt(l.returned||l.due)}</b></span></div></div>`}).join('')}</div>`:`<div class="empty">${esc(t('mc_none'))}</div>`}
   <div style="margin-top:14px"><button class="btn alt" data-act="my-clear">${esc(t('mc_exit'))}</button></div></div>`;
 };
+function myGrades(){
+  const g=[...new Set(db.members.filter(m=>m.type!=='مدرس'&&m.grade).map(m=>m.grade))].sort((a,b)=>String(a).localeCompare(String(b),'ar',{numeric:true}));
+  if(db.members.some(m=>m.type==='مدرس'))g.push('\u0001T');
+  return g;
+}
+function myCardMatches(q){
+  const gsel=($('#mc_g')||{}).value||'';if(!gsel)return[];
+  const ws=norm(q).split(/\s+/).filter(Boolean);if(!ws.length)return[];
+  return db.members.filter(m=>(gsel==='\u0001T'?m.type==='مدرس':(m.type!=='مدرس'&&m.grade===gsel))&&ws.every(w=>norm(m.name).includes(w))).slice(0,12);
+}
+function myCardList(q){
+  const msg=$('#mc_msg');if(!msg)return;
+  if(norm(q).length<2){msg.innerHTML='';return}
+  const c=myCardMatches(q);
+  msg.innerHTML=c.length?c.map(m=>`<button type="button" class="mc-pick" data-act="my-pick" data-id="${esc(m.id)}"><span><b>${esc(m.name)}</b></span></button>`).join(''):esc(t('mc_nf'));
+}
 function myCardFind(q){
-  q=norm(q);const msg=$('#mc_msg');if(!q){msg.textContent=t('mc_need');return}
-  const c=db.members.filter(m=>norm(m.name)===q||norm(m.code)===q);
+  const msg=$('#mc_msg');if(!$('#mc_g').value){msg.textContent=t('mc_pickgrade');return}if(norm(q).length<2){msg.textContent=t('mc_need');return}
+  const c=myCardMatches(q);
   if(c.length===1){state.myCard=c[0].id;render();return}
-  msg.textContent=c.length?t('mc_many'):t('mc_nf');
+  myCardList(q);
 }
 
 /* ============================================================
@@ -2302,7 +2321,7 @@ function myCardFind(q){
    ============================================================ */
 const adminName=()=>lget('lib_admin','');
 const ADMIN_ACTS=new Set(['book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
-const GUEST_OK=new Set(['my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
+const GUEST_OK=new Set(['my-pick','my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
 function fmtClock(){
   const L=isAr()?'ar-EG':'en-US',n=new Date();
   const time=n.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'});
@@ -2557,6 +2576,7 @@ document.addEventListener('click',async e=>{
   switch(act){
     case'close-modal':closeModal();break;
     case'set-lang':if(id!==LANG)setLang(id);break;
+    case'my-pick':state.myCard=id;render();break;
     case'my-clear':state.myCard=null;render();break;
     case'toggle-view':DESK=!DESK;lset('lib_view',DESK?'desk':'mob');applyView();buildTop();render();break;
     case'toggle-theme':THEME=THEME==='dark'?'light':'dark';lset('lib_theme',THEME);applyLang();buildTop();render();break;
