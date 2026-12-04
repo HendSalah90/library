@@ -374,6 +374,8 @@ td.note{min-width:150px;max-width:260px}td.note span{display:block;margin-bottom
 
 #mc_msg{display:flex;flex-direction:column;gap:6px;max-width:560px}.mc-pick{display:flex;align-items:center;gap:10px;text-align:start;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.mc-pick:hover{background:var(--soft)}.mc-pick span b{display:block}.mc-pick small{color:var(--muted)}
 
+.dsh{position:sticky;top:0;z-index:300;background:#fff3bf;color:#5c3d00;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;border-bottom:2px solid #f0b400}.dsh button{border:0;background:none;font-size:18px}
+
 </style>
 </head>
 <body>
@@ -401,7 +403,7 @@ nav_members:['الطلاب / هيئة التدريس','Students / Faculty'],nav_
 nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير','Reports'],nav_settings:['الإعدادات والمزامنة','Settings & Sync'],
 hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['المدير','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
-gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اختاري المرحلة / الصف أولًا','Choose your grade first'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اختاري المرحلة / الصف أولًا','Choose your grade first'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],desk_site_hint:['متصفح الموبايل في وضع «موقع سطح المكتب» فتظهر الشاشة صغيرة. اضغطي ⋮ في المتصفح وأزيلي علامة «موقع سطح المكتب».','Your phone browser is in "Desktop site" mode, so the page looks tiny. Open the ⋮ menu and untick "Desktop site".'],img_converting:['جارٍ تحويل الصورة تلقائيًا إلى صيغة مدعومة...','Converting the image automatically...'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to borrow'],
 st_borrowed:['المستعار','Borrowed'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a borrowing?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -850,8 +852,8 @@ function doBorrow(m,b,due,note,out){
   const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out:out||today(),due,returned:null,note:note||'',by:meName()};
   db.loans.push(l);addLog('borrow',`${m.name} ← ${b.title}`,b.gen||b.code);save();return l;
 }
-function doQuick(m,pic,tmpTitle,due,note){
-  const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:'',memberId:m.id,out:today(),due,returned:null,note:note||'',by:meName(),quick:true,pic:pic||'',tmpTitle:tmpTitle||''};
+function doQuick(m,pic,tmpTitle,due,note,out){
+  const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:'',memberId:m.id,out:out||today(),due,returned:null,note:note||'',by:meName(),quick:true,pic:pic||'',tmpTitle:tmpTitle||''};
   db.loans.push(l);addLog('quick',`${m.name} ← ${tmpTitle||t('quick_untitled')}`,'');save();return l;
 }
 function doReturn(l,note){
@@ -1079,13 +1081,29 @@ function ask(o){
 }
 
 /* ---------- الصور: ضغط، كاميرا، مربع اختيار ---------- */
-function loadImg(file){
+function _decode(file){
   return new Promise((res,rej)=>{
     const url=URL.createObjectURL(file),img=new Image();
     img.onload=()=>{URL.revokeObjectURL(url);res(img)};
-    img.onerror=async()=>{URL.revokeObjectURL(url);try{if(window.createImageBitmap){const bm=await createImageBitmap(file);return res(bm)}}catch(e){}rej(new Error((file.type||file.name.split('.').pop()||'?')+' — '+t('img_bad')))};
+    img.onerror=async()=>{URL.revokeObjectURL(url);try{if(window.createImageBitmap){return res(await createImageBitmap(file))}}catch(e){}rej(new Error('decode'))};
     img.src=url;
   });
+}
+const _isHeic=f=>/heic|heif/i.test(f.type||'')||/\.(heic|heif)$/i.test(f.name||'');
+function _loadScript(src){return new Promise((ok,no)=>{if(window.heic2any)return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('net'));document.head.appendChild(s)})}
+async function loadImg(file){
+  try{return await _decode(file)}catch(e){}
+  /* صيغة غير مدعومة في المتصفح (HEIC من الآيفون مثلًا): نحوّلها تلقائيًا */
+  if(_isHeic(file)||!file.type){
+    try{
+      toast(t('img_converting'),'ok');
+      await _loadScript('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');
+      let out=await window.heic2any({blob:file,toType:'image/jpeg',quality:.85});
+      if(Array.isArray(out))out=out[0];
+      return await _decode(out);
+    }catch(e){}
+  }
+  throw new Error((file.type||(file.name||'').split('.').pop()||'?')+' — '+t('img_bad'));
 }
 async function fileToJpeg(file,max=300,q=.78){
   const img=await loadImg(file),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.min(1,max/Math.max(iw,ih)),c=document.createElement('canvas');
@@ -1110,7 +1128,7 @@ const picBoxHTML=(id,src)=>`<div class="picbox" id="${id}"><div class="pv">${src
 function mountPic(id,max,facing){
   const box=$('#'+id);let val;const pv=box.querySelector('.pv'),del=box.querySelector('[data-p=del]');
   const show=src=>{pv.innerHTML=src?`<img src="${src}" alt="">`:ico('image',34);del.hidden=!src};
-  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*,.heic,.heif,.webp,.avif,.bmp,.tif,.tiff,.gif,.jfif';
   const setBlob=async f=>{try{val=await fileToJpeg(f,max);show(val)}catch(e){toast(t('img_bad'),'err')}};
   inp.onchange=()=>{const f=inp.files[0];inp.value='';f&&setBlob(f)};
   box.querySelector('[data-p=file]').onclick=()=>inp.click();
@@ -1970,8 +1988,9 @@ function quickForm(){
     <div class="full"><label>${esc(t('f_member'))} *</label><input type="text" id="q_mem" autocomplete="off" placeholder="${esc(t('member_ph'))}"><div class="info" id="q_info"></div></div>
     <div class="full"><label>${esc(t('quick_photo'))}</label>${picBoxHTML('pb_q','')}</div>
     <div class="full"><label>${esc(t('quick_title'))}</label><input type="text" id="q_title"></div>
+    <div><label>${esc(t('borrow_date'))}</label><input type="date" id="q_out" value="${today()}"></div>
     <div><label>${esc(t('due_date_s'))}</label><input type="date" id="q_due"></div>
-    <div><label>${esc(t('loan_note'))}</label><input type="text" id="q_note"></div>
+    <div class="full"><label>${esc(t('loan_note'))}</label><input type="text" id="q_note"></div>
   </div>
   <div class="foot"><button class="btn" id="f_save">${esc(t('save'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
     const pic=mountPic('pb_q',1000);let touched=false;$('#q_due').oninput=()=>touched=true;
@@ -1980,15 +1999,17 @@ function quickForm(){
       if(!m){i.className='info bad';i.textContent=t('member_nf');return}
       i.className='info';const r=rule(m),ls=memLoans(m.id);
       i.innerHTML=`<div class="row"><span class="rowl">${avatar(m,40)}<b>${esc(m.name)}</b></span><span>${esc(t('borrowed_now'))} ${ls.length}/${r.max}</span></div>`;
-      if(!touched)$('#q_due').value=addDays(today(),r.days)};
+      if(!touched)$('#q_due').value=addDays($('#q_out').value||today(),r.days)};
+    $('#q_out').oninput=()=>{touched=false;upd()};
     $('#q_mem').oninput=()=>{touched=false;upd()};upd();suggest($('#q_mem'),memberSuggest,()=>{touched=false;upd()});
     $('#f_save').onclick=()=>{
       const m=findMember($('#q_mem').value);if(!m)return toast(t('pick_member'),'err');
       const pv=pic.get(),title=$('#q_title').value.trim();
       if(!pv&&!title)return toast(t('quick_need'),'err');
       const r=rule(m);if(memLoans(m.id).length>=r.max)return toast(t('max_reached',m.name,r.max),'err');
-      const d=$('#q_due').value||addDays(today(),r.days);if(d<today())return toast(t('due_past'),'err');
-      doQuick(m,pv?imgPut('loan',pv):'',title,d,$('#q_note').value.trim());
+      const out=$('#q_out').value||today();if(out>today())return toast(t('out_future'),'err');
+      const d=$('#q_due').value||addDays(out,r.days);if(d<out)return toast(t('due_past'),'err');
+      doQuick(m,pv?imgPut('loan',pv):'',title,d,$('#q_note').value.trim(),out);
       closeModal();renderShell();toast(t('quick_ok',m.name),'ok');if(state.view==='loans')render();
     };
     bindEnter('#f_save');
@@ -2673,7 +2694,12 @@ $('#fileP').onchange=e=>{const fs=[...e.target.files];e.target.value='';uploadPh
 $('#fileL').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{db.settings.logo=await imageToDataURL(f);db.settingsU=Date.now();save();render()}catch(_){toast(t('img_bad'),'err')}};
 $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
 
-(async()=>{await imgLoad();load();loadSess();applyLang();buildTop();render();initSync();registerSW()})();
+(async()=>{await imgLoad();load();loadSess();applyLang();buildTop();render();initSync();registerSW();deskSiteHint()})();
+function deskSiteHint(){
+  try{if(DESK||Math.min(screen.width,screen.height)>600||innerWidth<800||sessionStorage.getItem('dsh'))return}catch(e){return}
+  const d=document.createElement('div');d.className='dsh';d.innerHTML=`<span>${esc(t('desk_site_hint'))}</span><button type="button">✕</button>`;
+  d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('dsh','1')}catch(e){}};document.body.prepend(d);
+}
 
 </script>
 </body>
