@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem("lib_view")==="desk")document.querySelector("meta[name=viewport]").setAttribute("content","width=1100,initial-scale="+(screen.width/1100).toFixed(3)+",minimum-scale=0.2,maximum-scale=5")}catch(e){}</script>
 <title>Smart Library</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1a66">
@@ -2578,7 +2579,7 @@ document.addEventListener('click',async e=>{
     case'set-lang':if(id!==LANG)setLang(id);break;
     case'my-pick':state.myCard=id;render();break;
     case'my-clear':state.myCard=null;render();break;
-    case'toggle-view':DESK=!DESK;lset('lib_view',DESK?'desk':'mob');applyView();buildTop();render();break;
+    case'toggle-view':DESK=!DESK;lset('lib_view',DESK?'desk':'mob');location.reload();break;
     case'toggle-theme':THEME=THEME==='dark'?'light':'dark';lset('lib_theme',THEME);applyLang();buildTop();render();break;
     case'fullscreen':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}break;
     case'login':showLogin();break;
