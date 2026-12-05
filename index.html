@@ -376,6 +376,21 @@ td.note{min-width:150px;max-width:260px}td.note span{display:block;margin-bottom
 
 .dsh{position:sticky;top:0;z-index:300;background:#fff3bf;color:#5c3d00;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;border-bottom:2px solid #f0b400}.dsh button{border:0;background:none;font-size:18px}
 
+.cls .lgs{margin-top:2px;font-size:11.5px;color:var(--muted)}
+
+.badrow>td{background:color-mix(in srgb,#ff922b 18%,var(--card))!important}.badrow>td:first-child{box-shadow:inset 4px 0 0 #e8590c}
+
+.mfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px}.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin:0}.chk input{width:18px;height:18px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.doc{padding:16px}.doc .dh{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.doc .dh b{font-size:17px;flex:1;min-width:140px}.doc .db{white-space:pre-wrap;line-height:1.9;font-size:14.5px;max-height:260px;overflow:auto}.doc .dimg{max-width:100%;border-radius:12px;margin-top:10px;cursor:zoom-in}.doc .act{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.msgsel{width:18px;height:18px}
+
+.covgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;margin-top:12px}
+.cvc{text-align:center;background:var(--card,#fff);border-radius:10px;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cvi{aspect-ratio:2/3;background:#eef0f5;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cvi img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.cvt{font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl1{font-weight:700;font-size:13px;margin-top:2px}.cl2{font-size:13px;direction:ltr}
+
 </style>
 </head>
 <body>
@@ -403,7 +418,8 @@ nav_members:['الطلاب / هيئة التدريس','Students / Faculty'],nav_
 nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير','Reports'],nav_settings:['الإعدادات والمزامنة','Settings & Sync'],
 hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['المدير','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
-gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اختاري المرحلة / الصف أولًا','Choose your grade first'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],desk_site_hint:['متصفح الموبايل في وضع «موقع سطح المكتب» فتظهر الشاشة صغيرة. اضغطي ⋮ في المتصفح وأزيلي علامة «موقع سطح المكتب».','Your phone browser is in "Desktop site" mode, so the page looks tiny. Open the ⋮ menu and untick "Desktop site".'],img_converting:['جارٍ تحويل الصورة تلقائيًا إلى صيغة مدعومة...','Converting the image automatically...'],nav_textbooks:['الكتب المنهجية','Textbooks'],tb_note:['خاصة بالأدمن فقط، ومنفصلة عن جرد المكتبة واليومية والتقارير. تُسجَّل عليها استعارات المدرسين فقط.','Admin only. Separate from the library catalogue, daily work and reports. Only teacher loans are recorded.'],tb_search_ph:['ابحث بالعنوان أو ISBN أو المادة...','Search title, ISBN or subject...'],tb_all_ed:['كل الطبعات','All editions'],tb_new:['كتاب منهجي جديد','New textbook'],tb_edit:['تعديل الكتاب المنهجي','Edit textbook'],tb_edition:['الطبعة','Edition'],tb_ed_t:['طبعة المعلم (Teacher Edition)','Teacher Edition'],tb_ed_s:['طبعة الطالب (Student Edition)','Student Edition'],tb_ed_o:['أخرى','Other'],tb_subject:['المادة','Subject'],tb_lend:['إعارة لمدرس','Lend to teacher'],tb_teacher:['المدرس','Teacher'],tb_teacher_nf:['اختاري مدرسًا مسجلًا في هيئة التدريس','Choose a registered teacher'],tb_none_avail:['لا توجد نسخ متاحة','No copies available'],tb_empty:['لا توجد كتب منهجية بعد. أضيفي كتابًا أو استوردي ملف Excel.','No textbooks yet. Add one or import an Excel file.'],tb_no_loans:['لا توجد استعارات لهذا الكتاب','No loans for this textbook'],tb_del_loan_q:['حذف سجل هذه الاستعارة؟','Delete this loan record?'],optional:['اختياري','optional'],tb_card_h:['الكتب المنهجية المستعارة','Textbooks borrowed'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اختاري المرحلة / الصف أولًا','Choose your grade first'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],desk_site_hint:['متصفح الموبايل في وضع «موقع سطح المكتب» فتظهر الشاشة صغيرة. اضغطي ⋮ في المتصفح وأزيلي علامة «موقع سطح المكتب».','Your phone browser is in "Desktop site" mode, so the page looks tiny. Open the ⋮ menu and untick "Desktop site".'],img_converting:['جارٍ تحويل الصورة تلقائيًا إلى صيغة مدعومة...','Converting the image automatically...'],nav_textbooks:['الكتب المنهجية','Textbooks'],tb_note:['خاصة بالأدمن فقط، ومنفصلة عن جرد المكتبة واليومية والتقارير. تُسجَّل عليها استعارات المدرسين فقط.','Admin only. Separate from the library catalogue, daily work and reports. Only teacher loans are recorded.'],tb_search_ph:['ابحث بالعنوان أو ISBN أو المادة...','Search title, ISBN or subject...'],tb_all_ed:['كل الطبعات','All editions'],tb_new:['كتاب منهجي جديد','New textbook'],tb_edit:['تعديل الكتاب المنهجي','Edit textbook'],tb_edition:['الطبعة','Edition'],tb_ed_t:['طبعة المعلم (Teacher Edition)','Teacher Edition'],tb_ed_s:['طبعة الطالب (Student Edition)','Student Edition'],tb_ed_o:['أخرى','Other'],tb_subject:['المادة','Subject'],tb_lend:['إعارة لمدرس','Lend to teacher'],tb_teacher:['المدرس','Teacher'],tb_teacher_nf:['اختاري مدرسًا مسجلًا في هيئة التدريس','Choose a registered teacher'],tb_none_avail:['لا توجد نسخ متاحة','No copies available'],tb_empty:['لا توجد كتب منهجية بعد. أضيفي كتابًا أو استوردي ملف Excel.','No textbooks yet. Add one or import an Excel file.'],tb_no_loans:['لا توجد استعارات لهذا الكتاب','No loans for this textbook'],tb_del_loan_q:['حذف سجل هذه الاستعارة؟','Delete this loan record?'],optional:['اختياري','optional'],tb_card_h:['الكتب المنهجية المستعارة','Textbooks borrowed'],lg_ar_s:['Ar','Ar'],lg_fo_s:['E','E'],f_edition:['الطبعة','Edition'],edition_ph:['مثال: الطبعة الثانية 2024','e.g. 2nd edition 2024'],no_title_ph:['(بدون عنوان)','(no title)'],k_issues:['يحتاج مراجعة ⚠','Needs review ⚠'],iss_title:['بدون عنوان','No title'],iss_gen:['الرقم العام مكرر','Duplicate general no.'],iss_code:['الكود مكرر','Duplicate code'],iss_year:['سنة النشر غير صحيحة','Invalid year'],iss_lang:['اللغة غير معروفة','Unknown language'],n_issues:['{0} كتاب يحتاج مراجعة','{0} book(s) need review'],n_issues_sub:['صفوف مستوردة بها بيانات ناقصة أو مكررة، وتظهر بلون مميز','Imported rows with missing or duplicate data, highlighted'],import_issues:['⚠ {0} كتاب بحاجة لمراجعة وظهرت بلون مميز في إدارة الكتب','⚠ {0} book(s) need review, highlighted in Books'],import_rej:['⚠ {0} صف لم يُستورد وتم تنزيله في ملف منفصل مع السبب','⚠ {0} row(s) not imported, downloaded in a separate file with the reason'],rej_reason:['سبب عدم الاستيراد','Reason'],rej_no_title:['العنوان فارغ','Empty title'],rej_no_name:['الاسم فارغ','Empty name'],rej_book_nf:['الكتاب غير موجود','Book not found'],rej_mem_nf:['العضو غير موجود','Member not found'],rej_no_date:['تاريخ الإعارة غير صالح','Invalid loan date'],nav_docs:['السجلات والسياسات','Records & Policies'],docs_h:['السجلات والسياسات','Records & Policies'],docs_hint:['مستندات المكتبة: السياسة والنماذج والإرشادات','Library documents: policy, forms and guides'],docs_empty:['لا توجد مستندات متاحة بعد','No documents available yet'],doc_new:['مستند جديد','New document'],doc_edit:['تعديل المستند','Edit document'],doc_cat:['التصنيف','Category'],doc_body:['النص','Text'],doc_image:['صورة أو ملف مصوّر (اختياري)','Image (optional)'],doc_who:['يظهر لـ','Visible to'],doc_v_guest:['المستفيد','Visitors'],doc_v_staff:['الأخصائي','Specialists'],doc_admin_always:['الأدمن يرى كل المستندات دائمًا','The admin always sees every document'],doc_del_q:['حذف المستند «{0}»؟','Delete document \"{0}\"?'],
+msg_col:['رسالة','Message'],msg_btn_out:['رسالة استلام','Receipt message'],msg_btn_ret:['رسالة إرجاع','Return message'],msg_pick_out:['علّمي بالمربع الكتب المراد إرسال رسالة استلامها من جدول الكارت','Tick the loans to include in the receipt message'],msg_pick_ret:['علّمي الكتب المُرجَعة المراد إرسال رسالة إرجاعها','Tick the returned loans to include'],msg_fields_h:['اختاري البيانات التي ستُرسل في الرسالة:','Choose what to include in the message:'],msg_attach_card:['إرفاق صورة كارت الاستعارة','Attach the loan card image'],msg_preview:['معاينة الرسالة (يمكن تعديلها)','Preview (editable)'],msg_to:['سترسل إلى: {0}','Will be sent to: {0}'],msg_no_phone:['لا يوجد رقم موبايل، سيُفتح واتساب لاختيار جهة الاتصال','No phone number; WhatsApp will let you pick a contact'],msg_privacy:['الرسالة تحتوي فقط على ما تعلّميه أعلاه. لا تُرسل بيانات طلاب ولا معلومات أخرى.','Only the ticked data is included. No student data is sent.'],msg_send:['إرسال عبر واتساب','Send via WhatsApp'],msg_img_saved:['تم حفظ صورة الكارت، أرفقيها يدويًا في واتساب','Card image saved; attach it manually in WhatsApp'],msg_lib:['مكتبة المدرسة','School Library'],msg_dear:['السيد/ة {0}','Dear {0}'],msg_out_h:['تم تسجيل استلام ما يلي من المكتبة:','The following was received from the library:'],msg_ret_h:['تم إرجاع ما يلي إلى المكتبة:','The following was returned to the library:'],msg_ask:['للتأكيد برجاء الرد بكلمة (تم).','Please reply (OK) to confirm.'],msg_card_out:['كارت استلام','Receipt card'],msg_card_ret:['كارت إرجاع','Return card'],msg_ack_btn:['تم الاستلام','Mark received'],msg_acked:['تم الاستلام','Received'],msg_sent_out:['أُرسلت','Sent'],msg_sent_ret:['إرجاع أُرسل','Return sent'],f_isbn:['ISBN','ISBN'],copied:['تم النسخ','Copied'],mf_school:['اسم المدرسة','School name'],mf_name:['اسم المستلم','Recipient name'],mf_title:['عنوان الكتاب','Title'],mf_author:['المؤلف','Author'],mf_isbn:['ISBN','ISBN'],mf_edition:['الطبعة','Edition'],mf_gen:['الرقم العام','General no.'],mf_code:['كود الكتاب','Book code'],mf_date:['التاريخ','Date'],mf_date_out:['تاريخ الاستلام','Received on'],mf_date_ret:['تاريخ الإرجاع','Returned on'],mf_time:['الساعة','Time'],mf_due:['تاريخ الاستحقاق','Due date'],mf_note:['الملاحظة','Note'],mf_ask:['طلب الرد بكلمة (تم)','Ask for a reply (OK)'],nav_covers:['معرض الأغلفة','Covers gallery'],cov_h:['معرض أغلفة الكتب','Book covers gallery'],cov_hint:['للأدمن فقط','Admin only'],cov_print:['طباعة (A4)','Print (A4)'],cov_ph:['ابحثي بالرقم العام أو العنوان أو الكود أو التصنيف...','Search by general no., title, code or class...'],cov_all:['إظهار الكتب التي بلا غلاف أيضًا','Include books without a cover'],cov_count:['عدد الأغلفة: {0}','Covers: {0}'],cov_more:['و {0} غلاف آخر (ابحثي أو اطبعي لرؤية الكل)','and {0} more (search or print to see all)'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to borrow'],
 st_borrowed:['المستعار','Borrowed'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a borrowing?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -669,7 +685,7 @@ upload_fail_p:['تعذّر رفع {0} صورة (الصيغة غير مدعومة
    النواة: التفضيلات، البيانات، ديوي العشري، الدوال المساعدة
    ============================================================ */
 const KEY='school_library_v1';
-const COLS=['books','members','loans','sections','logs','inventories','staff','folders','textbooks','tbloans'];
+const COLS=['books','members','loans','sections','logs','inventories','staff','folders','textbooks','tbloans','docs'];
 const lget=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let LANG=lget('lib_lang','ar');
@@ -694,8 +710,8 @@ const OLDCAT={'أدب وروايات':'892','تراث':'892','علوم إسلا�
 
 /* ---------- البيانات ---------- */
 const defaults=()=>({
-  books:[],members:[],loans:[],sections:[],logs:[],inventories:[],staff:[],folders:[],textbooks:[],tbloans:[],deleted:[],settingsU:0,
-  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat El Maadi American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:183,newMig:1,adminName:'',adminPic:'',adminPin:'',adminRec:''},
+  books:[],members:[],loans:[],sections:[],logs:[],inventories:[],staff:[],folders:[],textbooks:[],tbloans:[],docs:[],deleted:[],settingsU:0,
+  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat El Maadi American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:183,msgF:{},msgImg:0,newMig:1,adminName:'',adminPic:'',adminPin:'',adminRec:''},
   meta:{lastBackup:null,nextId:1}
 });
 function mergeSettings(o){const d=defaults().settings;o=o||{};return{...d,...o,student:{...d.student,...o.student},teacher:{...d.teacher,...o.teacher}}}
@@ -717,7 +733,7 @@ function migrate(){
       if(c==='members'&&r.pic===undefined)r.pic='';
     });
   });
-  ['sections','logs','inventories','staff','folders','textbooks','tbloans'].forEach(c=>{db[c]=db[c]||[];db[c].forEach(r=>{if(!r.u)r.u=now})});
+  ['sections','logs','inventories','staff','folders','textbooks','tbloans','docs'].forEach(c=>{db[c]=db[c]||[];db[c].forEach(r=>{if(!r.u)r.u=now})});
   db.deleted=db.deleted||[];db.settingsU=db.settingsU||0;
   if(db.settings.schoolEn==='Manarat American School'){db.settings.schoolEn='Manarat El Maadi American School'}
   if(db.settings.school==='مدرسة المنارة المعادي الأمريكية'&&!db.settingsU)db.settings.school='مدرسة المنارة الأمريكية'
@@ -837,7 +853,7 @@ function findMember(txt){
 }
 function findBook(txt){
   const q=norm(txt);if(!q)return null;
-  const ex=db.books.find(b=>norm(b.code)===q)||db.books.filter(b=>b.gen&&norm(b.gen)===q).sort((a,b)=>(avail(b)>0)-(avail(a)>0))[0]||db.books.find(b=>norm(`${b.gen||b.code} — ${b.title}`)===q);
+  const ex=db.books.find(b=>norm(b.code)===q)||db.books.find(b=>b.isbn&&norm(latin(b.isbn))===norm(latin(txt)))||db.books.filter(b=>b.gen&&norm(b.gen)===q).sort((a,b)=>(avail(b)>0)-(avail(a)>0))[0]||db.books.find(b=>norm(`${b.gen||b.code} — ${b.title}`)===q);
   if(ex)return ex;
   const c=db.books.filter(b=>norm(b.title)===q);
   return c.find(b=>avail(b)>0)||c[0]||null;
@@ -845,7 +861,7 @@ function findBook(txt){
 const kindOf=b=>{const n=norm((b.notes||'')+' '+(b.kind||''));if(/نوفل|novel|روا?ي/.test(n))return'novel';if(/قصه|قصص|stor/.test(n))return'story';return''};
 const isNewBook=b=>{if(!b.added)return false;const d=diffDays(b.added,today());return d>=0&&d<=(+db.settings.newDays||30)};
 const codePrefix=lang=>lang==='ar'?'AR-':'FO-';
-const titleKey=b=>norm(b.title)+'|'+norm(b.author);
+const titleKey=b=>norm(b.title)+'|'+norm(b.author)+'|'+norm(b.edition||'');
 function titleStats(){const m={};db.books.forEach(b=>{const k=titleKey(b),e=m[k]||(m[k]={n:0,av:0});e.n+=(+b.copies||1);e.av+=avail(b)});return m}
 const loanTitle=l=>{const b=bookOf(l);return b?b.title:(l.tmpTitle||t('quick_untitled'))};
 function doBorrow(m,b,due,note,out){
@@ -857,7 +873,7 @@ function doQuick(m,pic,tmpTitle,due,note,out){
   db.loans.push(l);addLog('quick',`${m.name} ← ${tmpTitle||t('quick_untitled')}`,'');save();return l;
 }
 function doReturn(l,note){
-  const f=fineOf(l);l.returned=today();l.retBy=meName();if(note!==undefined&&note!==null)l.note=note;touch(l);
+  const f=fineOf(l);l.returned=today();l.rts=Date.now();l.retBy=meName();if(note!==undefined&&note!==null)l.note=note;touch(l);
   const b=bookOf(l),m=memOf(l);
   addLog('return',`${m?m.name:'?'} → ${loanTitle(l)} (${loanDays(l)} ${t('days')})`,b?(b.gen||b.code):'');
   save();return{days:loanDays(l),late:lateDays(l),fine:f};
@@ -884,10 +900,10 @@ function resolveSec(c){
 }
 function secStats(){
   const m={},cache={},bd={};
-  const E=c=>m[c]||(m[c]={titles:0,copies:0,loans:0,own:0});
+  const E=c=>m[c]||(m[c]={titles:0,copies:0,loans:0,own:0,ar:0,fo:0});
   db.books.forEach(b=>{
     const c=resolveSec(b.dewey);bd[b.id]=c;if(!c)return;
-    [c,...ancestorsOf(c,cache)].forEach(k=>{const e=E(k);e.titles++;e.copies+=(+b.copies||0)});
+    const cp=+b.copies||0,isAr=codePrefix(b.lang)==='AR';[c,...ancestorsOf(c,cache)].forEach(k=>{const e=E(k);e.titles+=(+b.titlesN||1);e.copies+=cp;if(isAr)e.ar+=cp;else e.fo+=cp});
     E(c).own++;
   });
   db.loans.forEach(l=>{const c=bd[l.bookId];if(!c)return;[c,...ancestorsOf(c,cache)].forEach(k=>E(k).loans++)});
@@ -911,6 +927,7 @@ const sectionDatalist=()=>db.sections.slice().sort(codeSort).map(s=>`<option val
 /* ---------- التنبيهات (محسوبة) ---------- */
 function notifList(){
   const out=[],td=today(),byMem={};
+  if(isAdmin()){const n=issueBooks().length;if(n)out.push({k:'issues',pri:0,title:t('n_issues',n),sub:t('n_issues_sub'),when:'',color:'#e8590c',go:'books',issues:1})}
   db.loans.filter(isLate).forEach(l=>{(byMem[l.memberId]=byMem[l.memberId]||[]).push(l)});
   Object.entries(byMem).forEach(([mid,ls])=>{
     const m=byId(db.members,mid);
@@ -967,6 +984,30 @@ const tbEdLabel=e=>t(e==='teacher'?'tb_ed_t':e==='student'?'tb_ed_s':'tb_ed_o');
 const tbOut=tb=>db.tbloans.filter(l=>l.tbId===tb.id&&!l.returned).reduce((a,l)=>a+(+l.qty||1),0);
 const tbAvail=tb=>Math.max(0,(+tb.copies||0)-tbOut(tb));
 function parseEdition(v){const s=String(v||'');return /معلم|مدرس|teacher|\bte\b/i.test(s)?'teacher':/طالب|طلاب|student|\bse\b/i.test(s)?'student':'other'}
+
+/* تاريخ ورود الكتاب من الملاحظات: 2026-11-15 | 15/11/2026 | 11/2026 | نوفمبر 2026 | معرض الكتاب ديسمبر 2026 */
+const AR_MONTHS=[['يناير','كانون الثاني','jan'],['فبراير','شباط','feb'],['مارس','آذار','mar'],['أبريل|ابريل|إبريل','نيسان','apr'],['مايو','أيار','may'],['يونيو|يونية','حزيران','jun'],['يوليو|يولية','تموز','jul'],['أغسطس|اغسطس','آب','aug'],['سبتمبر','أيلول','sep'],['أكتوبر|اكتوبر','تشرين الأول','oct'],['نوفمبر','تشرين الثاني','nov'],['ديسمبر','كانون الأول','dec']];
+function parseArrival(notes){
+  const s=latin(String(notes||'')).replace(/[\u200e\u200f]/g,''),p2=n=>String(n).padStart(2,'0');
+  const ok=(y,m,d)=>y>=2000&&y<=2100&&m>=1&&m<=12&&d>=1&&d<=31?`${y}-${p2(m)}-${p2(d)}`:'';
+  let m=s.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);if(m&&ok(+m[1],+m[2],+m[3]))return ok(+m[1],+m[2],+m[3]);
+  m=s.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);if(m&&ok(+m[3],+m[2],+m[1]))return ok(+m[3],+m[2],+m[1]);
+  m=s.match(/(\d{1,2})[-/.](\d{4})/);if(m&&ok(+m[2],+m[1],1))return ok(+m[2],+m[1],1);
+  for(let i=0;i<12;i++){const re=new RegExp('('+AR_MONTHS[i].join('|')+')[^\\d]{0,6}(\\d{4})','i');const x=s.match(re);if(x&&ok(+x[2],i+1,1))return ok(+x[2],i+1,1)}
+  return '';
+}
+
+/* ---------- مشاكل البيانات (تُحسب لحظيًا وتختفي بمجرد التصحيح) ---------- */
+function bookIssues(b){
+  const r=[],g=latin(String(b.gen||'')),yr=latin(String(b.year||'')).trim();
+  if(!String(b.title||'').trim())r.push('iss_title');
+  if(g&&db.books.some(x=>x.id!==b.id&&x.gen&&norm(latin(x.gen))===norm(g)&&codePrefix(x.lang)===codePrefix(b.lang)))r.push('iss_gen');
+  if(b.code&&db.books.some(x=>x.id!==b.id&&norm(x.code)===norm(b.code)))r.push('iss_code');
+  if(yr&&!(/^\d{4}$/.test(yr)&&+yr>=1700&&+yr<=new Date().getFullYear()+1))r.push('iss_year');
+  if(b.lang==='other')r.push('iss_lang');
+  return r;
+}
+const issueBooks=()=>db.books.filter(b=>bookIssues(b).length);
 
 /* ============================================================
    عناصر الواجهة: الأيقونات، النوافذ، الرسوم
@@ -1523,7 +1564,7 @@ function registerSW(){
    ============================================================ */
 const V={};
 const state={view:'dashboard',bookQ:'',bookSec:'',bookKind:'',bookLang:'',bt:'',ba:'',bg:'',bn:'',bookLimit:150,folder:null,memQ:'',memType:'طالب',loanQ:'',loanTab:'out',calY:null,calM:null,open:new Set()};
-const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['books','nav_books','book','g3'],['textbooks','nav_textbooks','layers','g4'],['mycard','nav_mycard','users','g2'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
+const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['books','nav_books','book','g3'],['textbooks','nav_textbooks','layers','g4'],['mycard','nav_mycard','users','g2'],['docs','nav_docs','file','g6'],['covers','nav_covers','camera','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['settings','nav_settings','sliders','g1']];
 const sumCopies=()=>db.books.reduce((a,b)=>a+(+b.copies||0),0);
 const sumDamaged=()=>db.books.reduce((a,b)=>a+(+b.damaged||0),0);
 const outNow=()=>db.loans.filter(isOut).length;
@@ -1561,7 +1602,7 @@ function heroInit(){
 function bookSuggest(q){
   const n=norm(latin(q));if(!n)return[];
   const sc=b=>{const g=norm(latin(b.gen||'')),c=norm(b.code),ti=norm(b.title);
-    if(g===n||c===n)return 0;if(g.startsWith(n)||c.startsWith(n))return 1;if(ti.startsWith(n))return 2;
+    if(g===n||c===n||norm(latin(b.isbn||''))===n)return 0;if(g.startsWith(n)||c.startsWith(n))return 1;if(ti.startsWith(n))return 2;
     if(ti.split(' ').some(w=>w.startsWith(n)))return 3;if(ti.includes(n))return 4;if(norm(b.author).includes(n))return 5;if(g.includes(n))return 6;return 9};
   return db.books.map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||((avail(a[1])>0?0:1)-(avail(b[1])>0?0:1))).slice(0,8).map(([_,b])=>{
     const a=avail(b);
@@ -1616,10 +1657,11 @@ V.dashboard=function(){
   const nots=notifList().slice(0,4);
   const lastB=db.meta.lastBackup,needB=ad&&(db.books.length||db.members.length)&&(!lastB||diffDays(lastB,td)>=7);
   const st=secStats(),tops=childrenOf(''),uncls=db.books.filter(b=>!resolveSec(b.dewey)).length;
-  const classes=tops.map((s,i)=>{const e=st[s.code]||{titles:0,copies:0};return`<button class="cls" style="--c:${CLS_COLORS[i%10]}" data-act="kf-sec" data-id="${s.code}"><span class="cn">${esc(s.code)}</span><b>${esc(secName(s))}</b><strong>${num(e.copies)}</strong><small>${esc(t('n_titles',e.titles))}</small></button>`}).join('')+(uncls?`<button class="cls" style="--c:#868e96" data-act="kf-sec" data-id="none"><span class="cn">—</span><b>${esc(t('no_section'))}</b><strong>${num(uncls)}</strong><small>&nbsp;</small></button>`:'');
+  const classes=tops.map((s,i)=>{const e=st[s.code]||{titles:0,copies:0,ar:0,fo:0};return`<button class="cls" style="--c:${CLS_COLORS[i%10]}" data-act="kf-sec" data-id="${s.code}"><span class="cn">${esc(s.code)}</span><b>${esc(secName(s))}</b><strong>${num(e.copies)}</strong><small>${esc(t('n_titles',e.titles))}</small><small class="lgs">${esc(t('lg_ar_s'))} ${num(e.ar||0)} • ${esc(t('lg_fo_s'))} ${num(e.fo||0)}</small></button>`}).join('')+(uncls?`<button class="cls" style="--c:#868e96" data-act="kf-sec" data-id="none"><span class="cn">—</span><b>${esc(t('no_section'))}</b><strong>${num(uncls)}</strong><small>&nbsp;</small></button>`:'');
   const staffOK=['go:checkout','go:loans','quick-new','go:activities'];
   const quick=[['swap','g4','q_borrow','go:checkout'],['activity','g3','q_return','go:loans'],['plus','g1','q_add_book','book-new'],['userplus','g1','q_add_member','member-new'],['upload','g5','q_import','import-xlsx'],['chart','g2','nav_reports','go:reports'],['cloud','g6','q_backup','backup']].filter(q=>ad||staffOK.includes(q[3]));
   $('#main').innerHTML=`
+  ${ad&&issueBooks().length?`<div class="alert"><span>⚠️ ${esc(t('n_issues',issueBooks().length))}</span><button class="btn warn sm" data-act="show-issues">${esc(t('view_all'))}</button></div>`:''}
   ${needB?`<div class="alert"><span>⚠️ ${esc(lastB?t('backup_old',fmt(lastB)):t('backup_none'))}</span><button class="btn warn sm" data-act="backup">${esc(t('backup_now'))}</button></div>`:''}
   ${ad&&!lockOn()?`<div class="alert"><span>🔒 ${esc(t('pin_warn'))}</span><button class="btn warn sm" data-act="pin-set">${esc(t('pin_set'))}</button></div>`:''}
   ${ad&&!db.books.length?`<div class="alert"><span>📥 ${esc(t('start_hint'))}</span><button class="btn warn sm" data-act="import-xlsx">${esc(t('import_excel'))}</button></div>`:''}
@@ -1673,13 +1715,13 @@ function calendarHTML(){
 }
 
 /* ---------- الكتب ---------- */
-const KIND_OPTS=[['','all'],['novel','k_novel'],['story','k_story'],['new','k_new'],['avail','k_avail'],['out','k_out'],['dmg','damaged']];
+const KIND_OPTS=[['','all'],['novel','k_novel'],['story','k_story'],['new','k_new'],['avail','k_avail'],['out','k_out'],['dmg','damaged'],['issues','k_issues']];
 V.books=function(){
   const ad=isAdmin();
   $('#main').innerHTML=`
   <div class="toolbar">
     <div class="grow"><input type="search" id="bq" placeholder="${esc(t('book_search_ph'))}" value="${esc(state.bookQ)}"></div>
-    <select id="bk">${KIND_OPTS.filter(([v])=>!isGuest()||['','novel','story','new'].includes(v)).map(([v,k])=>`<option value="${v}" ${state.bookKind===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select>
+    <select id="bk">${KIND_OPTS.filter(([v])=>(!isGuest()||['','novel','story','new'].includes(v))&&(v!=='issues'||ad)).map(([v,k])=>`<option value="${v}" ${state.bookKind===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select>
     <select id="bl"><option value="">${esc(t('all_langs'))}</option>${LANGS.map(l=>`<option value="${l}" ${state.bookLang===l?'selected':''}>${esc(langLabel(l))}</option>`).join('')}</select>
     ${ad?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button><button class="btn ibtn tpl" data-act="template-books" title="${esc(t('tpl_books_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-books" title="${esc(t('import_books_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-books" title="${esc(t('export_books_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
   </div>
@@ -1716,18 +1758,19 @@ function filterBooks(){
     else if(K==='avail'){if(avail(b)<1)return false}
     else if(K==='out'){if(!outCount(b.id))return false}
     else if(K==='dmg'){if(!(+b.damaged))return false}
+    else if(K==='issues'){if(!bookIssues(b).length)return false}
     if(ft&&!norm(b.title).includes(ft))return false;
     if(fa&&!norm(b.author).includes(fa))return false;
     if(fg&&!norm(latin(b.gen)).includes(fg)&&!norm(b.code).includes(fg))return false;
     if(fn&&!norm(latin(b.dewey)).startsWith(fn))return false;
-    return !q||norm([b.gen,b.code,b.title,b.author,b.publisher,b.dewey,b.year,b.notes].join(' ')).includes(q);
+    return !q||norm([b.gen,b.code,b.isbn,b.title,b.author,b.publisher,b.dewey,b.year,b.notes].join(' ')).includes(q);
   }).sort(genSort);
 }
 function fillBooksGuest(){
   const all=filterBooks(),list=all.slice(0,state.bookLimit||150);
   $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_title'))}</th><th>${esc(t('f_author'))}</th><th>${esc(t('f_publisher'))}</th><th>${esc(t('f_gen'))}</th><th>${esc(t('f_special'))}</th><th>${esc(t('status'))}</th></tr></thead><tbody>${list.map(b=>{
     const dm=(+b.damaged||0)>=(+b.copies||1),a=avail(b)>0,k=kindOf(b);
-    return`<tr><td>${coverThumb(b,34)}</td><td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title)}</button>${k?` <span class="pill ${k==='novel'?'p-purple':'p-amber'}">${esc(t(k==='novel'?'k_novel_s':'k_story_s'))}</span>`:''}${isNewBook(b)?` <span class="pill p-green">${esc(t('k_new_s'))}</span>`:''}</td><td>${esc(b.author)}</td><td>${esc(b.publisher)}</td><td><b>${esc(b.gen||'—')}</b></td><td>${esc(b.dewey||'—')}</td><td><span class="pill ${dm?'p-gray':a?'p-green':'p-amber'}">${esc(dm?t('unavailable'):a?t('available'):t('borrowed'))}</span></td></tr>`}).join('')}</tbody></table>${all.length>list.length?`<div class="hint" style="padding:8px 12px"><button class="link" data-act="books-more">${esc(t('show_more'))}</button></div>`:''}`:`<div class="empty">${esc(t('no_results'))}</div>`;
+    return`<tr><td>${coverThumb(b,34)}</td><td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title||t('no_title_ph'))}</button>${b.edition?` <small class="hint">(${esc(b.edition)})</small>`:''}${k?` <span class="pill ${k==='novel'?'p-purple':'p-amber'}">${esc(t(k==='novel'?'k_novel_s':'k_story_s'))}</span>`:''}${isNewBook(b)?` <span class="pill p-green">${esc(t('k_new_s'))}</span>`:''}</td><td>${esc(b.author)}</td><td>${esc(b.publisher)}</td><td><b>${esc(b.gen||'—')}</b></td><td>${esc(b.dewey||'—')}</td><td><span class="pill ${dm?'p-gray':a?'p-green':'p-amber'}">${esc(dm?t('unavailable'):a?t('available'):t('borrowed'))}</span></td></tr>`}).join('')}</tbody></table>${all.length>list.length?`<div class="hint" style="padding:8px 12px"><button class="link" data-act="books-more">${esc(t('show_more'))}</button></div>`:''}`:`<div class="empty">${esc(t('no_results'))}</div>`;
   labelTables();
 }
 function bookInfo(id){
@@ -1739,18 +1782,19 @@ function fillBooks(){
   const ad=isAdmin(),ts=titleStats(),all=filterBooks(),list=all.slice(0,state.bookLimit||150);
   $('#tbl').innerHTML=list.length?`<table><thead><tr><th></th><th>${esc(t('f_gen'))}</th><th>${esc(t('f_title'))}</th><th>${esc(t('f_author'))}</th><th>${esc(t('f_publisher'))}</th><th>${esc(t('f_special'))}</th><th>${esc(t('f_title_copies'))}</th><th>${esc(t('status'))}</th><th class="act"></th></tr></thead><tbody>${list.map(b=>{
     const [cls,lb]=bookStatus(b),tsn=ts[titleKey(b)]||{av:0,n:1},k=kindOf(b),sc=secByCode(resolveSec(b.dewey));
-    return`<tr><td>${coverThumb(b,34)}</td><td><b>${esc(b.gen||'—')}</b><br><small class="hint">${esc(b.code)}</small></td>
-    <td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title)}</button>${k?` <span class="pill ${k==='novel'?'p-purple':'p-amber'}">${esc(t(k==='novel'?'k_novel_s':'k_story_s'))}</span>`:''}${isNewBook(b)?` <span class="pill p-green">${esc(t('k_new_s'))}</span>`:''}</td>
+    const iss=bookIssues(b);
+    return`<tr class="${iss.length?'badrow':''}"><td>${coverThumb(b,34)}</td><td><b>${esc(b.gen||'—')}</b><br><small class="hint">${esc(b.code)}</small></td>
+    <td><button class="link" data-act="book-hist" data-id="${b.id}">${esc(b.title||t('no_title_ph'))}</button>${b.edition?` <small class="hint">(${esc(b.edition)})</small>`:''}${ad&&iss.length?` <span class="pill p-red" title="${esc(iss.map(i=>t(i)).join(' • '))}">⚠ ${esc(iss.map(i=>t(i)).join(' • '))}</span>`:''}${k?` <span class="pill ${k==='novel'?'p-purple':'p-amber'}">${esc(t(k==='novel'?'k_novel_s':'k_story_s'))}</span>`:''}${isNewBook(b)?` <span class="pill p-green">${esc(t('k_new_s'))}</span>`:''}</td>
     <td>${esc(b.author)}</td><td>${esc(b.publisher)}</td>
     <td>${b.dewey?`<b>${esc(b.dewey)}</b>${sc?`<br><small class="hint">${esc(secName(sc))}</small>`:''}`:'—'}</td>
     <td>${tsn.av} / ${tsn.n}</td><td><span class="pill ${cls}">${esc(lb)}</span></td>
     <td class="act">${ad?`<button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button><button class="btn alt sm" data-act="book-copy" data-id="${b.id}">${esc(t('add_copy'))}</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_books',all.length))}${all.length>list.length?` — <button class="link" data-act="books-more">${esc(t('show_more'))}</button>`:''}</div>`:`<div class="empty">${esc(db.books.length?t('no_results'):t('no_books'))}</div>`;
   labelTables();
 }
-const BOOK_FIELDS=[['code','f_code'],['title','f_title'],['author','f_author'],['publisher','f_publisher'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes'],['summary','f_summary']];
+const BOOK_FIELDS=[['code','f_code'],['title','f_title'],['author','f_author'],['publisher','f_publisher'],['edition','f_edition'],['isbn','f_isbn'],['year','f_year'],['gen','f_gen'],['dewey','f_special'],['lang','f_lang'],['notes','f_notes'],['summary','f_summary']];
 function bookForm(b,pre,opts){
   const edit=!!b;opts=opts||{};
-  const d=b||{title:'',author:'',publisher:'',year:'',gen:'',dewey:'',lang:'ar',notes:'',summary:'',copies:1,damaged:0,...(pre||{})};
+  const d=b||{title:'',author:'',publisher:'',year:'',gen:'',dewey:'',lang:'ar',notes:'',summary:'',edition:'',isbn:'',copies:1,damaged:0,...(pre||{})};
   const legacy=edit&&(+b.copies||1)>1;
   const cover=edit?picSrc(b.pic):(d._cover||'');
   modal(`<h3>${esc(edit?t('edit_book'):t('new_book'))}</h3>
@@ -1759,6 +1803,8 @@ function bookForm(b,pre,opts){
     <div class="full"><label>${esc(t('f_title'))} *</label><input type="text" id="f_title" value="${esc(d.title)}"></div>
     <div><label>${esc(t('f_author'))}</label><input type="text" id="f_author" value="${esc(d.author)}"></div>
     <div><label>${esc(t('f_publisher'))}</label><input type="text" id="f_pub" value="${esc(d.publisher)}"></div>
+    <div><label>${esc(t('f_edition'))}</label><input type="text" id="f_edition" value="${esc(d.edition||'')}" placeholder="${esc(t('edition_ph'))}"></div>
+    <div><label>ISBN</label><input type="text" id="f_isbn" dir="ltr" value="${esc(d.isbn||'')}"></div>
     <div><label>${esc(t('f_year'))}</label><input type="text" id="f_year" dir="ltr" value="${esc(d.year)}"></div>
     <div><label>${esc(t('f_gen'))}</label><input type="text" id="f_gen" dir="ltr" value="${esc(d.gen)}" placeholder="${esc(t('auto_ph'))}"></div>
     <div><label>${esc(t('f_special'))}</label><input type="text" id="f_dw" dir="ltr" list="dwl" autocomplete="off" value="${esc(d.dewey)}" placeholder="${esc(t('special_ph'))}"><datalist id="dwl">${sectionDatalist()}</datalist></div>
@@ -1783,7 +1829,8 @@ function bookForm(b,pre,opts){
       if(legacy){copies=Math.max(1,parseInt($('#f_copies').value)||1);dmg=Math.max(0,parseInt($('#f_dmgn').value)||0);
         if(dmg>copies)return toast(t('dmg_gt'),'err');if(copies-dmg<outCount(b.id))return toast(t('copies_lt_out',outCount(b.id)),'err')}
       else if(edit&&dmg&&outCount(b.id))return toast(t('dmg_out'),'err');
-      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,code,notes:$('#f_notes').value.trim(),summary:$('#f_summary').value.trim(),copies,damaged:dmg};
+      const rec={title,author:$('#f_author').value.trim(),publisher:$('#f_pub').value.trim(),edition:$('#f_edition').value.trim(),isbn:latin($('#f_isbn').value.trim()),year:latin($('#f_year').value.trim()),gen,dewey:latin($('#f_dw').value.trim()),lang,code,notes:$('#f_notes').value.trim(),summary:$('#f_summary').value.trim(),copies,damaged:dmg};
+      {const ar=parseArrival(rec.notes);if(ar)rec.added=ar}
       const pv=pic.get();
       if(edit){
         const diffs=[];
@@ -1834,12 +1881,12 @@ V.sections=function(){
   </div>
   <div class="toolbar"><div class="grow"><b>${esc(t('sec_h'))}</b> <span class="hint">${esc(t('sec_hint'))}</span></div>
     <button class="btn alt" data-act="sec-all">${esc(t('expand_all'))}</button>${isAdmin()?`<button class="btn" data-act="sec-new">＋ ${esc(t('new_branch'))}</button>`:''}</div>
-  <div class="tbl tree"><table><thead><tr><th>${esc(t('f_section'))}</th><th>${esc(t('titles'))}</th><th>${esc(t('f_copies'))}</th><th>${esc(t('loans_n'))}</th><th></th><th class="act"></th></tr></thead><tbody id="secBody"></tbody></table></div>`;
+  <div class="tbl tree"><table><thead><tr><th>${esc(t('f_section'))}</th><th>${esc(t('titles'))}</th><th>${esc(t('f_copies'))}</th><th>${esc(t('lg_ar_s'))}</th><th>${esc(t('lg_fo_s'))}</th><th>${esc(t('loans_n'))}</th><th></th><th class="act"></th></tr></thead><tbody id="secBody"></tbody></table></div>`;
   const mx=Math.max(1,...Object.values(st).map(x=>x.loans));
   let rows='';
   const walk=(parent,lv)=>childrenOf(parent).forEach(s=>{
     const e=st[s.code]||{titles:0,copies:0,loans:0},kids=childrenOf(s.code),open=state.open.has(s.code);
-    rows+=`<tr class="lv${Math.min(lv,2)}"><td>${kids.length?`<button class="tg" data-act="sec-toggle" data-id="${esc(s.code)}">${open?'▾':'▸'}</button>`:'<span style="display:inline-block;width:24px"></span>'}<b>${esc(s.code)}</b> — ${esc(secName(s))}</td><td>${e.titles}</td><td>${e.copies}</td><td>${e.loans}</td><td style="min-width:90px"><div class="bar"><i style="width:${Math.round(e.loans/mx*100)}%"></i></div></td>
+    rows+=`<tr class="lv${Math.min(lv,2)}"><td>${kids.length?`<button class="tg" data-act="sec-toggle" data-id="${esc(s.code)}">${open?'▾':'▸'}</button>`:'<span style="display:inline-block;width:24px"></span>'}<b>${esc(s.code)}</b> — ${esc(secName(s))}</td><td>${e.titles}</td><td>${e.copies}</td><td>${e.ar||0}</td><td>${e.fo||0}</td><td>${e.loans}</td><td style="min-width:90px"><div class="bar"><i style="width:${Math.round(e.loans/mx*100)}%"></i></div></td>
     <td class="act">${isAdmin()?`<button class="btn alt sm" data-act="sec-new" data-id="${esc(s.code)}">＋</button><button class="btn alt sm" data-act="sec-edit" data-id="${s.id}">${esc(t('edit'))}</button><button class="btn danger sm" data-act="sec-del" data-id="${s.id}">${esc(t('delete'))}</button>`:''}</td></tr>`;
     if(open)walk(s.code,lv+1);
   });
@@ -1961,18 +2008,29 @@ V.checkout=function(){
       if(late||ls.length>=r.max)mi.classList.add('bad');}
     setDue();
     if(!book.value.trim())bi.textContent=t('no_book_chosen');
+    else if(!b&&!isGuest()&&m&&m.type==='مدرس'&&findTb(book.value)){const tb=findTb(book.value);bi.innerHTML=`<div class="row"><span class="rowl">${coverThumb(tb,34)}<b>📘 ${esc(tb.title)}</b></span><span class="pill ${tbAvail(tb)?'p-green':'p-red'}">${tbAvail(tb)?esc(t('available')):esc(t('unavailable'))}</span></div><div>${esc(tbEdLabel(tb.edition))}</div>`}
     else if(!b){bi.className='info bad';bi.textContent=t('book_nf')}
     else{const a=avail(b),ts=titleStats()[titleKey(b)]||{av:a,n:1};
       bi.innerHTML=`<div class="row"><span class="rowl">${coverThumb(b,34)}<b>${esc(b.title)}</b></span><span class="pill ${a>0?'p-green':'p-red'}">${a>0?esc(t('available')):esc(t('unavailable'))}</span></div><div>${esc(b.author)} • ${esc(t('f_gen'))} ${esc(b.gen||b.code)}${b.dewey?' • '+esc(t('f_special'))+' '+esc(b.dewey):''} • ${esc(t('title_avail',ts.av,ts.n))}</div>`;if(!a)bi.classList.add('bad')}
   }
   upd();
   suggest(mem,memberSuggest,()=>{touched=false;upd();book.focus()});
-  suggest(book,bookSuggest,()=>{upd();due.focus()});
+  suggest(book,q=>{const m=findMember(mem.value);return bookSuggest(q).concat(m&&m.type==='مدرس'?tbBookSuggest(q):[])},()=>{upd();due.focus()});
   mem.addEventListener('input',()=>{touched=false;upd()});book.addEventListener('input',upd);
   mem.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();book.focus()}};
   book.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();$('#c_go').click()}};
   $('#c_go').onclick=async()=>{
     const m=findMember(mem.value),b=findBook(book.value);
+    if(!b&&m&&m.type==='مدرس'&&!isGuest()){
+      const tb=findTb(book.value);
+      if(tb){
+        const od=outd.value||today();if(od>today())return toast(t('out_future'),'err');
+        if(!tbAvail(tb))return toast(t('tb_none_avail'),'err');
+        db.tbloans.push({id:uid(),u:Date.now(),cts:Date.now(),tbId:tb.id,memberId:m.id,out:od,due:due.value||'',returned:null,qty:1,note:$('#c_note').value.trim(),by:meName()});
+        addLog('tb-lend',`${m.name} ← ${tb.title}`,'');save();renderShell();toast(t('borrowed_ok',tb.title,m.name,due.value?fmt(due.value):'—'),'ok');
+        book.value='';$('#c_note').value='';upd();book.focus();return;
+      }
+    }
     if(!m)return toast(t('pick_member'),'err');if(!b)return toast(t('pick_book'),'err');
     const r=rule(m),ls=memLoans(m.id),od=outd.value||today();
     if(od>today())return toast(t('out_future'),'err');
@@ -2035,6 +2093,7 @@ function quickComplete(id){
     $('#f_save').onclick=()=>{
       const b=findBook($('#qc_book').value);if(!b)return toast(t('pick_book'),'err');
       if(avail(b)<1)return toast(t('none_avail'),'err');
+      if(!b.pic&&l.pic){const src=picSrc(l.pic);if(src){b.pic=imgPut('book',src);touch(b)}}
       l.bookId=b.id;touch(l);addLog('quick-link',`${m?m.name:''} ← ${b.title}`,b.gen||b.code);save();closeModal();render();toast(t('saved'),'ok');
     };
     const nb=$('#qc_new');if(nb)nb.onclick=()=>bookForm(null,{title:l.tmpTitle||'',_cover:picSrc(l.pic)},{linkLoan:id});
@@ -2053,11 +2112,12 @@ V.loans=function(){
   <div class="toolbar"><div class="grow"><input type="search" id="lq" placeholder="${esc(t('loan_search_ph'))}" value="${esc(state.loanQ)}"></div>
   <button class="btn alt" data-act="quick-new">${ico('camera',16)} ${esc(t('quick_btn'))}</button>
   <button class="btn alt" onclick="window.print()">${esc(t('print'))}</button>${isAdmin()?`<button class="btn alt" data-act="export-loans">${esc(t('export_excel'))}</button>`:''}</div>
-  <div class="tbl"><div id="tbl"></div></div>`;
+  <div class="tbl"><div id="tbl"></div></div><div id="tbl2"></div>`;
   $('#lq').oninput=e=>{state.loanQ=e.target.value;fillLoans()};
   fillLoans();
 };
 function fillLoans(){
+  if(!isGuest())fillTbLoans();
   const q=norm(state.loanQ),tb=state.loanTab,ad=isAdmin();
   let list=db.loans.filter(l=>tb==='all'||(tb==='out'&&isOut(l))||(tb==='late'&&isLate(l))||(tb==='ret'&&l.returned));
   if(q)list=list.filter(l=>norm([memOf(l)?.name,memOf(l)?.code,loanTitle(l),bookOf(l)?.gen,bookOf(l)?.code,l.note].join(' ')).includes(q));
@@ -2102,9 +2162,9 @@ function history(kind,id){
     head=`<div class="mcard">${coverThumb(e,72)}<div class="mi"><h3 style="margin:0 0 4px">${esc(e.title)}</h3><div class="hint">${esc(e.author)} • ${esc(t('f_gen'))} ${esc(e.gen||'—')} • ${esc(t('f_code'))} ${esc(e.code)}${e.dewey?' • '+esc(t('f_special'))+' '+esc(e.dewey):''}</div>${e.notes?`<div class="hint">${esc(e.notes)}</div>`:''}</div></div>`;
   }
   modal(`<h3 style="font-size:15px;color:var(--muted)">${esc(isM?t('member_record'):t('book_record'))}</h3>${head}
-  ${ls.length?`<div class="tbl"><table><thead><tr><th>${esc(isM?t('f_book'):t('f_member'))}</th><th>${esc(t('borrow_date'))}</th><th>${esc(t('return_date'))}</th><th>${esc(t('duration'))}</th><th>${esc(t('f_note'))}</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(isM?loanTitle(l):memOf(l)?.name||'—')}${l.quick&&!l.bookId?` <span class="pill p-amber">${esc(t('incomplete'))}</span>`:''}</td><td>${fmt(l.out)}</td><td>${l.returned?fmt(l.returned):(isLate(l)?`<span class="pill p-red">${esc(t('late'))}</span>`:`<span class="pill p-blue">${esc(t('borrowed'))}</span>`)}</td><td>${loanDays(l)} ${esc(t('days'))}</td><td class="note">${l.note?`<span>${esc(l.note)}</span> `:''}<button class="btn alt sm" data-act="loan-note" data-id="${l.id}">${esc(l.note?t('edit'):t('add_note'))}</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('no_records'))}</div>`}
-  ${isM&&isAdmin()?tbMemSection(id):''}
-  <div class="foot">${isM?`<button class="btn" data-act="print-card" data-id="${id}">${ico('print',16)} ${esc(t('print_card'))}</button>`:''}<button class="btn alt" data-act="close-modal">${esc(t('close'))}</button></div>`,()=>labelTables(),true);
+  ${ls.length?`<div class="tbl"><table><thead><tr>${isM&&!isGuest()?'<th></th>':''}<th>${esc(isM?t('f_book'):t('f_member'))}</th><th>${esc(t('borrow_date'))}</th><th>${esc(t('return_date'))}</th><th>${esc(t('duration'))}</th><th>${esc(t('f_note'))}</th>${isM&&!isGuest()?`<th>${esc(t('msg_col'))}</th>`:''}</tr></thead><tbody>${ls.map(l=>`<tr>${isM&&!isGuest()?`<td><input type="checkbox" class="msgsel" data-k="l" data-id="${l.id}"></td>`:''}<td>${esc(isM?loanTitle(l):memOf(l)?.name||'—')}${l.quick&&!l.bookId?` <span class="pill p-amber">${esc(t('incomplete'))}</span>`:''}</td><td>${fmt(l.out)}</td><td>${l.returned?fmt(l.returned):(isLate(l)?`<span class="pill p-red">${esc(t('late'))}</span>`:`<span class="pill p-blue">${esc(t('borrowed'))}</span>`)}</td><td>${loanDays(l)} ${esc(t('days'))}</td><td class="note">${l.note?`<span>${esc(l.note)}</span> `:''}<button class="btn alt sm" data-act="loan-note" data-id="${l.id}">${esc(l.note?t('edit'):t('add_note'))}</button></td>${isM&&!isGuest()?`<td>${msgBadge(l,'l')}</td>`:''}</tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('no_records'))}</div>`}
+  ${isM&&!isGuest()?tbMemSection(id):''}
+  <div class="foot">${isM&&!isGuest()?`<button class="btn" style="background:#1f9d55" data-act="msg-out" data-id="${id}">📲 ${esc(t('msg_btn_out'))}</button><button class="btn" style="background:#7048e8" data-act="msg-ret" data-id="${id}">📲 ${esc(t('msg_btn_ret'))}</button>`:''}${isM?`<button class="btn" data-act="print-card" data-id="${id}">${ico('print',16)} ${esc(t('print_card'))}</button>`:''}<button class="btn alt" data-act="close-modal">${esc(t('close'))}</button></div>`,()=>labelTables(),true);
 }
 function printCard(id){
   const m=byId(db.members,id);if(!m)return;
@@ -2120,7 +2180,7 @@ function printCard(id){
 /* ---------- الإشعارات ---------- */
 V.notifications=function(){
   const ns=notifList();
-  $('#main').innerHTML=`<div class="card">${ns.length?`<ul class="nlist">${ns.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',17)}</span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><span class="w">${esc(n.when)}</span></li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>`;
+  $('#main').innerHTML=`<div class="card">${ns.length?`<ul class="nlist">${ns.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',17)}</span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><span class="w">${esc(n.when)}</span>${n.issues?`<button class="btn warn sm" data-act="show-issues">${esc(t('view_all'))}</button>`:''}</li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>`;
 };
 
 /* ---------- التقارير ---------- */
@@ -2301,7 +2361,7 @@ function openViewer(list,i){
   draw();
 }
 
-const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications'],guest:['dashboard','activities','books','mycard']};
+const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications','docs'],guest:['dashboard','activities','books','mycard','docs']};
 const viewAllowed=v=>{const r=VIEW_ROLES[me().r];return !r||r.includes(v)};
 const lastN=d=>{d=+d||183;const m=Math.round(d/30.4);return(m>=1&&Math.abs(m*30.4-d)<=5)?t('last_n_months',m):t('last_n_days',d)};
 
@@ -2444,16 +2504,233 @@ function tbHist(id){
 function tbLoansOf(memId){return db.tbloans.filter(l=>l.memberId===memId).sort(byNewest)}
 function tbMemSection(memId,print){
   const ls=tbLoansOf(memId);if(!ls.length)return'';
-  const row=l=>{const b=byId(db.textbooks,l.tbId);return`<tr><td>${esc(b?b.title:'—')}${b?` <small>(${esc(tbEdLabel(b.edition))})</small>`:''}${(+l.qty||1)>1?' ×'+(+l.qty):''}</td><td>${fmt(l.out)}</td><td>${l.returned?fmt(l.returned):esc(t('borrowed'))}</td><td>${esc(l.note||'')}</td></tr>`};
-  return`<h3 style="font-size:15px;margin:16px 0 6px">${print?'':'📘 '}${esc(t('tb_card_h'))}</h3><div class="tbl"><table><thead><tr><th>${esc(t('f_book'))}</th><th>${esc(t('borrow_date'))}</th><th>${esc(t('return_date'))}</th><th>${esc(t('f_note'))}</th></tr></thead><tbody>${ls.map(row).join('')}</tbody></table></div>`;
+  const row=l=>{const b=byId(db.textbooks,l.tbId);return`<tr>${print?'':`<td><input type="checkbox" class="msgsel" data-k="t" data-id="${l.id}"></td>`}<td>${esc(b?b.title:'—')}${b?` <small>(${esc(tbEdLabel(b.edition))})</small>`:''}${(+l.qty||1)>1?' ×'+(+l.qty):''}</td><td>${fmt(l.out)}</td><td>${l.returned?fmt(l.returned):esc(t('borrowed'))}</td><td>${esc(l.note||'')}</td>${print?'':`<td>${msgBadge(l,'t')}</td>`}</tr>`};
+  return`<h3 style="font-size:15px;margin:16px 0 6px">${print?'':'📘 '}${esc(t('tb_card_h'))}</h3><div class="tbl"><table><thead><tr>${print?'':'<th></th>'}<th>${esc(t('f_book'))}</th><th>${esc(t('borrow_date'))}</th><th>${esc(t('return_date'))}</th><th>${esc(t('f_note'))}</th>${print?'':`<th>${esc(t('msg_col'))}</th>`}</tr></thead><tbody>${ls.map(row).join('')}</tbody></table></div>`;
+}
+
+/* ===== الكتب المنهجية داخل الاستعارة العادية (للأدمن، لمدرس فقط) ===== */
+const tbLabel=b=>`${b.title} — ${tbEdLabel(b.edition)}`;
+function findTb(v){
+  const n=norm(latin(v||''));if(!n)return null;
+  return db.textbooks.find(b=>norm(tbLabel(b))===n)||db.textbooks.find(b=>b.isbn&&norm(b.isbn)===n)||(db.textbooks.filter(b=>norm(b.title)===n).length===1?db.textbooks.find(b=>norm(b.title)===n):null);
+}
+function tbBookSuggest(q){
+  const n=norm(latin(q));if(!n||isGuest())return[];
+  return db.textbooks.filter(b=>norm([b.title,b.isbn,b.subject].join(' ')).includes(n)).slice(0,5).map(b=>({value:tbLabel(b),html:`${coverThumb(b,26)}<span class="sgt"><b>📘 ${esc(b.title)}</b><small>${esc(tbEdLabel(b.edition))} • ${esc(t('available'))} ${tbAvail(b)}</small></span>`}));
+}
+function fillTbLoans(){
+  const el=$('#tbl2');if(!el)return;
+  const tab=state.loanTab,q=norm(state.loanQ);
+  let ls=db.tbloans.filter(l=>tab==='all'||(tab==='out'&&!l.returned)||(tab==='ret'&&l.returned));
+  if(q)ls=ls.filter(l=>{const m=byId(db.members,l.memberId),b=byId(db.textbooks,l.tbId);return norm([m&&m.name,m&&m.code,b&&b.title,b&&b.isbn].join(' ')).includes(q)});
+  ls.sort(byNewest);
+  el.innerHTML=ls.length?`<h3 style="margin:18px 0 6px">📘 ${esc(t('nav_textbooks'))}</h3><div class="tbl"><table><thead><tr><th>${esc(t('f_book'))}</th><th>${esc(t('f_member'))}</th><th>${esc(t('borrow_date'))}</th><th>${esc(t('return_date'))}</th><th>${esc(t('f_note'))}</th><th></th></tr></thead><tbody>${ls.map(l=>{const m=byId(db.members,l.memberId),b=byId(db.textbooks,l.tbId);return`<tr><td>${esc(b?tbLabel(b):'—')}${(+l.qty||1)>1?' ×'+(+l.qty):''}</td><td>${esc(m?m.name:'—')}</td><td>${fmt(l.out)}</td><td>${l.returned?fmt(l.returned):'<span class="pill p-amber">'+esc(t('borrowed'))+'</span>'}</td><td>${esc(l.note||'')}</td><td class="act">${l.returned?'':`<button class="btn sm" data-act="tb-return" data-id="${l.id}">${esc(t('do_return'))}</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'';
+  labelTables();
+}
+
+/* ===== رسائل الاستلام والإرجاع (واتساب) ===== */
+const MSG_FIELDS=[['school','mf_school'],['name','mf_name'],['title','mf_title'],['author','mf_author'],['isbn','mf_isbn'],['edition','mf_edition'],['gen','mf_gen'],['code','mf_code'],['date','mf_date'],['time','mf_time'],['due','mf_due'],['note','mf_note'],['ask','mf_ask']];
+const MSG_DEF={school:1,name:1,title:1,isbn:1,edition:1,date:1,time:1,due:1,ask:1};
+const msgFields=()=>({...MSG_DEF,...(db.settings.msgF||{})});
+const hhmm=ts=>ts?new Date(ts).toLocaleTimeString(isAr()?'ar-EG':'en-US',{hour:'2-digit',minute:'2-digit'}):'';
+const stampT=(ts,date)=>ts&&date&&iso(new Date(ts))===date?hhmm(ts):'';
+function memItems(memId){
+  const reg=db.loans.filter(l=>l.memberId===memId).map(l=>{const b=bookOf(l);return{k:'l',id:l.id,ref:l,title:loanTitle(l),author:(b&&b.author)||'',isbn:(b&&b.isbn)||'',edition:(b&&b.edition)||'',gen:(b&&b.gen)||'',code:(b&&b.code)||'',out:l.out,ots:l.cts,due:l.due,ret:l.returned,rts:l.rts,note:l.note||''}});
+  const tb=db.tbloans.filter(l=>l.memberId===memId).map(l=>{const b=byId(db.textbooks,l.tbId)||{};return{k:'t',id:l.id,ref:l,title:b.title||'—',author:'',isbn:b.isbn||'',edition:b.edition?tbEdLabel(b.edition):'',gen:'',code:'',out:l.out,ots:l.cts,due:l.due,ret:l.returned,rts:l.rts,note:l.note||''}});
+  return reg.concat(tb);
+}
+function msgBadge(l,k){
+  const out=[];
+  if(l.ack)out.push(`<span class="pill p-green" title="${esc(fmt(l.ack))}">✔ ${esc(t('msg_acked'))}</span>`);
+  else if(!l.returned)out.push(`<button class="btn alt sm" data-act="ack" data-k="${k}" data-id="${l.id}">${esc(t('msg_ack_btn'))}</button>`);
+  if(l.msgOut)out.push(`<span class="pill p-blue" title="${esc(hhmm(l.msgOut))} ${esc(fmt(iso(new Date(l.msgOut))))}">📨 ${esc(t('msg_sent_out'))}</span>`);
+  if(l.msgRet)out.push(`<span class="pill p-purple" title="${esc(fmt(iso(new Date(l.msgRet))))}">📨 ${esc(t('msg_sent_ret'))}</span>`);
+  return out.join(' ');
+}
+function buildMsg(kind,m,items,f){
+  const L=[];
+  if(f.school)L.push('📚 '+schoolName()+' — '+t('msg_lib'));
+  if(f.name)L.push(t('msg_dear',m.name));
+  L.push(kind==='out'?t('msg_out_h'):t('msg_ret_h'));
+  items.forEach(it=>{
+    const d=kind==='out'?it.out:it.ret,tm=kind==='out'?stampT(it.ots,it.out):stampT(it.rts,it.ret),P=[];
+    if(f.title)P.push('«'+it.title+'»');
+    if(f.author&&it.author)P.push(t('mf_author')+': '+it.author);
+    if(f.isbn&&it.isbn)P.push('ISBN: '+it.isbn);
+    if(f.edition&&it.edition)P.push(t('mf_edition')+': '+it.edition);
+    if(f.gen&&it.gen)P.push(t('f_gen')+': '+it.gen);
+    if(f.code&&it.code)P.push(t('f_code')+': '+it.code);
+    if(f.date&&d)P.push((kind==='out'?t('mf_date_out'):t('mf_date_ret'))+': '+fmt(d));
+    if(f.time&&tm)P.push(t('mf_time')+': '+tm);
+    if(kind==='out'&&f.due&&it.due)P.push(t('mf_due')+': '+fmt(it.due));
+    if(f.note&&it.note)P.push(t('f_note')+': '+it.note);
+    L.push('• '+P.join(' — '));
+  });
+  if(kind==='out'&&f.ask)L.push(t('msg_ask'));
+  return L.join('\n');
+}
+function waUrl(m,text){
+  let p=String((m&&m.phone)||'').replace(/\D/g,'');
+  if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='20'+p.slice(1);
+  return'https://wa.me/'+p+'?text='+encodeURIComponent(text);
+}
+function cardImageBlob(m,items,kind){
+  return new Promise(async res=>{
+    const W=900,rowH=92,H=300+items.length*rowH+60,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),rtl=isAr();
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);
+    x.fillStyle='#0a1a66';x.fillRect(0,0,W,110);
+    const al=rtl?'right':'left',px=rtl?W-40:40;
+    x.direction=rtl?'rtl':'ltr';x.textAlign=al;x.textBaseline='middle';
+    x.fillStyle='#fff';x.font='bold 34px Tahoma,Arial,sans-serif';x.fillText(schoolName(),px,48);
+    x.font='24px Tahoma,Arial,sans-serif';x.fillStyle='#ffd24d';x.fillText(kind==='out'?t('msg_card_out'):t('msg_card_ret'),px,86);
+    let tx=px;const src=picSrc(m.pic);
+    if(src){try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+      const cx=rtl?W-40-60:40+60;x.save();x.beginPath();x.arc(cx,200,60,0,7);x.clip();x.drawImage(im,cx-60,140,120,120);x.restore();tx=rtl?W-40-140:40+140}catch(e){}}
+    x.fillStyle='#111';x.font='bold 36px Tahoma,Arial,sans-serif';x.fillText(m.name,tx,175);
+    x.font='24px Tahoma,Arial,sans-serif';x.fillStyle='#555';x.fillText([m.code,typeLabel(m.type),m.grade].filter(Boolean).join(' • '),tx,222);
+    let y=300;
+    items.forEach(it=>{
+      const d=kind==='out'?it.out:it.ret,tm=kind==='out'?stampT(it.ots,it.out):stampT(it.rts,it.ret);
+      x.fillStyle='#f3f5ff';x.fillRect(30,y-36,W-60,rowH-10);
+      x.fillStyle='#0a1a66';x.font='bold 28px Tahoma,Arial,sans-serif';x.fillText(it.title.slice(0,46),px,y-8);
+      x.fillStyle='#444';x.font='22px Tahoma,Arial,sans-serif';
+      x.fillText([it.isbn?'ISBN '+it.isbn:'',fmt(d),tm,kind==='out'&&it.due?t('mf_due')+' '+fmt(it.due):''].filter(Boolean).join('  •  '),px,y+26);
+      y+=rowH;
+    });
+    x.fillStyle='#999';x.font='20px Tahoma,Arial,sans-serif';x.fillText(fmt(today())+' '+hhmm(Date.now()),px,H-28);
+    c.toBlob(res,'image/jpeg',.9);
+  });
+}
+function msgOpen(kind,memId){
+  const m=byId(db.members,memId);if(!m)return;
+  const all=memItems(memId),map={};all.forEach(i=>map[i.k+':'+i.id]=i);
+  const sel=[...document.querySelectorAll('.modal .msgsel:checked')].map(c=>map[c.dataset.k+':'+c.dataset.id]).filter(Boolean)
+    .filter(i=>kind==='ret'?i.ret:true).sort((a,b)=>(a.ots||0)-(b.ots||0));
+  if(!sel.length)return toast(t(kind==='out'?'msg_pick_out':'msg_pick_ret'),'err');
+  const f0=msgFields();
+  modal(`<h3>📲 ${esc(t(kind==='out'?'msg_btn_out':'msg_btn_ret'))} — ${esc(m.name)}</h3>
+  <p class="hint" style="margin-top:0">${esc(t('msg_fields_h'))}</p>
+  <div class="mfields">${MSG_FIELDS.filter(([k])=>kind==='out'||!['due','ask'].includes(k)).map(([k,lb])=>`<label class="chk"><input type="checkbox" data-mf="${k}" ${f0[k]?'checked':''}> ${esc(t(lb))}</label>`).join('')}</div>
+  <label class="chk" style="margin:10px 0"><input type="checkbox" id="mf_img" ${db.settings.msgImg?'checked':''}> 🖼️ ${esc(t('msg_attach_card'))}</label>
+  <label>${esc(t('msg_preview'))}</label><textarea id="mf_text" rows="9" style="width:100%"></textarea>
+  <p class="hint">${m.phone?esc(t('msg_to',m.phone)):`⚠ ${esc(t('msg_no_phone'))}`}</p>
+  <p class="hint">🔒 ${esc(t('msg_privacy'))}</p>
+  <div class="foot"><button class="btn" style="background:#1f9d55" id="mf_send">📲 ${esc(t('msg_send'))}</button><button class="btn alt" id="mf_copy">${esc(t('copy'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
+    const flags=()=>{const f={};document.querySelectorAll('.modal [data-mf]').forEach(c=>f[c.dataset.mf]=c.checked?1:0);return f};
+    const regen=()=>{$('#mf_text').value=buildMsg(kind,m,sel,flags())};
+    document.querySelectorAll('.modal [data-mf]').forEach(c=>c.onchange=regen);regen();
+    $('#mf_copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#mf_text').value);toast(t('copied'),'ok')}catch(e){$('#mf_text').select()}};
+    $('#mf_send').onclick=async()=>{
+      const text=$('#mf_text').value,f=flags(),img=$('#mf_img').checked;
+      db.settings.msgF={...(db.settings.msgF||{}),...f};db.settings.msgImg=img?1:0;db.settingsU=Date.now();
+      const n=Date.now();sel.forEach(i=>{i.ref[kind==='out'?'msgOut':'msgRet']=n;touch(i.ref)});
+      addLog(kind==='out'?'msg-out':'msg-ret',`${m.name}: ${text.replace(/\n/g,' | ').slice(0,900)}`,m.code);
+      save();closeModal();
+      const url=waUrl(m,text);
+      if(img){
+        try{
+          const blob=await cardImageBlob(m,sel,kind),file=new File([blob],'card.jpg',{type:'image/jpeg'});
+          if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});history('mem',memId);return}
+          download(blob,'card_'+m.code+'.jpg');toast(t('msg_img_saved'),'ok');
+        }catch(e){if(e&&e.name==='AbortError'){history('mem',memId);return}}
+      }
+      window.open(url,'_blank');history('mem',memId);
+    };
+  });
+}
+
+/* ===== السجلات والسياسات (قسم مستندات المكتبة) ===== */
+const DOC_CATS=['سياسة المكتبة','سجلات','إرشادات','نماذج','أخرى'];
+function docCard(d){
+  const ad=isAdmin(),img=d.pic&&picSrc(d.pic);
+  return`<div class="card doc"><div class="dh"><b>${esc(d.title)}</b>${ad?`<span class="pill ${d.guest?'p-green':'p-gray'}">${esc(t('doc_v_guest'))}</span><span class="pill ${d.staff?'p-blue':'p-gray'}">${esc(t('doc_v_staff'))}</span>`:''}</div>
+  ${d.body?`<div class="db">${esc(d.body)}</div>`:''}${img?`<img src="${img}" class="dimg" data-act="show-img" data-id="${d.pic}" alt="">`:''}
+  <div class="act"><button class="btn alt sm" data-act="doc-print" data-id="${d.id}">${ico('print',15)} ${esc(t('print'))}</button>${ad?`<button class="btn alt sm" data-act="doc-edit" data-id="${d.id}">${esc(t('edit'))}</button><button class="btn danger sm" data-act="doc-del" data-id="${d.id}">${esc(t('delete'))}</button>`:''}</div></div>`;
+}
+V.docs=function(){
+  const ad=isAdmin(),g=isGuest();
+  const list=db.docs.filter(d=>ad||(g?d.guest:d.staff)).sort((a,b)=>DOC_CATS.indexOf(a.cat)-DOC_CATS.indexOf(b.cat)||String(a.title).localeCompare(String(b.title),'ar'));
+  const cats=[...new Set(list.map(d=>d.cat||'أخرى'))];
+  $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('docs_h'))}</b> <span class="hint">${esc(t('docs_hint'))}</span></div>${ad?`<button class="btn" data-act="doc-new">＋ ${esc(t('doc_new'))}</button>`:''}</div>
+  ${cats.length?cats.map(c=>`<h3 style="margin:18px 0 8px">${esc(c)}</h3><div class="docs">${list.filter(d=>(d.cat||'أخرى')===c).map(docCard).join('')}</div>`).join(''):`<div class="empty">${esc(t('docs_empty'))}</div>`}`;
+};
+function docForm(d){
+  const edit=!!d;d=d||{title:'',cat:'سياسة المكتبة',body:'',guest:true,staff:true};
+  modal(`<h3>${esc(edit?t('doc_edit'):t('doc_new'))}</h3><div class="form-grid">
+    <div class="full"><label>${esc(t('f_title'))} *</label><input type="text" id="dc_title" value="${esc(d.title)}"></div>
+    <div class="full"><label>${esc(t('doc_cat'))}</label><input type="text" id="dc_cat" list="dc_cats" value="${esc(d.cat||'')}"><datalist id="dc_cats">${DOC_CATS.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+    <div class="full"><label>${esc(t('doc_body'))}</label><textarea id="dc_body" rows="9" style="width:100%">${esc(d.body||'')}</textarea></div>
+    <div class="full"><label>${esc(t('doc_image'))}</label>${picBoxHTML('pb_dc',edit&&d.pic?picSrc(d.pic):'')}</div>
+    <div class="full"><label>${esc(t('doc_who'))}</label><label class="chk"><input type="checkbox" id="dc_guest" ${d.guest?'checked':''}> ${esc(t('doc_v_guest'))}</label><label class="chk"><input type="checkbox" id="dc_staff" ${d.staff?'checked':''}> ${esc(t('doc_v_staff'))}</label><div class="hint">${esc(t('doc_admin_always'))}</div></div>
+  </div><div class="foot"><button class="btn" id="f_save">${esc(t('save'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
+    const pic=mountPic('pb_dc',1280);
+    $('#f_save').onclick=()=>{
+      const title=$('#dc_title').value.trim();if(!title)return toast(t('need_title'),'err');
+      const rec={title,cat:$('#dc_cat').value.trim()||'أخرى',body:$('#dc_body').value,guest:$('#dc_guest').checked,staff:$('#dc_staff').checked},pv=pic.get();
+      if(edit){Object.assign(d,rec);applyPic(d,pv,'doc');touch(d)}
+      else{const nd={id:uid(),u:Date.now(),cts:Date.now(),pic:'',...rec};if(pv!==undefined)applyPic(nd,pv,'doc');db.docs.push(nd)}
+      addLog(edit?'doc-edit':'doc-add',title,'');save();closeModal();toast(t('saved'),'ok');render();
+    };
+    bindEnter('#f_save');
+  });
+}
+async function docDelete(id){
+  const d=byId(db.docs,id);if(!d)return;
+  if(!await ask({title:t('confirm_del_h'),body:`<p>${esc(t('doc_del_q',d.title))}</p>`,ok:t('delete'),danger:true}))return;
+  if(d.pic)imgDel(d.pic);db.docs=db.docs.filter(x=>x.id!==id);tomb('docs',id);addLog('doc-del',d.title,'');save();toast(t('deleted'),'ok');render();
+}
+function docPrint(id){
+  const d=byId(db.docs,id);if(!d)return;
+  const w=window.open('','_blank');if(!w)return toast(t('popup_blocked'),'err');
+  const img=d.pic&&picSrc(d.pic);
+  w.document.write(`<!doctype html><html lang="${LANG}" dir="${isAr()?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:28px;color:#111;line-height:1.9}h1{font-size:22px;border-bottom:3px solid #0a1a66;padding-bottom:8px}.s{color:#555;margin-bottom:14px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}img{max-width:100%}</style></head><body><div class="s">${esc(schoolName())}</div><h1>${esc(d.title)}</h1><pre>${esc(d.body||'')}</pre>${img?`<img src="${img}">`:''}</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(e){}},500);
+}
+
+/* ===== معرض الأغلفة (أدمن فقط) ===== */
+let covQ='',covAll=false;
+const covList=()=>{
+  const q=norm(latin(covQ));
+  return db.books.filter(b=>(covAll||(b.pic&&picSrc(b.pic)))&&(!q||[b.gen,b.code,b.title,b.author,b.dewey,b.isbn].some(x=>norm(latin(x||'')).includes(q))))
+    .sort((a,b)=>(parseInt(latin(a.gen))||1e9)-(parseInt(latin(b.gen))||1e9)||String(a.title).localeCompare(String(b.title),'ar'));
+};
+const covLabel=b=>`${b.dewey?`<div class="cl1">${esc(b.dewey)}</div>`:''}<div class="cl2">${esc(b.gen||'—')}${b.code?` · ${esc(b.code)}`:''}</div>`;
+function fillCov(){
+  const L=covList(),box=$('#cov_grid');if(!box)return;
+  $('#cov_n').textContent=t('cov_count',L.length);
+  box.innerHTML=L.length?L.slice(0,300).map(b=>{const s=picSrc(b.pic);return`<div class="cvc"><div class="cvi">${s?`<img src="${s}" data-act="show-img" data-id="${b.pic}" alt="">`:`<span class="ph">${ico('book',26)}</span>`}</div><div class="cvt" title="${esc(b.title)}">${esc(b.title)}</div>${covLabel(b)}</div>`}).join('')+(L.length>300?`<div class="hint" style="grid-column:1/-1">${esc(t('cov_more',L.length-300))}</div>`:''):`<div class="empty" style="grid-column:1/-1">${esc(t('no_data'))}</div>`;
+}
+V.covers=function(){
+  $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('cov_h'))}</b> <span class="hint">${esc(t('cov_hint'))}</span></div><button class="btn" data-act="cov-print">${ico('print',15)} ${esc(t('cov_print'))}</button></div>
+  <div class="panel"><div class="form-grid"><div class="full"><input type="text" id="cov_q" placeholder="${esc(t('cov_ph'))}" value="${esc(covQ)}"></div>
+  <div class="full"><label class="chk"><input type="checkbox" id="cov_all" ${covAll?'checked':''}> ${esc(t('cov_all'))}</label> <b id="cov_n" class="hint"></b></div></div></div>
+  <div id="cov_grid" class="covgrid"></div>`;
+  $('#cov_q').oninput=e=>{covQ=e.target.value;fillCov()};
+  $('#cov_all').onchange=e=>{covAll=e.target.checked;fillCov()};
+  fillCov();
+};
+function covPrint(){
+  const L=covList();if(!L.length)return toast(t('no_data'),'err');
+  const w=window.open('','_blank');if(!w)return toast(t('popup_blocked'),'err');
+  const per=16,pages=[];for(let i=0;i<L.length;i+=per)pages.push(L.slice(i,i+per));
+  const cell=b=>{const s=picSrc(b.pic);return`<div class="c"><div class="i">${s?`<img src="${s}">`:`<span>${esc(b.title)}</span>`}</div>${covLabel(b)}</div>`};
+  w.document.write(`<!doctype html><html lang="${LANG}" dir="rtl"><head><meta charset="utf-8"><title>${esc(t('cov_h'))}</title><style>
+  @page{size:A4;margin:6mm}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#000}
+  .p{width:198mm;height:285mm;display:grid;grid-template-columns:repeat(4,40mm);grid-auto-rows:70mm;justify-content:space-between;align-content:start;page-break-after:always;overflow:hidden}
+  .p:last-child{page-break-after:auto}.c{width:40mm;height:70mm;text-align:center}
+  .i{width:40mm;height:60mm;border:.2mm solid #999;background:#f4f4f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .i img{width:100%;height:100%;object-fit:cover}.i span{font-size:9pt;padding:2mm}
+  .cl1{font-size:8.5pt;font-weight:700;line-height:1.15;margin-top:.8mm}.cl2{font-size:8.5pt;line-height:1.15;direction:ltr}
+  </style></head><body>${pages.map(p=>`<div class="p">${p.map(cell).join('')}</div>`).join('')}</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(e){}},700);
 }
 
 /* ============================================================
    الإطار العام: القائمة، الشريط العلوي، البحث، اللغة، الأحداث
    ============================================================ */
 const adminName=()=>lget('lib_admin','');
-const ADMIN_ACTS=new Set(['tb-new','tb-edit','tb-del','tb-lend','tb-hist','tb-return','tb-loan-del','tb-tpl','tb-imp','tb-exp','book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
-const GUEST_OK=new Set(['my-pick','my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
+const ADMIN_ACTS=new Set(['cov-print','doc-new','doc-edit','doc-del','show-issues','tb-new','tb-edit','tb-del','tb-lend','tb-hist','tb-loan-del','tb-tpl','tb-imp','tb-exp','book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
+const GUEST_OK=new Set(['doc-print','my-pick','my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
 function fmtClock(){
   const L=isAr()?'ar-EG':'en-US',n=new Date();
   const time=n.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'});
@@ -2531,7 +2808,7 @@ function setLang(l){LANG=l;lset('lib_lang',l);applyLang();buildTop();render()}
 /* ============================================================
    Excel: تصدير واستيراد
    ============================================================ */
-const H_BOOK=['الرقم العام','كود الكتاب','العنوان','المؤلف','الناشر','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات','الملخص'];
+const H_BOOK=['الرقم العام','كود الكتاب','العنوان','المؤلف','الناشر','الطبعة','ISBN','سنة النشر','الرقم الخاص','اللغة','التالف','ملاحظات','الملخص'];
 const H_TB=['العنوان','ISBN','الطبعة','المادة','الصف','عدد النسخ','ملاحظات'];
 function tbSheet(){return{name:'الكتب المنهجية',headers:H_TB,widths:[40,18,18,18,14,12,26],rows:db.textbooks.slice().sort((a,b)=>String(a.title).localeCompare(String(b.title),'ar')).map(b=>[b.title,b.isbn,tbEdLabel(b.edition),b.subject,b.grade,b.copies,b.notes])}}
 const H_MEM=['كود العضو','الاسم','النوع','الصف / القسم','الهاتف'];
@@ -2539,7 +2816,7 @@ const H_LOAN=['الرقم العام','كود الكتاب','كود العضو',
 const LANG_AR={ar:'عربي',en:'إنجليزي',fr:'فرنسي',de:'ألماني',other:'أخرى'};
 function sheetsFromDb(){
   return[
-    {name:'الكتب',headers:H_BOOK,widths:[14,16,36,24,22,12,14,12,10,26,50],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.code,b.title,b.author,b.publisher,b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes,b.summary||''])},
+    {name:'الكتب',headers:H_BOOK,widths:[14,16,36,24,22,16,18,12,14,12,10,34,50],rows:db.books.slice().sort(genSort).map(b=>[b.gen,b.code,b.title,b.author,b.publisher,b.edition||'',b.isbn||'',b.year,b.dewey,LANG_AR[b.lang]||'أخرى',b.damaged||0,b.notes,b.summary||''])},
     {name:'الأعضاء',headers:H_MEM,widths:[14,30,12,24,18],rows:db.members.map(m=>[m.code,m.name,m.type,m.grade,m.phone])},
     {name:'الإعارات',headers:H_LOAN,widths:[14,16,14,16,18,16,30],rows:db.loans.filter(l=>l.bookId).map(l=>[bookOf(l)?.gen||'',bookOf(l)?.code||'',memOf(l)?.code||'',l.out,l.due,l.returned||'',l.note||''])}
   ];
@@ -2570,26 +2847,34 @@ async function importXlsx(file){
     const sb=find('الكتب'),sm=find('الأعضاء'),sl=find('الإعارات'),stb=find('الكتب المنهجية');
     if(!sb&&!sm&&!sl&&!stb)return toast(t('xlsx_bad'),'err');
     let nb=0,ub=0,nm=0,um=0,nl=0,skip=0;
+    const rej={};const reject=(sh,o,why)=>{(rej[sh]=rej[sh]||[]).push({o,why});skip++};
+    const createdNow=new Set();
     if(sb)rowObjs(wb[sb]).forEach(o=>{
-      const title=S(o['العنوان']);if(!title){skip++;return}
+      const title=S(o['العنوان']);
       const gen=latin(S(o['الرقم العام']||o['رقم الجرد'])),oldCode=S(o['كود الكتاب']);
       const lg=parseLang(o['اللغة'],title);
-      const ex=(oldCode&&db.books.find(b=>norm(b.code)===norm(oldCode)))||(!oldCode&&gen&&db.books.find(b=>b.gen&&norm(b.gen)===norm(gen)&&sameGrp(b,{lang:lg})))||null;
+      const edi=S(o['الطبعة']);
+      const keyOf=x=>norm(x.title)+'|'+norm(x.edition||'');
+      let ex=null;
+      if(oldCode)ex=db.books.find(b=>norm(b.code)===norm(oldCode))||null;
+      else if(gen)ex=db.books.find(b=>b.gen&&norm(b.gen)===norm(gen)&&sameGrp(b,{lang:lg})&&keyOf(b)===norm(title)+'|'+norm(edi))||null;
+      if(ex&&createdNow.has(ex.id))ex=null; /* صف مكرر في نفس الملف: لا نكتب فوق ما استوردناه الآن */
       const rec={title};
       const set=(k,h,f)=>{if(h in o&&(S(o[h])!==''||!ex))rec[k]=f?f(o[h]):S(o[h])};
-      set('author','المؤلف');set('publisher','الناشر');set('year','سنة النشر',v=>latin(S(v)));set('notes','ملاحظات');set('summary','الملخص');
+      set('author','المؤلف');set('publisher','الناشر');set('edition','الطبعة');set('isbn','ISBN',v=>latin(S(v)));set('year','سنة النشر',v=>latin(S(v)));set('notes','ملاحظات');set('summary','الملخص');if('عدد العناوين' in o&&S(o['عدد العناوين'])!=='')rec.titlesN=Math.max(1,parseInt(latin(S(o['عدد العناوين'])))||1);
       if(gen)rec.gen=gen;
+      {const ar=parseArrival(rec.notes!==undefined?rec.notes:(ex&&ex.notes));if(ar&&(rec.notes!==undefined||!ex))rec.added=ar}
       const sp=o['الرقم الخاص']!==undefined&&S(o['الرقم الخاص'])!==''?S(o['الرقم الخاص']):(S(o['رقم ديوي'])!==''?S(o['رقم ديوي']):null);
       if(sp!==null)rec.dewey=latin(sp);
       else if('التصنيف' in o&&S(o['التصنيف'])!=='')rec.dewey=OLDCAT[S(o['التصنيف'])]||'';
       if('عدد النسخ' in o&&S(o['عدد النسخ'])!=='')rec.copies=Math.max(1,parseInt(latin(S(o['عدد النسخ'])))||1);
       if('التالف' in o&&S(o['التالف'])!==''){const v=S(o['التالف']);rec.damaged=parseInt(latin(v))||(/نعم|تالف|yes/i.test(v)?1:0)}
-      if('اللغة' in o||!ex)rec.lang=parseLang(o['اللغة'],title);
+      if('اللغة' in o||!ex)rec.lang=lg;
       if(ex){Object.assign(ex,rec);if(ex.damaged>ex.copies)ex.damaged=ex.copies;touch(ex);ub++}
-      else{const lang=rec.lang||'ar';if(!rec.gen)rec.gen=nextGen(lang);db.books.push({id:uid(),u:Date.now(),cts:Date.now(),added:today(),code:(oldCode?oldCode:nextCode(codePrefix(lang),db.books)),author:'',publisher:'',year:'',gen:'',notes:'',pic:'',copies:1,damaged:0,dewey:'',lang:'ar',...rec});nb++}
+      else{const lang=rec.lang||'ar';if(!rec.gen)rec.gen=nextGen(lang);const id=uid();createdNow.add(id);db.books.push({id,u:Date.now(),cts:Date.now(),added:'',code:(oldCode&&!db.books.some(x=>norm(x.code)===norm(oldCode))?oldCode:nextCode(codePrefix(lang),db.books)),author:'',publisher:'',edition:'',year:'',gen:'',notes:'',pic:'',copies:1,damaged:0,dewey:'',lang:'ar',...rec});nb++}
     });
     if(stb)rowObjs(wb[stb]).forEach(o=>{
-      const title=S(o['العنوان']);if(!title){skip++;return}
+      const title=S(o['العنوان']);if(!title){reject('الكتب المنهجية',o,t('rej_no_title'));return}
       const isbn=latin(S(o['ISBN'])),ed=parseEdition(o['الطبعة']);
       const ex=db.textbooks.find(b=>b.edition===ed&&(isbn?b.isbn&&norm(b.isbn)===norm(isbn):norm(b.title)===norm(title)));
       const cp=S(o['عدد النسخ'])!==''?Math.max(0,parseInt(latin(S(o['عدد النسخ'])))||0):null;
@@ -2598,20 +2883,28 @@ async function importXlsx(file){
       else{db.textbooks.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',copies:cp===null?1:cp,...rec});nb++}
     });
     if(sm)rowObjs(wb[sm]).forEach(o=>{
-      const name=S(o['الاسم']);if(!name){skip++;return}
+      const name=S(o['الاسم']);if(!name){reject('الأعضاء',o,t('rej_no_name'));return}
       const raw=S(o['النوع']),type=raw?(/مدرس|معلم|هيئة|teacher|faculty/i.test(raw)?'مدرس':'طالب'):(state.importType||'طالب'),code=latin(S(o['كود العضو'])),ex=code&&db.members.find(m=>norm(m.code)===norm(code));
       const rec={name,type,grade:S(o['الصف / القسم']),phone:S(o['الهاتف'])};
       if(ex){Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',code:code||nextCode(memPrefix(type),db.members),...rec});nm++}
     });
     if(sl)rowObjs(wb[sl]).forEach(o=>{
       const b=findBook(latin(S(o['كود الكتاب'])))||findBook(latin(S(o['الرقم العام']))),m=findMember(S(o['كود العضو'])),out=excelDate(o['تاريخ الإعارة']);
-      if(!b||!m||!out){skip++;return}
+      if(!b||!m||!out){reject('الإعارات',o,!b?t('rej_book_nf'):!m?t('rej_mem_nf'):t('rej_no_date'));return}
       const due=excelDate(o['تاريخ الاستحقاق'])||addDays(out,rule(m).days),ret=excelDate(o['تاريخ الإرجاع']);
       if(db.loans.some(l=>l.bookId===b.id&&l.memberId===m.id&&l.out===out)){skip++;return}
       db.loans.push({id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out,due,returned:ret,note:S(o['ملاحظات']),by:meName()});nl++;
     });
     save();state.importType=null;render();
+    const bad=issueBooks().length;
     toast(t('import_done',nb,ub,nm,um,nl,skip),'ok');
+    if(bad)setTimeout(()=>toast(t('import_issues',bad),'err'),400);
+    const shs=Object.keys(rej);
+    if(shs.length){
+      const sheets=shs.map(sh=>{const rows=rej[sh],hs=[...new Set(rows.flatMap(r=>Object.keys(r.o)))];return{name:sh,headers:[...hs,t('rej_reason')],widths:hs.map(()=>20).concat([34]),rows:rows.map(r=>[...hs.map(h=>r.o[h]),r.why])}});
+      exportXlsx(sheets,'rows_not_imported');
+      setTimeout(()=>toast(t('import_rej',skip),'err'),900);
+    }
   }catch(e){console.error(e);toast(t('xlsx_fail')+e.message,'err')}
 }
 function backup(){
@@ -2794,12 +3087,21 @@ document.addEventListener('click',async e=>{
     case'sync-out':if(await ask({title:t('confirm_del_h'),body:`<p>${esc(t('signout_q'))}</p>`,ok:t('ok')})){sc.uid=sc.idToken=sc.refreshToken=null;sc.lastPull='';sc.lastPush=0;saveSc();setStatus('off');render();toast(t('signed_out'))}break;
     case'backup':backup();break;
     case'restore':$('#fileJ').click();break;
+    case'show-issues':state.bookKind='issues';go('books');break;
+    case'doc-new':docForm();break;
+    case'doc-edit':docForm(byId(db.docs,id));break;
+    case'doc-del':docDelete(id);break;
+    case'doc-print':docPrint(id);break;
+    case'cov-print':covPrint();break;
+    case'msg-out':msgOpen('out',id);break;
+    case'msg-ret':msgOpen('ret',id);break;
+    case'ack':{const k=a.dataset.k,l=byId(k==='t'?db.tbloans:db.loans,id);if(l){l.ack=today();l.ackTs=Date.now();touch(l);const m=byId(db.members,l.memberId);addLog('ack',`${m?m.name:''}`,'');save();history('mem',l.memberId)}break}
     case'tb-new':tbForm();break;
     case'tb-edit':tbForm(byId(db.textbooks,id));break;
     case'tb-del':tbDelete(id);break;
     case'tb-lend':tbLend(id);break;
     case'tb-hist':tbHist(id);break;
-    case'tb-return':{const l=byId(db.tbloans,id);if(l){l.returned=today();touch(l);save();toast(t('saved'),'ok');tbHist(l.tbId);renderShell();if(state.view==='textbooks')fillTb()}break}
+    case'tb-return':{const l=byId(db.tbloans,id);if(l){l.returned=today();l.rts=Date.now();touch(l);save();toast(t('saved'),'ok');renderShell();if(state.view==='loans')fillLoans();else{tbHist(l.tbId);if(state.view==='textbooks')fillTb()}}break}
     case'tb-loan-del':{const l=byId(db.tbloans,id);if(l&&await ask({title:t('confirm_del_h'),body:`<p>${esc(t('tb_del_loan_q'))}</p>`,ok:t('delete'),danger:true})){tomb('tbloans',id);db.tbloans=db.tbloans.filter(x=>x.id!==id);save();tbHist(l.tbId);if(state.view==='textbooks')fillTb()}break}
     case'tb-tpl':exportXlsx([{...tbSheet(),rows:[]}],'textbooks_template');break;
     case'tb-imp':state.importType=null;$('#fileX').click();break;
