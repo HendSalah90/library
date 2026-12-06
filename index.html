@@ -2039,8 +2039,9 @@ function memberForm(m){
     $('#f_save').onclick=async()=>{
       const name=$('#f_name').value.trim();if(!name)return toast(t('need_name'),'err');
       const type=$('#f_type').value;
-      const code=latin($('#f_code').value.trim())||(edit&&m.type===type?m.code:nextCode(memPrefix(type),db.members));
-      if(db.members.some(x=>x.id!==m.id&&norm(x.code)===norm(code)))return toast(t('code_used'),'err');
+      let code=latin($('#f_code').value.trim())||(edit&&m.type===type?m.code:'');
+      if(!code)code=nextCode(memPrefix(type),db.members);
+      if(!(edit&&code===m.code)&&db.members.some(x=>x.id!==m.id&&norm(x.code)===norm(code)))return toast(t('code_used'),'err');
       const rec={code,name,type,grade:$('#f_grade').value.trim(),phone:$('#f_phone')?$('#f_phone').value.trim():(edit?m.phone:''),email:$('#f_email')?$('#f_email').value.trim():(edit?(m.email||''):'')};
       const pv=pic.get();
       if(edit){
