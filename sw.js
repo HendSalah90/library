@@ -1,5 +1,5 @@
 /* يخزّن ملفات التطبيق ليعمل بدون إنترنت ويفتح فورًا من المخزّن ثم يحدّث في الخلفية */
-const V='library-v30';
+const V='library-v31';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(r.ok)return c.put(new Request(new URL(f,self.registration.scope).href.split('?')[0]),r)})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
