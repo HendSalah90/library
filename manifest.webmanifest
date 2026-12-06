@@ -29,5 +29,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "handle_links": "not-preferred"
 }
