@@ -793,13 +793,16 @@ function saveNow(){
   catch(e){if(!saveWarned){saveWarned=true;toast(t('save_fail'),'err')}}
 }
 function save(){
+  DBV++;
   if(!_saveT)_saveT=setTimeout(saveNow,350);
   if(typeof schedSync==='function')schedSync();
 }
 addEventListener('pagehide',()=>{if(_saveT)saveNow()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&_saveT)saveNow()});
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36);
-const touch=r=>{r.u=Date.now();return r};
+let DBV=1;
+const touch=r=>{r.u=Date.now();DBV++;return r};
+const memoV=fn=>{let v=-1,k0='',val;return(...a)=>{const k=a.join('|')+'#'+db.books.length+'/'+db.loans.length+'/'+db.members.length;if(v===DBV&&k===k0)return val;val=fn(...a);v=DBV;k0=k;return val}};
 function tomb(col,id){db.deleted=db.deleted.filter(x=>!(x.col===col&&x.id===id));db.deleted.push({col,id,u:Date.now()})}
 function addLog(type,txt,ref){const n=Date.now();db.logs.push({id:uid(),type,txt:txt||'',ref:ref||'',by:(typeof meName==='function'?meName():''),date:today(),ts:n,u:n,cts:n})}
 
@@ -875,7 +878,8 @@ const isLate=l=>!l.returned&&l.due<today();
 const lateDays=l=>Math.max(0,diffDays(l.due,l.returned||today()));
 const fineOf=l=>lateDays(l)*(+db.settings.fine||0);
 const loanDays=l=>Math.max(1,diffDays(l.out,l.returned||today()));
-const outCount=bookId=>db.loans.filter(l=>l.bookId===bookId&&isOut(l)).length;
+const outMap=memoV(()=>{const m=new Map();db.loans.forEach(l=>{if(isOut(l))m.set(l.bookId,(m.get(l.bookId)||0)+1)});return m});
+const outCount=bookId=>outMap().get(bookId)||0;
 const REF_RE=/موسوع|قاموس|قواميس|معجم|معاجم|دائرة معارف|encyclop|dictionar|lexicon|thesaur/i;
 const isRef=b=>b.ref===true||b.ref===false?b.ref:(REF_RE.test(b.title||'')||/^03\d?$/.test(String(b.dewey||'').trim()));
 const avail=b=>isRef(b)?0:Math.max(0,(+b.copies||0)-(+b.damaged||0)-outCount(b.id));
@@ -915,7 +919,7 @@ const titleKey=b=>norm(b.title)+'|'+norm(b.author)+'|'+norm(b.edition||'');
 const bookLangs=b=>[b.lang,b.lang2].filter((x,i,a)=>x&&a.indexOf(x)===i);
 const _hay=new Map();
 const bookHay=b=>{const k=b.u||0,e=_hay.get(b.id);if(e&&e.u===k)return e.s;const s={all:norm(latin([b.gen,b.code,b.isbn,b.title,b.author,b.publisher,b.dewey,b.year,b.notes,b.subjects,b.series].join(' '))),title:norm(b.title),author:norm([b.author,b.contributors].join(' ')),gen:norm(latin([b.gen,b.code].join(' '))),isbn:norm(latin(b.isbn||''))};_hay.set(b.id,{u:k,s});return s};
-function titleStats(){const m={};db.books.forEach(b=>{const k=titleKey(b),e=m[k]||(m[k]={n:0,av:0});e.n+=(+b.copies||1);e.av+=avail(b)});return m}
+const titleStats=memoV(function(){const m={};db.books.forEach(b=>{const k=titleKey(b),e=m[k]||(m[k]={n:0,av:0});e.n+=(+b.copies||1);e.av+=avail(b)});return m});
 const loanTitle=l=>{const b=bookOf(l);return b?b.title:(l.tmpTitle||t('quick_untitled'))};
 function doBorrow(m,b,due,note,out){
   const l={id:uid(),u:Date.now(),cts:Date.now(),bookId:b.id,memberId:m.id,out:out||today(),due,returned:null,note:note||'',by:meName()};
@@ -951,7 +955,7 @@ function resolveSec(c){
   if(m){const a=m[1],t10=a.slice(0,2)+'0',t100=a[0]+'00';if(secByCode(a))return a;if(secByCode(t10))return t10;if(secByCode(t100))return t100}
   return'';
 }
-function langStats(){
+const langStats=memoV(function(){
   const m={},seen={};
   LANGS.forEach(l=>m[l]={titles:0,copies:0,novels:0,stories:0,out:0,bi:0});
   db.books.forEach(b=>{
@@ -960,8 +964,8 @@ function langStats(){
       const sk=l+'|'+k;if(!seen[sk]){seen[sk]=1;e.titles+=(+b.titlesN||1)}});
   });
   return m;
-}
-function secStats(){
+});
+const secStats=memoV(function(){
   const m={},cache={},bd={};
   const E=c=>m[c]||(m[c]={titles:0,copies:0,loans:0,own:0,ar:0,fo:0});
   db.books.forEach(b=>{
@@ -971,7 +975,7 @@ function secStats(){
   });
   db.loans.forEach(l=>{const c=bd[l.bookId];if(!c)return;[c,...ancestorsOf(c,cache)].forEach(k=>E(k).loans++)});
   return m;
-}
+});
 const childrenOf=code=>db.sections.filter(s=>(s.parent||'')===code).sort(codeSort);
 function sectionOptions(sel,withNone=true){
   let out=withNone?`<option value="">${esc(t('no_section'))}</option>`:'';
@@ -1061,16 +1065,17 @@ function parseArrival(notes){
 }
 
 /* ---------- مشاكل البيانات (تُحسب لحظيًا وتختفي بمجرد التصحيح) ---------- */
+const issCtx=memoV(()=>{const g=new Map(),cd=new Map();db.books.forEach(x=>{if(x.gen){const k=norm(latin(x.gen))+'|'+codePrefix(x.lang);g.set(k,(g.get(k)||0)+1)}if(x.code){const k=norm(x.code);cd.set(k,(cd.get(k)||0)+1)}});return{g,cd}});
 function bookIssues(b){
-  const r=[],g=latin(String(b.gen||'')),yr=latin(String(b.year||'')).trim();
+  const r=[],g=latin(String(b.gen||'')),yr=latin(String(b.year||'')).trim(),cx=issCtx();
   if(!String(b.title||'').trim())r.push('iss_title');
-  if(g&&db.books.some(x=>x.id!==b.id&&x.gen&&norm(latin(x.gen))===norm(g)&&codePrefix(x.lang)===codePrefix(b.lang)))r.push('iss_gen');
-  if(b.code&&db.books.some(x=>x.id!==b.id&&norm(x.code)===norm(b.code)))r.push('iss_code');
+  if(g&&b.gen&&(cx.g.get(norm(g)+'|'+codePrefix(b.lang))||0)>1)r.push('iss_gen');
+  if(b.code&&(cx.cd.get(norm(b.code))||0)>1)r.push('iss_code');
   if(yr&&!(/^\d{4}$/.test(yr)&&+yr>=1700&&+yr<=new Date().getFullYear()+1))r.push('iss_year');
   if(b.lang==='other')r.push('iss_lang');
   return r;
 }
-const issueBooks=()=>db.books.filter(b=>bookIssues(b).length);
+const issueBooks=memoV(()=>db.books.filter(b=>bookIssues(b).length));
 
 /* ============================================================
    عناصر الواجهة: الأيقونات، النوافذ، الرسوم
@@ -1567,7 +1572,7 @@ async function syncNow(manual){
   try{
     const start=Date.now();
     const changed=await pullAll();
-    if(changed){migrate();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+    if(changed){DBV++;migrate();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
     const pushed=await pushAll(start);
     sc.lastSync=Date.now();saveSc();setStatus('ok');
     if(changed)softRender();
@@ -1575,7 +1580,7 @@ async function syncNow(manual){
   }catch(e){console.error(e);setStatus('err',e.message);if(manual)toast(e.message,'err')}
   finally{syncing=false}
 }
-function schedSync(){if(!sc||!sc.uid)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),12000)}
+function schedSync(){if(!sc||!sc.uid||(sc.mode&&sc.mode!=='auto'))return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),12000)}
 function softRender(){
   renderNav();
   if(!me()){return}
@@ -1615,7 +1620,7 @@ function syncPanel(){
     <p class="hint" id="syncMsg"></p>
     <label>رمز الإعداد للأجهزة الأخرى (الصقيه في صفحة المزامنة على الموبايل)</label>
     <div class="kv"><input type="text" readonly id="sy_code" value="${esc(syncCode())}"><button class="btn alt" data-act="sync-copy">${X('نسخ','Copy')}</button></div>
-    <label class="chk" style="margin:10px 0"><input type="checkbox" id="sy_light" ${sc.light?'checked':''}> ${X('وضع خفيف: لا تحفظ الصور على هذا الجهاز (تُجلب عند الظهور فقط). مناسب للموبايل.','Light mode: do not store images on this device (loaded on demand). Good for phones.')}</label><div class="btnrow"><button class="btn" data-act="sync-now">${X('مزامنة الآن','Sync now')}</button><button class="btn alt" data-act="sync-full">${X('مزامنة كاملة','Full sync')}</button><button class="btn danger" data-act="sync-out">تسجيل الخروج</button></div></div>`;
+    <div class="set-row" style="margin:10px 0"><b>${X('وقت المزامنة','Sync schedule')}</b><select id="sy_mode"><option value="auto" ${(!sc.mode||sc.mode==='auto')?'selected':''}>${X('تلقائية (كل بضع دقائق)','Automatic')}</option><option value="daily" ${sc.mode==='daily'?'selected':''}>${X('مرة واحدة يوميًا (عند أول فتح) + يدويًا','Once a day (first open) + manual')}</option><option value="manual" ${sc.mode==='manual'?'selected':''}>${X('يدويًا فقط','Manual only')}</option></select></div><label class="chk" style="margin:10px 0"><input type="checkbox" id="sy_light" ${sc.light?'checked':''}> ${X('وضع خفيف: لا تحفظ الصور على هذا الجهاز (تُجلب عند الظهور فقط). مناسب للموبايل.','Light mode: do not store images on this device (loaded on demand). Good for phones.')}</label><div class="btnrow"><button class="btn" data-act="sync-now">${X('مزامنة الآن','Sync now')}</button><button class="btn alt" data-act="sync-full">${X('مزامنة كاملة','Full sync')}</button><button class="btn danger" data-act="sync-out">تسجيل الخروج</button></div></div>`;
   return`<div class="panel"><h2>☁ ${X('المزامنة بين الأجهزة','Device sync')}</h2>
     <p class="hint" style="margin-top:0">على الجهاز الأول اختاري «إنشاء حساب»، وعلى كل جهاز آخر اختاري «تسجيل الدخول» بنفس البريد (وانسخي رمز الإعداد من الجهاز الأول). الخطوات كاملة في دليل الإعداد.</p>
     <div class="form-grid">
@@ -1627,6 +1632,7 @@ function syncPanel(){
     <div class="btnrow" style="margin-top:12px"><button class="btn" data-act="sync-signup">${X('إنشاء حساب (الجهاز الأول)','Create account (first device)')}</button><button class="btn alt" data-act="sync-signin">${X('تسجيل الدخول (جهاز آخر)','Sign in (other device)')}</button></div></div>`;
 }
 function afterRender(){
+  const sm=$('#sy_mode');if(sm)sm.onchange=()=>{sc.mode=sm.value;saveSc();toast(X('تم الحفظ','Saved'),'ok')};
   const lg=$('#sy_light');if(lg)lg.onchange=()=>{sc.light=lg.checked;saveSc();toast(X('سيُطبَّق عند إعادة فتح البرنامج.','Applies after reopening the app.'),'ok')};
   const k=$('#sy_key');
   if(k)k.addEventListener('input',()=>{
@@ -1637,11 +1643,11 @@ function afterRender(){
 function initSync(){
   if(sc.uid&&sc.light===undefined){sc.light=innerWidth<800;saveSc()}
   paintStatus();
-  if(sc.uid){syncNow();setInterval(()=>{if(document.visibilityState==='visible')syncNow()},180000)}
-  else{const iv=setInterval(()=>{if(sc.uid){clearInterval(iv);setInterval(()=>{if(document.visibilityState==='visible')syncNow()},180000)}},5000)}
-  window.addEventListener('online',()=>{paintStatus();syncNow()});
-  window.addEventListener('offline',paintStatus);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+  const auto=()=>!sc.mode||sc.mode==='auto';
+  const tick=()=>{if(document.visibilityState==='visible'&&auto())syncNow()};
+  const first=()=>{if(auto())syncNow();else if(sc.mode==='daily'&&(!sc.lastSync||new Date(sc.lastSync).toDateString()!==new Date().toDateString()))syncNow()};
+  if(sc.uid){first();setInterval(tick,180000)}
+  else{const iv=setInterval(()=>{if(sc.uid){clearInterval(iv);setInterval(tick,180000)}},5000)}
 }
 function registerSW(){
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._swr){window._swr=1;try{if(!document.getElementById('modalBg'))location.reload()}catch(e){}}})}
@@ -1665,11 +1671,11 @@ const statBox=(go,ic,g,label,val,sub,color,vals)=>`<div class="stat" data-go="${
 /* ---------- لوحة التحكم ---------- */
 const CLS_COLORS=['#3b5bdb','#7048e8','#e8830c','#2f9e44','#0c8599','#d6336c','#f59f00','#e03131','#1098ad','#5f3dc4'];
 
-function topBooks(n){
-  const m={};
-  db.loans.forEach(l=>{const b=db.books.find(x=>x.id===l.bookId);if(!b)return;const k=titleKey(b),e=m[k]||(m[k]={n:0,b});e.n++;if(!e.b.pic&&b.pic)e.b=b});
+const topBooks=memoV(function(n){
+  const m={},bm=new Map(db.books.map(x=>[x.id,x]));
+  db.loans.forEach(l=>{const b=bm.get(l.bookId);if(!b)return;const k=titleKey(b),e=m[k]||(m[k]={n:0,b});e.n++;if(!e.b.pic&&b.pic)e.b=b});
   return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,n);
-}
+});
 function topBooksHTML(){
   const L=topBooks(isGuest()?5:10),mx=Math.max(1,...L.map(e=>e.n)),tot=L.reduce((a,e)=>a+e.n,0)||1;
   return`<div class="card topb"><h2>⭐ ${esc(t('top_books_h'))}</h2>${L.length?`<div class="tbars">${L.map((e,i)=>`<div class="tb"><span class="n">${i+1}</span>${coverThumb(e.b,42)}<div class="tbm"><div class="tbt"><button class="link tbtt" data-act="book-info" data-id="${e.b.id}" title="${esc(t('book_data'))}">${esc(e.b.title)}</button><button class="btn alt sm" data-act="book-info" data-id="${e.b.id}">ⓘ ${esc(t('book_data'))}</button><span>${e.n} <small>${esc(t('times'))}</small></span></div><div class="sbt"><i style="width:${Math.max(4,Math.round(e.n/mx*100))}%"></i></div><small>${esc(e.b.author||'')}${e.b.author?' • ':''}${Math.round(e.n/tot*100)}%${bookRating(e.b.id)?' • '+esc(rateText(bookRating(e.b.id))):''}</small></div></div>`).join('')}</div>`:`<div class="empty">${esc(t('no_data'))}</div>`}</div>`;
