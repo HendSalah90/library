@@ -419,6 +419,9 @@ body.noadm.shield img,body.noadm.shield canvas{visibility:hidden!important}
 .sl-bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.7);transform:scale(1.1)}
 .sl-stage img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
 @media(max-width:700px){.sl-stage{aspect-ratio:var(--ar,4/3)!important;max-height:60vh}}
+.permgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:6px}
+
+.fetchl{display:grid;gap:6px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.fc{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.fc small{display:block;color:var(--muted)}
 
 </style>
 </head>
@@ -448,7 +451,7 @@ nav_notif:['الإشعارات','Notifications'],nav_reports:['التقارير'
 hello:['أهلًا، {0}! 👋','Hello, {0}! 👋'],welcome:['أهلًا بك في نظام إدارة المكتبة','Welcome to the library system'],
 admin:['الأدمن','Admin'],librarian:['أمين المكتبة','Librarian'],admin_prompt:['اكتبي الاسم الذي يظهر في الشاشة:','Enter the name to display:'],
 gs_ph:['ابحث عن كتب، طلاب، مدرسين...','Search books, students, teachers...'],f_summary:['ملخص الكتاب','Book summary'],summary_ph:['اكتبي ملخصًا قصيرًا أو اضغطي الزر لجلبه تلقائيًا','Write a short summary or fetch it automatically'],get_summary:['✨ جلب الملخص تلقائيًا (يحتاج إنترنت)','✨ Fetch summary automatically (needs internet)'],sum_loading:['جارٍ البحث...','Searching...'],sum_ok:['تم جلب الملخص','Summary fetched'],sum_none:['لم أجد ملخصًا لهذا الكتاب، اكتبيه يدويًا','No summary found, please write it manually'],sum_offline:['تعذر الجلب، تأكدي من الإنترنت','Could not fetch, check your internet'],auto_ph:['تلقائي إن تُرك فارغًا','Auto if left empty'],nav_mycard:['بطاقتي','My Card'],mc_pickgrade:['اكتبي المرحلة / الصف (مثل: 4)','Type your grade (e.g. 4)'],mc_h:['بطاقتي — كتبي التي قرأتها','My Card — books I read'],mc_p:['اختاري صفك أولًا، ثم اكتبي جزءًا من اسمك (حرفين على الأقل) واختاري اسمك.','Type your full name as registered in the library to see your loans and dates.'],mc_ph:['اكتبي جزءًا من اسمك','Full name or member code'],mc_show:['عرض بطاقتي','Show my card'],mc_read:['كتب قرأتها','Books read'],mc_none:['لم تستعيري كتبًا بعد','No loans yet'],mc_exit:['خروج','Exit'],mc_need:['اكتبي اسمك أولًا','Type your name first'],mc_many0:['يوجد أكثر من اسم مطابق، اكتبي كود العضو','More than one match, please type your member code'],mc_nf:['لم أجد هذا الاسم، تأكدي من كتابته كما هو في المكتبة','Name not found, check the spelling'],desk_site_hint:['متصفح الموبايل في وضع «موقع سطح المكتب» فتظهر الشاشة صغيرة. اضغطي ⋮ في المتصفح وأزيلي علامة «موقع سطح المكتب».','Your phone browser is in "Desktop site" mode, so the page looks tiny. Open the ⋮ menu and uncheck "Desktop site".'],img_converting:['جارٍ تحويل الصورة تلقائيًا إلى صيغة مدعومة...','Converting the image automatically...'],nav_textbooks:['الكتب المنهجية','Textbooks'],tb_note:['خاصة بالأدمن فقط، ومنفصلة عن جرد المكتبة واليومية والتقارير. تُسجَّل عليها استعارات المدرسين فقط.','Admin only. Separate from the library catalog, daily work and reports. Only teacher loans are recorded.'],tb_search_ph:['ابحث بالعنوان أو ISBN أو المادة...','Search title, ISBN or subject...'],tb_all_ed:['كل الطبعات','All editions'],tb_new:['كتاب منهجي جديد','New textbook'],tb_edit:['تعديل الكتاب المنهجي','Edit textbook'],tb_edition:['الطبعة','Edition'],tb_ed_t:['طبعة المعلم (Teacher Edition)','Teacher Edition'],tb_ed_s:['طبعة الطالب (Student Edition)','Student Edition'],tb_ed_o:['أخرى','Other'],tb_subject:['المادة','Subject'],tb_lend:['إعارة لمدرس','Check out to teacher'],tb_teacher:['المدرس','Teacher'],tb_teacher_nf:['اختاري مدرسًا مسجلًا في هيئة التدريس','Choose a registered teacher'],tb_none_avail:['لا توجد نسخ متاحة','No copies available'],tb_empty:['لا توجد كتب منهجية بعد. أضيفي كتابًا أو استوردي ملف Excel.','No textbooks yet. Add one or import an Excel file.'],tb_no_loans:['لا توجد استعارات لهذا الكتاب','No loans for this textbook'],tb_del_loan_q:['حذف سجل هذه الاستعارة؟','Delete this loan record?'],optional:['اختياري','optional'],tb_card_h:['الكتب المنهجية المستعارة','Textbooks checked out'],lg_ar_s:['Ar','Ar'],lg_fo_s:['E','E'],f_edition:['الطبعة','Edition'],edition_ph:['مثال: الطبعة الثانية 2024','e.g. 2nd edition 2024'],no_title_ph:['(بدون عنوان)','(no title)'],k_issues:['يحتاج مراجعة ⚠','Needs review ⚠'],iss_title:['بدون عنوان','No title'],iss_gen:['الرقم العام مكرر','Duplicate general no.'],iss_code:['الكود مكرر','Duplicate code'],iss_year:['سنة النشر غير صحيحة','Invalid year'],iss_lang:['اللغة غير معروفة','Unknown language'],n_issues:['{0} كتاب يحتاج مراجعة','{0} book(s) need review'],n_issues_sub:['صفوف مستوردة بها بيانات ناقصة أو مكررة، وتظهر بلون مميز','Imported rows with missing or duplicate data, highlighted'],import_issues:['⚠ {0} كتاب بحاجة لمراجعة وظهرت بلون مميز في إدارة الكتب','⚠ {0} book(s) need review, highlighted in Books'],import_rej:['⚠ {0} صف لم يُستورد وتم تنزيله في ملف منفصل مع السبب','⚠ {0} row(s) not imported, downloaded in a separate file with the reason'],rej_reason:['سبب عدم الاستيراد','Reason'],rej_no_title:['العنوان فارغ','Empty title'],rej_no_name:['الاسم فارغ','Empty name'],rej_book_nf:['الكتاب غير موجود','Book not found'],rej_mem_nf:['العضو غير موجود','Member not found'],rej_no_date:['تاريخ الإعارة غير صالح','Invalid loan date'],nav_docs:['المستندات والملفات','Documents & Files'],docs_h:['المستندات والملفات','Documents & Files'],docs_hint:['ملفات ومستندات المكتبة (يمكن تحميل ملفات PDF)','Library documents and downloadable PDF files'],docs_empty:['لا توجد مستندات متاحة بعد','No documents available yet'],doc_new:['مستند جديد','New document'],doc_edit:['تعديل المستند','Edit document'],doc_cat:['التصنيف','Category'],doc_body:['النص','Text'],doc_image:['صورة أو ملف مصوّر (اختياري)','Image (optional)'],doc_who:['يظهر لـ','Visible to'],doc_v_guest:['المستفيد','Visitors'],doc_v_staff:['الأخصائي','Librarians'],doc_admin_always:['الأدمن يرى كل المستندات دائمًا','The admin always sees every document'],doc_del_q:['حذف المستند «{0}»؟','Delete document \"{0}\"?'],
-msg_col:['رسالة','Message'],msg_btn_out:['رسالة استلام','Receipt message'],msg_btn_ret:['رسالة إرجاع','Return message'],msg_pick_out:['علّمي بالمربع الكتب المراد إرسال رسالة استلامها من جدول الكارت','Check the loans to include in the receipt message'],msg_pick_ret:['علّمي الكتب المُرجَعة المراد إرسال رسالة إرجاعها','Check the returned loans to include'],msg_fields_h:['اختاري البيانات التي ستُرسل في الرسالة:','Choose what to include in the message:'],msg_attach_card:['إرفاق صورة كارت الاستعارة','Attach the loan card image'],msg_preview:['معاينة الرسالة (يمكن تعديلها)','Preview (editable)'],msg_to:['سترسل إلى: {0}','Will be sent to: {0}'],msg_no_phone:['لا يوجد رقم موبايل، سيُفتح واتساب لاختيار جهة الاتصال','No phone number; WhatsApp will let you pick a contact'],msg_privacy:['الرسالة تحتوي فقط على ما تعلّميه أعلاه. لا تُرسل بيانات طلاب ولا معلومات أخرى.','Only the checked data is included. No student data is sent.'],msg_send:['إرسال عبر واتساب','Send via WhatsApp'],msg_img_saved:['تم حفظ صورة الكارت، أرفقيها يدويًا في واتساب','Card image saved; attach it manually in WhatsApp'],msg_lib:['مكتبة المدرسة','School Library'],msg_dear:['السيد/ة {0}','Dear {0}'],msg_out_h:['تم تسجيل استلام ما يلي من المكتبة:','The following was received from the library:'],msg_ret_h:['تم إرجاع ما يلي إلى المكتبة:','The following was returned to the library:'],msg_ask:['للتأكيد برجاء الرد بكلمة (تم).','Please reply (OK) to confirm.'],msg_card_out:['كارت استلام','Receipt card'],msg_card_ret:['كارت إرجاع','Return card'],msg_ack_btn:['تم الاستلام','Mark received'],msg_acked:['تم الاستلام','Received'],msg_sent_out:['أُرسلت','Sent'],msg_sent_ret:['إرجاع أُرسل','Return sent'],f_isbn:['ISBN','ISBN'],copied:['تم النسخ','Copied'],mf_school:['اسم المدرسة','School name'],mf_name:['اسم المستلم','Recipient name'],mf_title:['عنوان الكتاب','Title'],mf_author:['المؤلف','Author'],mf_isbn:['ISBN','ISBN'],mf_edition:['الطبعة','Edition'],mf_gen:['الرقم العام','General no.'],mf_code:['كود الكتاب','Book code'],mf_date:['التاريخ','Date'],mf_date_out:['تاريخ الاستلام','Received on'],mf_date_ret:['تاريخ الإرجاع','Returned on'],mf_time:['الساعة','Time'],mf_due:['تاريخ الاستحقاق','Due date'],mf_note:['الملاحظة','Note'],mf_ask:['طلب الرد بكلمة (تم)','Ask for a reply (OK)'],nav_covers:['معرض الأغلفة','Covers Gallery'],cov_h:['معرض أغلفة الكتب','Book covers gallery'],cov_hint:['للأدمن فقط','Admin only'],cov_print:['طباعة (A4)','Print (A4)'],cov_ph:['ابحثي بالرقم العام أو العنوان أو الكود أو التصنيف...','Search by general no., title, code or class...'],cov_all:['إظهار الكتب التي بلا غلاف أيضًا','Include books without a cover'],cov_count:['عدد الأغلفة: {0}','Covers: {0}'],cov_more:['و {0} غلاف آخر (ابحثي أو اطبعي لرؤية الكل)','and {0} more (search or print to see all)'],nav_register:['يومية المكتبة','Accession Log'],reg_h:['يومية المكتبة (سجل الجرد)','Library accession log'],reg_hint:['البيانات الببليوجرافية لكل كتاب + بطاقات الفهرسة','Bibliographic data + catalog cards'],reg_new:['تسجيل كتاب','Add book'],reg_print:['طباعة اليومية','Print register'],reg_cards:['طباعة بطاقات الفهرسة','Print catalog cards'],reg_card:['بطاقة فهرسة','Catalog card'],reg_card_hint:['مقاس البطاقة القياسي 12.5 × 7.5 سم (4 بطاقات في صفحة A4 عرضية).','Standard 12.5 × 7.5 cm card (4 per landscape A4).'],reg_count:['عدد الكتب: {0} — المحدد: {1}','Books: {0} — selected: {1}'],reg_from:['من تاريخ ورود','From arrival date'],reg_to:['إلى تاريخ ورود','To arrival date'],reg_grp:['المجموعة','Group'],reg_ar:['العربية','Arabic'],reg_fo:['اللغات الأجنبية','Foreign languages'],reg_clear:['إلغاء التحديد','Clear selection'],reg_date:['تاريخ الورود','Arrival date'],reg_pub:['مكان النشر : الناشر','Place : Publisher'],reg_sec:['بيانات الفهرسة والجرد (مكان النشر، الصفحات، الموضوعات...)','Cataloging & accession data'],reg_cards_all:['سيتم طباعة {0} بطاقة. هل تريدين المتابعة؟','{0} cards will be printed. Continue?'],f_place:['مكان النشر','Place of publication'],f_pages:['عدد الصفحات','Pages'],f_size:['الحجم (سم)','Size (cm)'],f_series:['السلسلة','Series'],f_contrib:['المشاركون (مترجم / محقق / رسام)','Contributors'],contrib_ph:['افصلي بينهم بـ ؛','Separate with ;'],f_subjects:['رؤوس الموضوعات','Subject headings'],subjects_ph:['مثال: القصص العربية ؛ الأطفال','e.g. Fiction ; Children'],f_source:['مصدر الورود','Source'],f_price:['السعر','Price'],guest_search_first:['اكتب اسم الكتاب أو المؤلف في خانة البحث لتظهر النتائج.','Type a title or author in the search box to see results.'],reg_by:['سجّله','Recorded by'],cov_add:['إضافة أغلفة','Add covers'],cov_one:['إضافة غلاف هذا الكتاب','Add this cover'],cov_done:['تم ربط {0} غلاف','{0} covers added'],cov_bad:['لم يُطابق {0} ملف. سمّي الصورة بالرقم العام أو كود الكتاب (مثال: 125.jpg أو AR-0125.jpg). عند تكرار الرقم العام بين العربي والأجنبي استخدمي الكود.','{0} files not matched. Name each image by general no. or book code (e.g. 125.jpg or AR-0125.jpg). Use the code if a general no. repeats.'],doc_pdf:['ملف PDF (للتحميل)','PDF file (downloadable)'],doc_pdf_pick:['اختيار ملف PDF','Choose PDF'],doc_pdf_hint:['يمكن للمستفيد والأخصائي تحميله. الحد الأقصى 8 ميجا.','Visitors and librarians can download it. Max 8 MB.'],doc_pdf_big:['الملف أكبر من 8 ميجا','File is larger than 8 MB'],doc_pdf_local:['كبير: سيظهر على هذا الجهاز فقط ولن يُزامَن','large: stays on this device, not synced'],doc_dl:['تحميل PDF','Download PDF'],doc_pdf_none:['الملف غير موجود على هذا الجهاز','File not available on this device'],msg_phone_hidden:['رقم مسجّل (مخفي)','number on file (hidden)'],qr_h:['QR كود العضو','Member QR code'],qr_hint:['عند مسحه على جهاز المكتبة تظهر بطاقة العضو وكتبه.','Scanning it on the library device opens the member card.'],qr_print_all:['طباعة QR للقائمة الحالية','Print QR for the current list'],qr_scan:['مسح QR بالكاميرا','Scan QR with camera'],qr_or:['أو اكتبي كود العضو (أو امسحيه بقارئ باركود)','Or type the member code (or use a barcode scanner)'],qr_code_ph:['مثال: S-0012','e.g. S-0012'],qr_open:['فتح البطاقة','Open card'],qr_nf:['هذا الكود غير موجود على هذا الجهاز','This code is not found on this device'],qr_noscan:['المسح بالكاميرا غير مدعوم في هذا المتصفح. استخدمي كاميرا الموبايل العادية أو اكتبي الكود.','Camera scanning is not supported here. Use the phone camera app or type the code.'],cam_denied:['لم يتم السماح بالكاميرا','Camera access denied'],rate_q:['قيّمي الكتاب:','Rate this book:'],rate_saved:['تم حفظ التقييم','Rating saved'],rate_scale:['مقياس تقييم الكتب','Book rating scale'],rate_5:['5 نجوم','5 stars'],rate_10:['من 10 درجات','Out of 10'],ref_pill:['مرجع – للقراءة داخل المكتبة','Reference – in library use only'],ref_no:['هذا الكتاب مرجع (موسوعة/قاموس) ولا يُعار','Reference book (encyclopedia/dictionary) – cannot be checked out'],ref_lbl:['مرجع (موسوعة / قاموس) – غير قابل للاستعارة','Reference (encyclopedia / dictionary) – not for checkout'],ref_hint:['يتحدد تلقائيًا من العنوان (موسوعة، قاموس، معجم، Encyclopedia، Dictionary)، ويمكنك تعديله.','Detected automatically from the title; you can change it.'],msg_mail:['إرسال بالإيميل','Send by email'],no_email:['لا يوجد بريد إلكتروني مسجّل لهذا العضو (يضيفه الأدمن من بيانات العضو)','No email on file for this member (the admin adds it in the member record)'],f_email:['البريد الإلكتروني','Email'],qr_send_wa:['إرسال واتساب','Send via WhatsApp'],qr_subject:['كود QR الخاص بك','Your QR code'],qr_msg:['مرحبًا {0}، هذا كود QR الخاص بك في {1}. اعرضه على أخصائي المكتبة لعرض بطاقتك.','Hello {0}, this is your QR code for {1}. Show it to the librarian to see your card.'],qr_saved:['تم حفظ صورة الكود، أرفقيها يدويًا في الرسالة','QR image saved; attach it manually to the message'],backup_busy:['جارٍ تجهيز النسخة الاحتياطية الكاملة...','Preparing the full backup...'],backup_fail:['تعذّر إنشاء النسخة: ','Backup failed: '],mc_now:['الكتب المستعارة حاليًا','Currently checked out'],mc_read:['الكتب التي قرأتها','Books you read'],mc_none:['لا يوجد','None'],voice:['بحث صوتي','Voice search'],voice_no:['البحث الصوتي غير مدعوم في هذا المتصفح (يعمل في كروم)','Voice search is not supported in this browser (works in Chrome)'],voice_err:['لم أسمع شيئًا، حاولي مرة أخرى','Could not hear anything, try again'],voice_go:['تكلّمي الآن...','Speak now...'],search_in:['البحث في','Search in'],sf_all:['كل البيانات','Everything'],f_lang2:['اللغة الثانية (إن وُجدت)','Second language'],f_vol:['رقم الجزء','Volume no.'],f_ncopies:['عدد النسخ المطلوب إنشاؤها','Copies to create'],f_nvols:['عدد الأجزاء','Number of volumes'],title_exists:['هذا العنوان موجود بالفعل ({0} نسخة). يمكنك إضافة نسخة جديدة من نفس البيانات.','This title already exists ({0} copies). You can add another copy.'],use_existing:['استخدام بياناته','Use its data'],copies_made:['تم إنشاء {0} سجل (نسخ/أجزاء)','{0} records created (copies/volumes)'],add_copy:['إضافة نسخة من هذا الكتاب','Add a copy of this book'],copy_s:['نسخة','Copy'],st_h:['إحصاءات المكتبة','Library statistics'],st_hint:['اللغات والأقسام','languages and sections'],st_langs:['حسب اللغة','By language'],st_secs:['عدد الكتب في كل قسم','Books in each section'],st_bi:['منها {0} نسخة ثنائية اللغة تُحسب في اللغتين','{0} bilingual copies are counted in both languages'],reg_page:['صفحة {0} من {1}','Page {0} of {1}'],reg_hint2:['20 كتابًا في الصفحة — اضغطي على أي خانة لتعديلها','20 books per page — click any cell to edit it'],reg_edit_hint:['التعديل في الجدول يُحفظ مباشرة في سجل الكتاب ويُسجَّل باسم من عدّل. تاريخ الورود بصيغة 2026-11-15.','Edits are saved to the book record and logged. Arrival date format: 2026-11-15.'],bad_date:['تاريخ غير صالح (اكتبي 2026-11-15)','Invalid date (use 2026-11-15)'],reg_sign1:['الأخصائي','Librarian'],reg_sign2:['المدير','Principal'],cov_bulk:['إضافة جماعية (بأسماء الملفات)','Bulk add (by file name)'],cov_change:['تغيير الغلاف','Change cover'],cov_edit_h:['ضبط الغلاف','Adjust cover'],cov_auto:['تعديل تلقائي','Automatic adjust'],cov_auto_h:['يقصّ الحواف الفارغة ويجعل الغلاف 4×6 ويحسّن الإضاءة. ألغي العلامة للتعديل اليدوي.','Trims empty edges, fits 4×6 and improves lighting. Uncheck for manual.'],cov_manual_h:['يدويًا: اسحبي الصورة لتحريكها وكبّريها بالشريط.','Manual: drag the image and zoom with the slider.'],cov_zoom:['تكبير','Zoom'],rot_l:['يسار','Left'],rot_r:['يمين','Right'],cov_one_h:['إضافة غلاف','Add cover'],cov_all_copies:['تطبيق على كل نسخ هذا العنوان','Apply to all copies of this title'],cov_from_file:['من ملف أو المعرض','From file or gallery'],cov_from_cam:['بالكاميرا','Camera'],cov_find_h:['ابحثي بكود الكتاب أو الرقم العام أو أي جزء من العنوان، ثم اختاري الكتاب.','Search by book code, general no. or any part of the title, then pick the book.'],ret_date_h:['إن كان الطالب أرجع الكتاب في يوم سابق اختاري ذلك اليوم.','If it was returned earlier, pick that day.'],book_data:['بيانات الكتاب','Book info'],cov_branch:['فرع المعرفة','Knowledge branch'],cov_selall:['تحديد كل الظاهر','Select all shown'],cov_pub:['إظهار للزوار','Show to visitors'],cov_unpub:['إخفاء عن الزوار','Hide from visitors'],cov_sel_n:['المحدد {0}','Selected {0}'],cov_sel_none:['حددي أغلفة أولًا','Select covers first'],cov_pub_on:['ظاهر للزوار','Visible to visitors'],cov_pub_done:['تم إظهار {0} غلاف للزوار','{0} covers now visible to visitors'],cov_unpub_done:['تم إخفاء {0} غلاف عن الزوار','{0} covers hidden from visitors'],voice_perm:['اسمحي للميكروفون من إعدادات المتصفح (أيقونة القفل بجانب العنوان).','Allow the microphone in browser settings (lock icon).'],voice_net:['البحث الصوتي يحتاج إنترنت. جرّبي بعد الاتصال، أو استخدمي ميكروفون لوحة المفاتيح.','Voice search needs internet. Or use your keyboard microphone.'],voice_none:['لم أسمع صوتًا، حاولي مرة أخرى.','No speech heard, try again.'],merge_btn:['دمج ملف من جهاز آخر','Merge a file from another device'],merge_hint:['للعمل بدون إنترنت: سجّلي الاستعارات على الموبايل، ثم خذي «نسخة احتياطية» وأرسليها للكمبيوتر، واختاري هنا «دمج». يُدمج الأحدث فقط ولا يُحذف شيء من عندك.','Offline workflow: record loans on the phone, take a backup, send it to the computer and press Merge. Only newer changes are merged; nothing of yours is deleted.'],merge_ok:['تم الدمج: جديد {0} • محدّث {1} • محذوف {2}','Merged: new {0} • updated {1} • deleted {2}'],autofix_lbl:['تصحيح الأخطاء الكتابية تلقائيًا عند رفع Excel','Auto-correct typos when importing Excel'],autofix_hint:['ينظّف المسافات والتطويل وعلامات الترقيم، ويصحّح إملاء أسماء شائعة (أحمد، إبراهيم، فاطمة، عبد الله…) ويضبط حروف الأسماء الإنجليزية. يعرض لك قائمة بما تغيّر.','Cleans spaces, tatweel and punctuation, fixes common name spellings and English name casing. A list of changes is shown.'],fix_h:['تقرير التصحيح التلقائي','Auto-correction report'],fix_p:['تم تصحيح {0} خانة أثناء الرفع.','{0} cells corrected during import.'],fix_col:['العمود','Column'],fix_from:['قبل','Before'],fix_to:['بعد','After'],fix_near:['أسماء متشابهة جدًا (للمراجعة فقط، لم تتغير)','Very similar names (review only, unchanged)'],tab_borrow:['تسجيل استعارة','Check Out'],tab_return:['استرجاع (إرجاع)','Return'],ret_ph:['ابحثي باسم الطالب أو كوده أو عنوان الكتاب أو رقمه','Search by student, code, book title or number'],nav_insights:['تحليل العام الدراسي','School Year Insights'],cog_h:['تقرير الاعتماد (Cognia)','Accreditation report (Cognia)'],cog_hint:['تقرير رسمي كامل للجنة الاعتماد: غلاف، ملخص تنفيذي، المقتنيات، الإعارة، الأنشطة، خطة العمل.','A formal report for the review committee: cover, executive summary, collection, circulation, activities, action plan.'],cog_edit:['تعبئة بيانات التقرير','Fill report details'],cog_print:['طباعة / PDF','Print / PDF'],cog_word:['حفظ Word للتعديل','Save Word to edit'],cog_lang:['لغة التقرير','Report language'],cog_by:['أُعدّ بواسطة','Prepared by'],cog_enrol:['عدد الطلاب المسجلين بالمدرسة (اتركيه فارغًا لاستخدام عدد الطلاب في البرنامج)','School enrollment (leave empty to use students in the app)'],cog_names:['إظهار أسماء الطلاب في أبرز القرّاء (يُفضّل تركه بدون لحماية الخصوصية)','Show student names in top readers (leave off for privacy)'],cog_mission:['الرؤية والرسالة','Vision and mission'],cog_staff:['الكادر','Staffing'],cog_hours:['ساعات العمل والإتاحة','Hours and access'],cog_str:['نقاط القوة','Strengths'],cog_imp:['فرص التحسين','Areas for improvement'],cog_plan:['خطة العمل للعام القادم','Action plan'],cov_manage:['إدارة الغلاف','Manage cover'],cov_manage_h:['عدّلي الرقم العام لأي نسخة، أو افصلي نسخة خطأ عن هذا الغلاف، أو احذفي الغلاف كله. حذف الغلاف لا يحذف الكتب.','Edit any copy general no., detach a wrong copy from this cover, or delete the cover. Deleting a cover does not delete books.'],cov_detach:['فصل عن الغلاف','Detach'],cov_detach_q:['سيُزال الغلاف من هذه النسخة فقط، وتبقى بياناتها.','The cover is removed from this copy only.'],cov_delete:['حذف الغلاف','Delete cover'],cov_delete_q:['سيُحذف الغلاف من {0} نسخة (الكتب نفسها تبقى).','The cover will be removed from {0} copies (books stay).'],cov_delete_sel_q:['حذف أغلفة {0} عنوانًا محددًا؟ (الكتب تبقى).','Delete covers of {0} selected titles? (books stay).'],no_changes:['لا تغييرات','No changes'],speak:['استماع','Listen'],speak_novoice:['جهازك لا يحتوي صوتًا عربيًا. ثبّتي صوتًا عربيًا من إعدادات الصوت في الجهاز.','No Arabic voice on this device. Install one in device speech settings.'],gen_list_h:['للنسخ المتعددة: اكتبي أول رقم عام (2674) فتتتابع الأرقام للنسخ، أو اكتبي القائمة كلها (2674, 2675) أو مدى (2674-2679).','For multiple copies: enter the first general no. and the rest follow, or a list (2674, 2675) or a range (2674-2679).'],gen_each_h:['الأرقام العامة لكل نسخة (عدّلي أي رقم يدويًا، لا يشترط التتابع):','General no. of each copy (edit any, no need to be consecutive):'],gs_h:['حصر الاستعارة حسب المرحلة / الصف','Loans by grade'],gs_hint:['اضغطي على صف لترى من استعار ومن لم يستعر','Tap a grade to see who borrowed and who did not'],gs_month:['هذا الشهر','This month'],gs_year:['العام الدراسي','School year'],gs_all:['الكل','All time'],gs_custom:['فترة محددة','Custom range'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
+msg_col:['رسالة','Message'],msg_btn_out:['رسالة استلام','Receipt message'],msg_btn_ret:['رسالة إرجاع','Return message'],msg_pick_out:['علّمي بالمربع الكتب المراد إرسال رسالة استلامها من جدول الكارت','Check the loans to include in the receipt message'],msg_pick_ret:['علّمي الكتب المُرجَعة المراد إرسال رسالة إرجاعها','Check the returned loans to include'],msg_fields_h:['اختاري البيانات التي ستُرسل في الرسالة:','Choose what to include in the message:'],msg_attach_card:['إرفاق صورة كارت الاستعارة','Attach the loan card image'],msg_preview:['معاينة الرسالة (يمكن تعديلها)','Preview (editable)'],msg_to:['سترسل إلى: {0}','Will be sent to: {0}'],msg_no_phone:['لا يوجد رقم موبايل، سيُفتح واتساب لاختيار جهة الاتصال','No phone number; WhatsApp will let you pick a contact'],msg_privacy:['الرسالة تحتوي فقط على ما تعلّميه أعلاه. لا تُرسل بيانات طلاب ولا معلومات أخرى.','Only the checked data is included. No student data is sent.'],msg_send:['إرسال عبر واتساب','Send via WhatsApp'],msg_img_saved:['تم حفظ صورة الكارت، أرفقيها يدويًا في واتساب','Card image saved; attach it manually in WhatsApp'],msg_lib:['مكتبة المدرسة','School Library'],msg_dear:['السيد/ة {0}','Dear {0}'],msg_out_h:['تم تسجيل استلام ما يلي من المكتبة:','The following was received from the library:'],msg_ret_h:['تم إرجاع ما يلي إلى المكتبة:','The following was returned to the library:'],msg_ask:['للتأكيد برجاء الرد بكلمة (تم).','Please reply (OK) to confirm.'],msg_card_out:['كارت استلام','Receipt card'],msg_card_ret:['كارت إرجاع','Return card'],msg_ack_btn:['تم الاستلام','Mark received'],msg_acked:['تم الاستلام','Received'],msg_sent_out:['أُرسلت','Sent'],msg_sent_ret:['إرجاع أُرسل','Return sent'],f_isbn:['ISBN','ISBN'],copied:['تم النسخ','Copied'],mf_school:['اسم المدرسة','School name'],mf_name:['اسم المستلم','Recipient name'],mf_title:['عنوان الكتاب','Title'],mf_author:['المؤلف','Author'],mf_isbn:['ISBN','ISBN'],mf_edition:['الطبعة','Edition'],mf_gen:['الرقم العام','General no.'],mf_code:['كود الكتاب','Book code'],mf_date:['التاريخ','Date'],mf_date_out:['تاريخ الاستلام','Received on'],mf_date_ret:['تاريخ الإرجاع','Returned on'],mf_time:['الساعة','Time'],mf_due:['تاريخ الاستحقاق','Due date'],mf_note:['الملاحظة','Note'],mf_ask:['طلب الرد بكلمة (تم)','Ask for a reply (OK)'],nav_covers:['معرض الأغلفة','Covers Gallery'],cov_h:['معرض أغلفة الكتب','Book covers gallery'],cov_hint:['للأدمن فقط','Admin only'],cov_print:['طباعة (A4)','Print (A4)'],cov_ph:['ابحثي بالرقم العام أو العنوان أو الكود أو التصنيف...','Search by general no., title, code or class...'],cov_all:['إظهار الكتب التي بلا غلاف أيضًا','Include books without a cover'],cov_count:['عدد الأغلفة: {0}','Covers: {0}'],cov_more:['و {0} غلاف آخر (ابحثي أو اطبعي لرؤية الكل)','and {0} more (search or print to see all)'],nav_register:['يومية المكتبة','Accession Log'],reg_h:['يومية المكتبة (سجل الجرد)','Library accession log'],reg_hint:['البيانات الببليوجرافية لكل كتاب + بطاقات الفهرسة','Bibliographic data + catalog cards'],reg_new:['تسجيل كتاب','Add book'],reg_print:['طباعة اليومية','Print register'],reg_cards:['طباعة بطاقات الفهرسة','Print catalog cards'],reg_card:['بطاقة فهرسة','Catalog card'],reg_card_hint:['مقاس البطاقة القياسي 12.5 × 7.5 سم (4 بطاقات في صفحة A4 عرضية).','Standard 12.5 × 7.5 cm card (4 per landscape A4).'],reg_count:['عدد الكتب: {0} — المحدد: {1}','Books: {0} — selected: {1}'],reg_from:['من تاريخ ورود','From arrival date'],reg_to:['إلى تاريخ ورود','To arrival date'],reg_grp:['المجموعة','Group'],reg_ar:['العربية','Arabic'],reg_fo:['اللغات الأجنبية','Foreign languages'],reg_clear:['إلغاء التحديد','Clear selection'],reg_date:['تاريخ الورود','Arrival date'],reg_pub:['مكان النشر : الناشر','Place : Publisher'],reg_sec:['بيانات الفهرسة والجرد (مكان النشر، الصفحات، الموضوعات...)','Cataloging & accession data'],reg_cards_all:['سيتم طباعة {0} بطاقة. هل تريدين المتابعة؟','{0} cards will be printed. Continue?'],f_place:['مكان النشر','Place of publication'],f_pages:['عدد الصفحات','Pages'],f_size:['الحجم (سم)','Size (cm)'],f_series:['السلسلة','Series'],f_contrib:['المشاركون (مترجم / محقق / رسام)','Contributors'],contrib_ph:['افصلي بينهم بـ ؛','Separate with ;'],f_subjects:['رؤوس الموضوعات','Subject headings'],subjects_ph:['مثال: القصص العربية ؛ الأطفال','e.g. Fiction ; Children'],f_source:['مصدر الورود','Source'],f_price:['السعر','Price'],guest_search_first:['اكتب اسم الكتاب أو المؤلف في خانة البحث لتظهر النتائج.','Type a title or author in the search box to see results.'],reg_by:['سجّله','Recorded by'],cov_add:['إضافة أغلفة','Add covers'],cov_one:['إضافة غلاف هذا الكتاب','Add this cover'],cov_done:['تم ربط {0} غلاف','{0} covers added'],cov_bad:['لم يُطابق {0} ملف. سمّي الصورة بالرقم العام أو كود الكتاب (مثال: 125.jpg أو AR-0125.jpg). عند تكرار الرقم العام بين العربي والأجنبي استخدمي الكود.','{0} files not matched. Name each image by general no. or book code (e.g. 125.jpg or AR-0125.jpg). Use the code if a general no. repeats.'],doc_pdf:['ملف PDF (للتحميل)','PDF file (downloadable)'],doc_pdf_pick:['اختيار ملف PDF','Choose PDF'],doc_pdf_hint:['يمكن للمستفيد والأخصائي تحميله. الحد الأقصى 8 ميجا.','Visitors and librarians can download it. Max 8 MB.'],doc_pdf_big:['الملف أكبر من 8 ميجا','File is larger than 8 MB'],doc_pdf_local:['كبير: سيظهر على هذا الجهاز فقط ولن يُزامَن','large: stays on this device, not synced'],doc_dl:['تحميل PDF','Download PDF'],doc_pdf_none:['الملف غير موجود على هذا الجهاز','File not available on this device'],msg_phone_hidden:['رقم مسجّل (مخفي)','number on file (hidden)'],qr_h:['QR كود العضو','Member QR code'],qr_hint:['عند مسحه على جهاز المكتبة تظهر بطاقة العضو وكتبه.','Scanning it on the library device opens the member card.'],qr_print_all:['طباعة QR للقائمة الحالية','Print QR for the current list'],qr_scan:['مسح QR بالكاميرا','Scan QR with camera'],qr_or:['أو اكتبي كود العضو (أو امسحيه بقارئ باركود)','Or type the member code (or use a barcode scanner)'],qr_code_ph:['مثال: S-0012','e.g. S-0012'],qr_open:['فتح البطاقة','Open card'],qr_nf:['هذا الكود غير موجود على هذا الجهاز','This code is not found on this device'],qr_noscan:['المسح بالكاميرا غير مدعوم في هذا المتصفح. استخدمي كاميرا الموبايل العادية أو اكتبي الكود.','Camera scanning is not supported here. Use the phone camera app or type the code.'],cam_denied:['لم يتم السماح بالكاميرا','Camera access denied'],rate_q:['قيّمي الكتاب:','Rate this book:'],rate_saved:['تم حفظ التقييم','Rating saved'],rate_scale:['مقياس تقييم الكتب','Book rating scale'],rate_5:['5 نجوم','5 stars'],rate_10:['من 10 درجات','Out of 10'],ref_pill:['مرجع – للقراءة داخل المكتبة','Reference – in library use only'],ref_no:['هذا الكتاب مرجع (موسوعة/قاموس) ولا يُعار','Reference book (encyclopedia/dictionary) – cannot be checked out'],ref_lbl:['مرجع (موسوعة / قاموس) – غير قابل للاستعارة','Reference (encyclopedia / dictionary) – not for checkout'],ref_hint:['يتحدد تلقائيًا من العنوان (موسوعة، قاموس، معجم، Encyclopedia، Dictionary)، ويمكنك تعديله.','Detected automatically from the title; you can change it.'],msg_mail:['إرسال بالإيميل','Send by email'],no_email:['لا يوجد بريد إلكتروني مسجّل لهذا العضو (يضيفه الأدمن من بيانات العضو)','No email on file for this member (the admin adds it in the member record)'],f_email:['البريد الإلكتروني','Email'],qr_send_wa:['إرسال واتساب','Send via WhatsApp'],qr_subject:['كود QR الخاص بك','Your QR code'],qr_msg:['مرحبًا {0}، هذا كود QR الخاص بك في {1}. اعرضه على أخصائي المكتبة لعرض بطاقتك.','Hello {0}, this is your QR code for {1}. Show it to the librarian to see your card.'],qr_saved:['تم حفظ صورة الكود، أرفقيها يدويًا في الرسالة','QR image saved; attach it manually to the message'],backup_busy:['جارٍ تجهيز النسخة الاحتياطية الكاملة...','Preparing the full backup...'],backup_fail:['تعذّر إنشاء النسخة: ','Backup failed: '],mc_now:['الكتب المستعارة حاليًا','Currently checked out'],mc_read:['الكتب التي قرأتها','Books you read'],mc_none:['لا يوجد','None'],voice:['بحث صوتي','Voice search'],voice_no:['البحث الصوتي غير مدعوم في هذا المتصفح (يعمل في كروم)','Voice search is not supported in this browser (works in Chrome)'],voice_err:['لم أسمع شيئًا، حاولي مرة أخرى','Could not hear anything, try again'],voice_go:['تكلّمي الآن...','Speak now...'],search_in:['البحث في','Search in'],sf_all:['كل البيانات','Everything'],f_lang2:['اللغة الثانية (إن وُجدت)','Second language'],f_vol:['رقم الجزء','Volume no.'],f_ncopies:['عدد النسخ المطلوب إنشاؤها','Copies to create'],f_nvols:['عدد الأجزاء','Number of volumes'],title_exists:['هذا العنوان موجود بالفعل ({0} نسخة). يمكنك إضافة نسخة جديدة من نفس البيانات.','This title already exists ({0} copies). You can add another copy.'],use_existing:['استخدام بياناته','Use its data'],copies_made:['تم إنشاء {0} سجل (نسخ/أجزاء)','{0} records created (copies/volumes)'],add_copy:['إضافة نسخة من هذا الكتاب','Add a copy of this book'],copy_s:['نسخة','Copy'],st_h:['إحصاءات المكتبة','Library statistics'],st_hint:['اللغات والأقسام','languages and sections'],st_langs:['حسب اللغة','By language'],st_secs:['عدد الكتب في كل قسم','Books in each section'],st_bi:['منها {0} نسخة ثنائية اللغة تُحسب في اللغتين','{0} bilingual copies are counted in both languages'],reg_page:['صفحة {0} من {1}','Page {0} of {1}'],reg_hint2:['20 كتابًا في الصفحة — اضغطي على أي خانة لتعديلها','20 books per page — click any cell to edit it'],reg_edit_hint:['التعديل في الجدول يُحفظ مباشرة في سجل الكتاب ويُسجَّل باسم من عدّل. تاريخ الورود بصيغة 2026-11-15.','Edits are saved to the book record and logged. Arrival date format: 2026-11-15.'],bad_date:['تاريخ غير صالح (اكتبي 2026-11-15)','Invalid date (use 2026-11-15)'],reg_sign1:['الأخصائي','Librarian'],reg_sign2:['المدير','Principal'],cov_bulk:['إضافة جماعية (بأسماء الملفات)','Bulk add (by file name)'],cov_change:['تغيير الغلاف','Change cover'],cov_edit_h:['ضبط الغلاف','Adjust cover'],cov_auto:['تعديل تلقائي','Automatic adjust'],cov_auto_h:['يقصّ الحواف الفارغة ويجعل الغلاف 4×6 ويحسّن الإضاءة. ألغي العلامة للتعديل اليدوي.','Trims empty edges, fits 4×6 and improves lighting. Uncheck for manual.'],cov_manual_h:['يدويًا: اسحبي الصورة لتحريكها وكبّريها بالشريط.','Manual: drag the image and zoom with the slider.'],cov_zoom:['تكبير','Zoom'],rot_l:['يسار','Left'],rot_r:['يمين','Right'],cov_one_h:['إضافة غلاف','Add cover'],cov_all_copies:['تطبيق على كل نسخ هذا العنوان','Apply to all copies of this title'],cov_from_file:['من ملف أو المعرض','From file or gallery'],cov_from_cam:['بالكاميرا','Camera'],cov_find_h:['ابحثي بكود الكتاب أو الرقم العام أو أي جزء من العنوان، ثم اختاري الكتاب.','Search by book code, general no. or any part of the title, then pick the book.'],ret_date_h:['إن كان الطالب أرجع الكتاب في يوم سابق اختاري ذلك اليوم.','If it was returned earlier, pick that day.'],book_data:['بيانات الكتاب','Book info'],cov_branch:['فرع المعرفة','Knowledge branch'],cov_selall:['تحديد كل الظاهر','Select all shown'],cov_pub:['إظهار للزوار','Show to visitors'],cov_unpub:['إخفاء عن الزوار','Hide from visitors'],cov_sel_n:['المحدد {0}','Selected {0}'],cov_sel_none:['حددي أغلفة أولًا','Select covers first'],cov_pub_on:['ظاهر للزوار','Visible to visitors'],cov_pub_done:['تم إظهار {0} غلاف للزوار','{0} covers now visible to visitors'],cov_unpub_done:['تم إخفاء {0} غلاف عن الزوار','{0} covers hidden from visitors'],voice_perm:['اسمحي للميكروفون من إعدادات المتصفح (أيقونة القفل بجانب العنوان).','Allow the microphone in browser settings (lock icon).'],voice_net:['البحث الصوتي يحتاج إنترنت. جرّبي بعد الاتصال، أو استخدمي ميكروفون لوحة المفاتيح.','Voice search needs internet. Or use your keyboard microphone.'],voice_none:['لم أسمع صوتًا، حاولي مرة أخرى.','No speech heard, try again.'],merge_btn:['دمج ملف من جهاز آخر','Merge a file from another device'],merge_hint:['للعمل بدون إنترنت: سجّلي الاستعارات على الموبايل، ثم خذي «نسخة احتياطية» وأرسليها للكمبيوتر، واختاري هنا «دمج». يُدمج الأحدث فقط ولا يُحذف شيء من عندك.','Offline workflow: record loans on the phone, take a backup, send it to the computer and press Merge. Only newer changes are merged; nothing of yours is deleted.'],merge_ok:['تم الدمج: جديد {0} • محدّث {1} • محذوف {2}','Merged: new {0} • updated {1} • deleted {2}'],autofix_lbl:['تصحيح الأخطاء الكتابية تلقائيًا عند رفع Excel','Auto-correct typos when importing Excel'],autofix_hint:['ينظّف المسافات والتطويل وعلامات الترقيم، ويصحّح إملاء أسماء شائعة (أحمد، إبراهيم، فاطمة، عبد الله…) ويضبط حروف الأسماء الإنجليزية. يعرض لك قائمة بما تغيّر.','Cleans spaces, tatweel and punctuation, fixes common name spellings and English name casing. A list of changes is shown.'],fix_h:['تقرير التصحيح التلقائي','Auto-correction report'],fix_p:['تم تصحيح {0} خانة أثناء الرفع.','{0} cells corrected during import.'],fix_col:['العمود','Column'],fix_from:['قبل','Before'],fix_to:['بعد','After'],fix_near:['أسماء متشابهة جدًا (للمراجعة فقط، لم تتغير)','Very similar names (review only, unchanged)'],tab_borrow:['تسجيل استعارة','Check Out'],tab_return:['استرجاع (إرجاع)','Return'],ret_ph:['ابحثي باسم الطالب أو كوده أو عنوان الكتاب أو رقمه','Search by student, code, book title or number'],nav_insights:['تحليل العام الدراسي','School Year Insights'],cog_h:['تقرير الاعتماد (Cognia)','Accreditation report (Cognia)'],cog_hint:['تقرير رسمي كامل للجنة الاعتماد: غلاف، ملخص تنفيذي، المقتنيات، الإعارة، الأنشطة، خطة العمل.','A formal report for the review committee: cover, executive summary, collection, circulation, activities, action plan.'],cog_edit:['تعبئة بيانات التقرير','Fill report details'],cog_print:['طباعة / PDF','Print / PDF'],cog_word:['حفظ Word للتعديل','Save Word to edit'],cog_lang:['لغة التقرير','Report language'],cog_by:['أُعدّ بواسطة','Prepared by'],cog_enrol:['عدد الطلاب المسجلين بالمدرسة (اتركيه فارغًا لاستخدام عدد الطلاب في البرنامج)','School enrollment (leave empty to use students in the app)'],cog_names:['إظهار أسماء الطلاب في أبرز القرّاء (يُفضّل تركه بدون لحماية الخصوصية)','Show student names in top readers (leave off for privacy)'],cog_mission:['الرؤية والرسالة','Vision and mission'],cog_staff:['الكادر','Staffing'],cog_hours:['ساعات العمل والإتاحة','Hours and access'],cog_str:['نقاط القوة','Strengths'],cog_imp:['فرص التحسين','Areas for improvement'],cog_plan:['خطة العمل للعام القادم','Action plan'],cov_manage:['إدارة الغلاف','Manage cover'],cov_manage_h:['عدّلي الرقم العام لأي نسخة، أو افصلي نسخة خطأ عن هذا الغلاف، أو احذفي الغلاف كله. حذف الغلاف لا يحذف الكتب.','Edit any copy general no., detach a wrong copy from this cover, or delete the cover. Deleting a cover does not delete books.'],cov_detach:['فصل عن الغلاف','Detach'],cov_detach_q:['سيُزال الغلاف من هذه النسخة فقط، وتبقى بياناتها.','The cover is removed from this copy only.'],cov_delete:['حذف الغلاف','Delete cover'],cov_delete_q:['سيُحذف الغلاف من {0} نسخة (الكتب نفسها تبقى).','The cover will be removed from {0} copies (books stay).'],cov_delete_sel_q:['حذف أغلفة {0} عنوانًا محددًا؟ (الكتب تبقى).','Delete covers of {0} selected titles? (books stay).'],no_changes:['لا تغييرات','No changes'],speak:['استماع','Listen'],speak_novoice:['جهازك لا يحتوي صوتًا عربيًا. ثبّتي صوتًا عربيًا من إعدادات الصوت في الجهاز.','No Arabic voice on this device. Install one in device speech settings.'],gen_list_h:['للنسخ المتعددة: اكتبي أول رقم عام (2674) فتتتابع الأرقام للنسخ، أو اكتبي القائمة كلها (2674, 2675) أو مدى (2674-2679).','For multiple copies: enter the first general no. and the rest follow, or a list (2674, 2675) or a range (2674-2679).'],gen_each_h:['الأرقام العامة لكل نسخة (عدّلي أي رقم يدويًا، لا يشترط التتابع):','General no. of each copy (edit any, no need to be consecutive):'],gs_h:['حصر الاستعارة حسب المرحلة / الصف','Loans by grade'],gs_hint:['اضغطي على صف لترى من استعار ومن لم يستعر','Tap a grade to see who borrowed and who did not'],gs_month:['هذا الشهر','This month'],gs_year:['العام الدراسي','School year'],gs_all:['الكل','All time'],gs_custom:['فترة محددة','Custom range'],codes_rand:['أكواد عشوائية لكل الأعضاء','Randomize all member codes'],codes_rand_q:['سيتم تغيير أكواد {0} عضوًا إلى أكواد عشوائية لا يمكن تخمينها.','Codes of {0} members will be replaced by random ones.'],codes_rand_w:['تنبيه: كروت QR المطبوعة سابقًا لن تعمل بعد التغيير، وسيلزم إعادة طباعتها. خذي نسخة احتياطية أولًا.','Warning: previously printed QR cards will stop working; reprint them. Take a backup first.'],codes_rand_done:['تم تغيير أكواد {0} عضوًا. اطبعي الكروت من جديد.','Changed codes of {0} members. Reprint cards.'],code_locked:['محاولات كثيرة خاطئة. انتظري دقيقة ثم حاولي.','Too many wrong attempts. Wait a minute.'],mc_p2:['اكتبي الكود الخاص بك أو امسحي رمز QR على كارتك. لا يمكن لأحد رؤية كارت غيره بدون كوده.','Enter your own code or scan the QR on your card. Nobody can see another card without its code.'],qr_nolib:['تعذّر تحميل ماسح الرموز. تأكدي من الإنترنت ثم أعيدي المحاولة.','Could not load the scanner. Check your internet and retry.'],qr_aim:['وجّهي الكاميرا إلى رمز QR على الكارت.','Point the camera at the QR on the card.'],ip_kpi:['الأرقام الرئيسية','Key figures'],ip_high:['الأوائل (قارئ/كتاب/قسم)','Highlights'],ip_chart:['الرسم البياني','Chart'],ip_mtable:['جدول الأشهر','Monthly table'],ip_readers:['أفضل القرّاء','Top readers'],ip_books:['أكثر الكتب استعارة','Top books'],ip_secs:['الأقسام','Sections'],ip_grades:['حسب الصف','By grade'],ip_langs:['حسب اللغة','By language'],ip_newb:['الكتب الجديدة','New books'],ip_notes:['ملاحظاتي','My notes'],perm_h:['صلاحيات هذا الأخصائي (حددي ما يظهر له وما يستطيع فعله)','Permissions of this staff member'],perm_v_activities:['يرى أنشطة المكتبة','Sees Activities'],perm_v_books:['يرى كتب المكتبة (بحث)','Sees Catalog (search)'],perm_v_members:['يرى الطلاب/هيئة التدريس','Sees Patrons'],perm_v_checkout:['يسجل الاستعارة والإرجاع','Records check out / return'],perm_v_loans:['يرى الإعارة والإرجاع','Sees Loans'],perm_v_notifications:['يرى الإشعارات','Sees Notifications'],perm_v_docs:['يرى السياسات والملفات','Sees Documents'],perm_v_register:['يرى يومية المكتبة','Sees the Accession Log'],perm_tb_isbn:['يعير الكتب المنهجية بالـISBN','Lends textbooks by ISBN'],perm_book_edit:['يستكمل/يعدّل بيانات الكتب','Completes / edits book data'],perm_book_add:['يضيف كتبًا ونسخًا جديدة','Adds new books and copies'],perm_mem_edit:['يضيف ويعدّل الطلاب','Adds / edits patrons'],perm_act_edit:['يرفع صور الأنشطة','Uploads activity photos'],perm_print:['يطبع','Can print'],nav_weeded:['الكتب المستبعدة','Excluded Books'],weed_h:['استبعاد كتاب','Exclude book'],weed_note:['سيُستبعد الكتاب من البحث واليومية ويُنقل إلى قائمة «الكتب المستبعدة» (للأدمن فقط).','The book is removed from search and the log and moved to the Excluded Books list (admin only).'],weed_reason:['سبب الاستبعاد (اختياري)','Reason for exclusion (optional)'],weed_reason_ph:['مثال: تالف / مفقود / قديم…','e.g. damaged / lost / outdated…'],weed_btn:['استبعاد','Exclude'],weeded_ok:['تم الاستبعاد','Book excluded'],wd_hint:['بيانات الكتاب كاملة مع السبب والتاريخ والعام الدراسي','Full book data with reason, date and school year'],wd_count:['العدد: {0}','Count: {0}'],wd_restore:['استرجاع','Restore'],wd_empty:['لا توجد كتب مستبعدة','No excluded books'],wd_date:['تاريخ الاستبعاد','Date'],wd_year:['العام الدراسي','School year'],wd_by:['بواسطة','By'],wd_restored:['تم استرجاع الكتاب للمكتبة','Book restored'],wd_del_q:['حذف «{0}» نهائيًا من القائمة؟','Permanently delete "{0}"?'],fetch_data:['جلب بيانات الكتاب من الإنترنت','Fetch book data online'],fetch_none:['لم أجد بيانات مطابقة','No matching data found'],fetch_pick:['اختاري النتيجة المطابقة','Choose the matching result'],fetch_note:['تُملأ الخانات الفارغة فقط، وتقدري تعدلي قبل الحفظ.','Only empty fields are filled; you can edit before saving.'],fetch_hassum:['فيه ملخص','has summary'],fetch_use:['استخدام','Use'],fetch_src:['المصدر: {0} — راجعيه قبل الحفظ','Source: {0} — review before saving'],fetch_filled:['تمت تعبئة {0} خانة','{0} fields filled'],admin_phone:['موبايل الأدمن (للإشعارات ونسيان الرمز)','Admin mobile (alerts & forgotten PIN)'],admin_phone_h:['يُستخدم لفتح رسالة واتساب جاهزة. التطبيق لا يرسل تلقائيًا بدون سيرفر.','Used to open a ready WhatsApp message. The app cannot auto-send without a server.'],admin_phone_need:['سجّلي موبايل الأدمن في الإعدادات أولًا','Set the admin mobile in Settings first'],notif_wa:['إرسال ملخص الإشعارات لواتساب الأدمن','Send alerts summary to admin WhatsApp'],staff_forgot:['نسيت الرمز؟ أرسل للأدمن','Forgot PIN? Message the admin'],staff_forgot_msg:['أنا {0} نسيت رمز الدخول لمكتبة {1}، برجاء إعادة تعيينه.','I am {0} and forgot my PIN for {1} library. Please reset it.'],perm_v_reports:['قائمة التقارير','Reports'],perm_v_textbooks:['قائمة الكتب المنهجية','Textbooks'],perm_v_sections:['قائمة الأقسام','Sections'],perm_v_covers:['معرض الأغلفة','Covers gallery'],perm_v_insights:['التحليل السنوي','Insights'],perm_v_weeded:['الكتب المستبعدة','Excluded Books'],weed_q:['سيُستبعد الكتاب «{0}» (الرقم العام {1}). هل أنتِ متأكدة؟','The book "{0}" (No. {1}) will be excluded. Are you sure?'],view_desk:['عرض شاشة كمبيوتر','Desktop view'],view_mob:['عرض موبايل','Mobile view'],theme:['الوضع الداكن','Dark mode'],fullscreen:['ملء الشاشة','Fullscreen'],
 st_total:['إجمالي الكتب','Total Books'],st_total_s:['كل النسخ','All copies'],st_avail:['المتاح','Available'],st_avail_s:['جاهز للاستعارة','Ready to check out'],
 st_borrowed:['المستعار','Checked out'],st_borrowed_s:['خارج المكتبة حاليًا','Currently out'],st_overdue:['المتأخر','Overdue'],st_overdue_s:['يحتاج متابعة','Need attention'],
 banner_h:['جاهزة لتسجيل استعارة؟','Ready to record a checkout?'],banner_p:['سريع • سهل • ذكي','Fast • Easy • Smart'],
@@ -714,7 +717,7 @@ upload_fail_p:['تعذّر رفع {0} صورة (الصيغة غير مدعومة
    النواة: التفضيلات، البيانات، ديوي العشري، الدوال المساعدة
    ============================================================ */
 const KEY='school_library_v1';
-const COLS=['books','members','loans','sections','logs','inventories','staff','folders','textbooks','tbloans','docs'];
+const COLS=['books','members','loans','sections','logs','inventories','staff','folders','textbooks','tbloans','docs','weeded'];
 const lget=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let LANG=lget('lib_lang','ar');
@@ -739,8 +742,8 @@ const OLDCAT={'أدب وروايات':'892','تراث':'892','علوم إسلا�
 
 /* ---------- البيانات ---------- */
 const defaults=()=>({
-  books:[],members:[],loans:[],sections:[],logs:[],inventories:[],staff:[],folders:[],textbooks:[],tbloans:[],docs:[],deleted:[],settingsU:0,
-  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat El Maadi American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:183,msgF:{},msgImg:0,newMig:1,adminName:'',adminPic:'',adminPin:'',adminRec:''},
+  books:[],members:[],loans:[],sections:[],logs:[],inventories:[],staff:[],folders:[],textbooks:[],tbloans:[],docs:[],weeded:[],deleted:[],settingsU:0,
+  settings:{school:'مدرسة المنارة الأمريكية',schoolEn:'Manarat El Maadi American School',logo:'',student:{days:7,max:2},teacher:{days:30,max:5},fine:0,policy:'',newDays:183,msgF:{},msgImg:0,newMig:1,adminName:'',adminPic:'',adminPin:'',adminRec:'',adminPhone:''},
   meta:{lastBackup:null,nextId:1}
 });
 function mergeSettings(o){const d=defaults().settings;o=o||{};return{...d,...o,student:{...d.student,...o.student},teacher:{...d.teacher,...o.teacher}}}
@@ -762,7 +765,7 @@ function migrate(){
       if(c==='members'&&r.pic===undefined)r.pic='';
     });
   });
-  ['sections','logs','inventories','staff','folders','textbooks','tbloans','docs'].forEach(c=>{db[c]=db[c]||[];db[c].forEach(r=>{if(!r.u)r.u=now})});
+  ['sections','logs','inventories','staff','folders','textbooks','tbloans','docs','weeded'].forEach(c=>{db[c]=db[c]||[];db[c].forEach(r=>{if(!r.u)r.u=now})});
   db.deleted=db.deleted||[];db.settingsU=db.settingsU||0;
   if(db.settings.schoolEn==='Manarat American School'){db.settings.schoolEn='Manarat El Maadi American School'}
   if(db.settings.school==='مدرسة المنارة المعادي الأمريكية'&&!db.settingsU)db.settings.school='مدرسة المنارة الأمريكية'
@@ -851,6 +854,14 @@ function me(){
   return{r:'guest',name:t('guest'),pic:''};
 }
 const isStaff=()=>me().r==='staff';
+const PERMS=[['v_activities',1],['v_books',1],['v_members',1],['v_checkout',1],['v_loans',1],['v_notifications',1],['v_docs',1],['v_register',1],['tb_isbn',1],['book_edit',0],['book_add',0],['mem_edit',0],['act_edit',0],['v_reports',0],['v_textbooks',0],['v_sections',0],['v_covers',0],['v_insights',0],['v_weeded',0],['print',0]];
+const PERM_VIEW={activities:'v_activities',books:'v_books',members:'v_members',checkout:'v_checkout',loans:'v_loans',notifications:'v_notifications',docs:'v_docs',register:'v_register',reports:'v_reports',textbooks:'v_textbooks',sections:'v_sections',covers:'v_covers',insights:'v_insights',weeded:'v_weeded'};
+const STAFF_ACT={'book-new':'book_add','book-copy':'book_add','book-new-reg':'book_add','book-edit':'book_edit','book-edit-reg':'book_edit','member-new':'mem_edit','member-edit':'mem_edit','photo-up':'act_edit','folder-new':'act_edit','folder-edit':'act_edit'};
+function can(k){
+  const u=me();if(u.r==='admin')return true;if(u.r!=='staff')return false;
+  const s=byId(db.staff,u.id),d=(PERMS.find(p=>p[0]===k)||[0,0])[1];
+  return s&&s.perm&&k in s.perm?!!s.perm[k]:!!d;
+}
 const isGuest=()=>me().r==='guest';
 const isUser=()=>!isGuest();
 const isAdmin=()=>me().r==='admin';
@@ -896,12 +907,17 @@ const avail=b=>isRef(b)?0:Math.max(0,(+b.copies||0)-(+b.damaged||0)-outCount(b.i
 const memLoans=id=>db.loans.filter(l=>l.memberId===id&&isOut(l));
 const rule=m=>m&&m.type==='مدرس'?db.settings.teacher:db.settings.student;
 const typeLabel=ty=>ty==='مدرس'?t('teacher'):t('student');
+function randCode(prefix){
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let x;
+  do{x=prefix+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>A[n%A.length]).join('')}while(db.members.some(m=>norm(m.code)===norm(x)));
+  return x;
+}
 function fixMemberCodes(){
   const seen=new Set();let n=0;
   [...db.members].sort((a,b)=>(a.cts||0)-(b.cts||0)).forEach(m=>{
     const k=norm(m.code||'');
     if(k&&!seen.has(k)){seen.add(k);return}
-    m.code=nextCode(m.type==='مدرس'?'T':'S',db.members);seen.add(norm(m.code));touch(m);n++;
+    m.code=randCode(m.type==='مدرس'?'T':'S');seen.add(norm(m.code));touch(m);n++;
   });
   return n;
 }
@@ -1041,6 +1057,33 @@ async function fetchSummary(title,author,lang){
     if(d){const x=d.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(x.length>20)return x.slice(0,700)}
   }
   return '';
+}
+function waAdmin(text){
+  let p=String((db.settings&&db.settings.adminPhone)||'').replace(/\D/g,'');if(!p)return'';
+  if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='20'+p.slice(1);
+  return'https://wa.me/'+p+'?text='+encodeURIComponent(text);
+}
+const cleanTxt=d=>String(d||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+async function fetchBookData(title,author,isbn,lang){
+  const out=[],J=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('http '+r.status);return r.json()};
+  const lr=lang==='ar'?'&langRestrict=ar':lang==='en'?'&langRestrict=en':lang==='fr'?'&langRestrict=fr':lang==='de'?'&langRestrict=de':'';
+  const ic=String(isbn||'').replace(/[^0-9Xx]/g,'');
+  let errs=0;
+  try{
+    const q=ic.length>=10?'isbn:'+ic:'intitle:'+title+(author?' inauthor:'+author:'');
+    const j=await J('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+(ic.length>=10?'':lr)+'&maxResults=6&printType=books');
+    (j.items||[]).forEach(it=>{const v=it.volumeInfo||{};if(!v.title)return;
+      const ids=(v.industryIdentifiers||[]),i13=(ids.find(x=>x.type==='ISBN_13')||ids[0]||{}).identifier||'';
+      out.push({src:'Google Books',title:v.title+(v.subtitle?': '+v.subtitle:''),author:(v.authors||[]).join(', '),publisher:v.publisher||'',year:(v.publishedDate||'').slice(0,4),pages:v.pageCount||'',isbn:i13,summary:cleanTxt(v.description).slice(0,700),lang:v.language||''})});
+  }catch(e){errs++}
+  try{
+    const u=ic.length>=10?'https://openlibrary.org/search.json?isbn='+ic+'&limit=5':'https://openlibrary.org/search.json?title='+encodeURIComponent(title)+(author?'&author='+encodeURIComponent(author):'')+'&limit=5';
+    const j=await J(u);
+    (j.docs||[]).forEach(d=>{if(!d.title)return;
+      out.push({src:'Open Library',title:d.title,author:(d.author_name||[]).join(', '),publisher:(d.publisher||[])[0]||'',year:d.first_publish_year||'',pages:d.number_of_pages_median||'',isbn:(d.isbn||[]).find(x=>x.length===13)||(d.isbn||[])[0]||'',summary:'',lang:''})});
+  }catch(e){errs++}
+  if(errs>=2&&!out.length)throw new Error('offline');
+  return out;
 }
 function bookSummary(b){
   if(b.summary)return b.summary;
@@ -1670,7 +1713,7 @@ function registerSW(){
    ============================================================ */
 const V={};
 const state={bField:'all',bLangs:[],view:'dashboard',bookQ:'',bookSec:'',bookKind:'',bookLang:'',bt:'',ba:'',bg:'',bn:'',bookLimit:150,folder:null,memQ:'',memType:'طالب',loanQ:'',loanTab:'out',calY:null,calM:null,open:new Set()};
-const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['books','nav_books','book','g3'],['textbooks','nav_textbooks','layers','g4'],['mycard','nav_mycard','users','g2'],['docs','nav_docs','file','g6'],['register','nav_register','file','g4'],['covers','nav_covers','camera','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['insights','nav_insights','chart','g4'],['settings','nav_settings','sliders','g1']];
+const NAVI=[['dashboard','nav_dashboard','home','g1'],['activities','nav_activities','camera','g3'],['checkout','nav_borrow','swap','g2'],['loans','nav_loans','activity','g6'],['books','nav_books','book','g3'],['textbooks','nav_textbooks','layers','g4'],['mycard','nav_mycard','users','g2'],['docs','nav_docs','file','g6'],['register','nav_register','file','g4'],['weeded','nav_weeded','alert','g5'],['covers','nav_covers','camera','g3'],['sections','nav_sections','layers','g5'],['members','nav_members','users','g1'],['notifications','nav_notif','bell','g5'],['reports','nav_reports','chart','g4'],['insights','nav_insights','chart','g4'],['settings','nav_settings','sliders','g1']];
 const sumCopies=()=>db.books.reduce((a,b)=>a+(+b.copies||0),0);
 const sumDamaged=()=>db.books.reduce((a,b)=>a+(+b.damaged||0),0);
 const outNow=()=>db.loans.filter(isOut).length;
@@ -1835,7 +1878,7 @@ V.books=function(){
     <select id="bf" title="${esc(t('search_in'))}">${[['all','sf_all'],['title','f_title'],['author','f_author'],['gen','f_gen'],['isbn','ISBN']].map(([v,k])=>`<option value="${v}" ${state.bField===v?'selected':''}>${esc(k==='ISBN'?'ISBN':t(k))}</option>`).join('')}</select>
     <select id="bk">${KIND_OPTS.filter(([v])=>(!isGuest()||['','novel','story','new'].includes(v))&&(v!=='issues'||ad)).map(([v,k])=>`<option value="${v}" ${state.bookKind===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select>
     <div class="langchk">${LANGS.filter(l=>l!=='other').map(l=>`<label class="chk"><input type="checkbox" class="blg" value="${l}" ${state.bLangs.includes(l)?'checked':''}> ${esc(langLabel(l))}</label>`).join('')}</div>
-    ${ad?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button><button class="btn ibtn tpl" data-act="template-books" title="${esc(t('tpl_books_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-books" title="${esc(t('import_books_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-books" title="${esc(t('export_books_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
+    ${!ad&&can('book_add')?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button>`:''}${ad?`<button class="btn" data-act="book-new">＋ ${esc(t('new_book'))}</button><button class="btn ibtn tpl" data-act="template-books" title="${esc(t('tpl_books_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-books" title="${esc(t('import_books_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-books" title="${esc(t('export_books_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
   </div>
   <div class="toolbar adv">
     <input type="search" id="bt" placeholder="${esc(t('f_title'))}" value="${esc(state.bt)}">
@@ -1907,7 +1950,7 @@ function fillBooks(){
     <td>${esc(b.author)}</td><td>${esc(b.publisher)}</td>
     <td>${b.dewey?`<b>${esc(b.dewey)}</b>${sc?`<br><small class="hint">${esc(secName(sc))}</small>`:''}`:'—'}</td>
     <td>${tsn.av} / ${tsn.n}</td><td><span class="pill ${cls}">${esc(lb)}</span></td>
-    <td class="act">${ad?`<button class="btn alt sm" data-act="book-copy" data-id="${b.id}" title="${esc(t('add_copy'))}">＋${esc(t('copy_s'))}</button><button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button><button class="btn alt sm" data-act="book-copy" data-id="${b.id}">${esc(t('add_copy'))}</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_books',all.length))}${all.length>list.length?` — <button class="link" data-act="books-more">${esc(t('show_more'))}</button>`:''}</div>`:`<div class="empty">${esc(db.books.length?t('no_results'):t('no_books'))}</div>`;
+    <td class="act">${!ad?`${can('book_add')?`<button class="btn alt sm" data-act="book-copy" data-id="${b.id}">＋${esc(t('copy_s'))}</button>`:''}${can('book_edit')?`<button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button>`:''}`:''}${ad?`<button class="btn alt sm" data-act="book-copy" data-id="${b.id}" title="${esc(t('add_copy'))}">＋${esc(t('copy_s'))}</button><button class="btn alt sm" data-act="book-edit" data-id="${b.id}">${esc(t('edit'))}</button><button class="btn alt sm" data-act="book-copy" data-id="${b.id}">${esc(t('add_copy'))}</button><button class="btn danger sm" data-act="book-del" data-id="${b.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_books',all.length))}${all.length>list.length?` — <button class="link" data-act="books-more">${esc(t('show_more'))}</button>`:''}</div>`:`<div class="empty">${esc(db.books.length?t('no_results'):t('no_books'))}</div>`;
   labelTables();
 }
 function speakBook(id){
@@ -1953,7 +1996,7 @@ function bookForm(b,pre,opts){
     <div class="full" id="f_exist" hidden></div>
     <div class="full"><label class="chk"><input type="checkbox" id="f_ref" ${isRef(d)?'checked':''}> ${esc(t('ref_lbl'))}</label><div class="hint">${esc(t('ref_hint'))}</div></div>
     <div class="full"><label>${esc(t('f_notes'))}</label><input type="text" id="f_notes" list="notel" value="${esc(d.notes)}" placeholder="${esc(t('notes_ph'))}"><datalist id="notel"><option value="نوفل"><option value="قصة"></datalist></div>
-    <div class="full"><label>${esc(t('f_summary'))}</label><textarea id="f_summary" rows="4" placeholder="${esc(t('summary_ph'))}">${esc(d.summary||'')}</textarea><button type="button" class="btn alt sm" id="f_getsum" style="margin-top:6px">${esc(t('get_summary'))}</button></div>
+    <div class="full"><label>${esc(t('f_summary'))}</label><textarea id="f_summary" rows="4" placeholder="${esc(t('summary_ph'))}">${esc(d.summary||'')}</textarea><button type="button" class="btn alt sm" id="f_getsum" style="margin-top:6px">${esc(t('get_summary'))}</button> <button type="button" class="btn sm" id="f_fetch" style="margin-top:6px">${esc(t('fetch_data'))}</button><div class="hint" id="f_fsrc"></div><div id="f_fpick"></div></div>
     ${legacy?`<div><label>${esc(t('f_copies'))}</label><input type="number" id="f_copies" min="1" value="${b.copies}"></div><div><label>${esc(t('damaged'))}</label><input type="number" id="f_dmgn" min="0" value="${b.damaged||0}"></div>`
       :`<div class="full"><label class="chk"><input type="checkbox" id="f_dmg" ${+d.damaged?'checked':''}> ${esc(t('mark_damaged'))}</label></div>`}
     <div class="full"><label>${esc(t('f_code'))} (${esc(t('code_uniq'))})</label><input type="text" id="f_code" dir="ltr" value="${esc(edit?b.code:nextCode(codePrefix(d.lang),db.books))}"></div>
@@ -2037,10 +2080,27 @@ function bookForm(b,pre,opts){
           const g=GQ[++gi],cd=nextCode(codePrefix(lang),db.books);
           db.books.push({...nb,id:uid(),gen:g,code:cd,vol:NV>1?String(vi):nb.vol,pic:nb.pic?imgPut('book',(IMGS[nb.pic]||{}).data||''):''});made++}
           addLog('book-add',`${nb.title} ×${made}`,nb.gen);save();closeModal();toast(t('copies_made',made),'ok');render();return}
-        db.books.push(nb);if(!nb.summary&&navigator.onLine)setTimeout(async()=>{try{const x=bookSummary(nb)||await fetchSummary(nb.title,nb.author,nb.lang);if(x){nb.summary=x;touch(nb);save()}}catch(e){}},50);addLog('book-add',`${nb.title} (${nb.gen})`,nb.gen);
+        db.books.push(nb);if(!nb.summary){const x=bookSummary(nb);if(x)nb.summary=x}addLog('book-add',`${nb.title} (${nb.gen})`,nb.gen);
         if(opts.linkLoan){const l=byId(db.loans,opts.linkLoan);if(l){l.bookId=nb.id;touch(l)}}
       }
       save();closeModal();toast(t('saved'),'ok');render();
+    };
+    $('#f_fetch').onclick=async()=>{
+      const ti=$('#f_title').value.trim(),isb=$('#f_isbn')?$('#f_isbn').value.trim():'';
+      if(!ti&&!isb)return toast(t('need_title'),'err');
+      const btn=$('#f_fetch');btn.disabled=true;btn.textContent=t('sum_loading');
+      let L=[];try{L=await fetchBookData(ti,$('#f_author').value.trim(),isb,$('#f_lang').value)}catch(e){toast(t('sum_offline'),'err');btn.disabled=false;btn.textContent=t('fetch_data');return}
+      btn.disabled=false;btn.textContent=t('fetch_data');
+      if(!L.length)return toast(t('fetch_none'),'err');
+      const box=$('#f_fpick');
+      box.innerHTML=`<div class="fetchl"><b>${esc(t('fetch_pick'))}</b><small class="hint">${esc(t('fetch_note'))}</small>${L.map((c,i)=>`<label class="fc"><input type="radio" name="fcpick" value="${i}" ${i?'':'checked'}><span><b>${esc(c.title)}</b><small>${esc([c.author,c.publisher,c.year,c.pages?c.pages+'p':'',c.isbn].filter(Boolean).join(' · '))}</small><small>${esc(c.src)}${c.summary?' · '+esc(t('fetch_hassum')):''}</small></span></label>`).join('')}<div><button type="button" class="btn sm" id="fc_ok">${esc(t('fetch_use'))}</button> <button type="button" class="btn alt sm" id="fc_no">${esc(t('cancel'))}</button></div></div>`;
+      $('#fc_no').onclick=()=>{box.innerHTML=''};
+      $('#fc_ok').onclick=()=>{
+        const c=L[+(document.querySelector('input[name=fcpick]:checked')||{value:0}).value];
+        const put=(id,v)=>{const e=$(id);if(e&&v&&!String(e.value).trim()){e.value=v;return 1}return 0};
+        let n=0;n+=put('#f_author',c.author);n+=put('#f_pub',c.publisher);n+=put('#f_year',c.year);n+=put('#f_pages',c.pages);n+=put('#f_isbn',c.isbn);n+=put('#f_summary',c.summary);
+        $('#f_fsrc').textContent=t('fetch_src',c.src);box.innerHTML='';toast(t('fetch_filled',n),'ok');
+      };
     };
     $('#f_getsum').onclick=async()=>{
       const ti=$('#f_title').value.trim();if(!ti)return toast(t('need_title'),'err');
@@ -2055,10 +2115,13 @@ function bookForm(b,pre,opts){
 async function deleteBook(id){
   const b=byId(db.books,id);if(!b)return;
   if(outCount(id))return toast(t('del_book_out'),'err');
-  const ok=await ask({title:t('confirm_del_h'),body:`<p>${esc(t('confirm_del_book',b.title,b.gen||b.code))}</p><p class="hint">${esc(t('confirm_del_note'))}</p>`,ok:t('delete'),danger:true});
+  let reason='';
+  const ok=await ask({title:t('weed_h'),body:`<p>${esc(t('weed_q',b.title,b.gen||b.code))}</p><p class="hint">${esc(t('weed_note'))}</p><label>${esc(t('weed_reason'))}</label><textarea id="wd_reason" rows="3" placeholder="${esc(t('weed_reason_ph'))}"></textarea>`,ok:t('weed_btn'),danger:true,cap:()=>{reason=($('#wd_reason')||{}).value||''}});
   if(!ok)return;
   db.loans.forEach(l=>{if(l.bookId===id){l.tmpTitle=b.title;touch(l)}});
-  imgDel(b.pic);db.books=db.books.filter(x=>x.id!==id);tomb('books',id);addLog('book-del',`${b.title} (${b.gen||b.code})`,b.gen);save();render();toast(t('deleted'));
+  const w={...b,reason:reason.trim(),wdate:today(),wyear:insYear(),wby:(typeof meName==='function'?meName():''),u:Date.now()};
+  db.weeded.push(w);
+  db.books=db.books.filter(x=>x.id!==id);tomb('books',id);addLog('book-weed',`${b.title} (${b.gen||b.code})${reason.trim()?' — '+reason.trim():''}`,b.gen);save();render();toast(t('weeded_ok'),'ok');
 }
 
 /* ---------- أقسام ديوي ---------- */
@@ -2118,6 +2181,7 @@ V.members=function(){
   <div class="tabs"><button data-mtab="طالب" class="${ty==='طالب'?'on':''}">${esc(t('tab_students'))}<b>${cnt('طالب')}</b></button><button data-mtab="مدرس" class="${ty==='مدرس'?'on':''}">${esc(t('tab_faculty'))}<b>${cnt('مدرس')}</b></button></div>
   <div class="toolbar">
     <div class="grow"><input type="search" id="mq" placeholder="${esc(t('mem_search_ph'))}" value="${esc(state.memQ)}"></div>
+    ${ad?`<button class="btn alt" data-act="codes-rand">🔀 ${esc(t('codes_rand'))}</button>`:''}
     ${ad?`<button class="btn alt" data-act="qr-print-all" title="${esc(t('qr_print_all'))}">▦ QR</button><button class="btn" data-act="member-new">＋ ${esc(t('new_member'))}</button><button class="btn ibtn tpl" data-act="template-members" title="${esc(t('tpl_mem_h'))}">${ico('file',17)} ${esc(t('tpl_books'))}</button><button class="btn ibtn imp" data-act="import-members" title="${esc(t('import_mem_h'))}">${ico('upload',17)} ${esc(t('import_books'))}</button><button class="btn ibtn exp" data-act="export-members" title="${esc(t('export_mem_h'))}">${ico('download',17)} ${esc(t('export_books'))}</button>`:''}
   </div><div class="tbl"><div id="tbl"></div></div>`;
   $('#mq').oninput=e=>{state.memQ=e.target.value;fillMembers()};
@@ -2130,7 +2194,7 @@ function fillMembers(){
     <td>${avatar(m,38)}</td><td>${esc(m.code)}</td><td><button class="link" data-act="mem-hist" data-id="${m.id}">${esc(m.name)}</button></td>
     <td>${esc(m.grade)}</td>${isAdmin()?`<td>${esc(m.phone)}</td>`:''}
     <td>${ls.length?`<span class="pill ${late?'p-red':'p-green'}">${ls.length} / ${rule(m).max}${late?' • '+esc(t('late')):''}</span>`:'—'}</td>
-    <td class="act"><button class="btn alt sm" data-act="mem-hist" data-id="${m.id}">${esc(t('card'))}</button><button class="btn alt sm" data-act="qr-show" data-id="${m.id}">QR</button>${ad?`<button class="btn alt sm" data-act="member-edit" data-id="${m.id}">${esc(t('edit'))}</button><button class="btn danger sm" data-act="member-del" data-id="${m.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_members',list.length))}</div>`:`<div class="empty">${esc(db.members.length?t('no_results'):t('no_members'))}</div>`;
+    <td class="act"><button class="btn alt sm" data-act="mem-hist" data-id="${m.id}">${esc(t('card'))}</button><button class="btn alt sm" data-act="qr-show" data-id="${m.id}">QR</button>${!ad&&can('mem_edit')?`<button class="btn alt sm" data-act="member-edit" data-id="${m.id}">${esc(t('edit'))}</button>`:''}${ad?`<button class="btn alt sm" data-act="member-edit" data-id="${m.id}">${esc(t('edit'))}</button><button class="btn danger sm" data-act="member-del" data-id="${m.id}">${esc(t('delete'))}</button>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint" style="padding:8px 12px">${esc(t('n_members',list.length))}</div>`:`<div class="empty">${esc(db.members.length?t('no_results'):t('no_members'))}</div>`;
   labelTables();
 }
 function memberForm(m){
@@ -2150,7 +2214,7 @@ function memberForm(m){
       const name=$('#f_name').value.trim();if(!name)return toast(t('need_name'),'err');
       const type=$('#f_type').value;
       let code=latin($('#f_code').value.trim())||(edit&&m.type===type?m.code:'');
-      if(!code)code=nextCode(memPrefix(type),db.members);
+      if(!code)code=randCode(memPrefix(type));
       if(!(edit&&code===m.code)&&db.members.some(x=>x.id!==m.id&&norm(x.code)===norm(code)))return toast(t('code_used'),'err');
       const rec={code,name,type,grade:$('#f_grade').value.trim(),phone:$('#f_phone')?$('#f_phone').value.trim():(edit?m.phone:''),email:$('#f_email')?$('#f_email').value.trim():(edit?(m.email||''):'')};
       const pv=pic.get();
@@ -2429,7 +2493,7 @@ function printCard(id){
 /* ---------- الإشعارات ---------- */
 V.notifications=function(){
   const ns=notifList();
-  $('#main').innerHTML=`<div class="card">${ns.length?`<ul class="nlist">${ns.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',17)}</span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><span class="w">${esc(n.when)}</span>${n.issues?`<button class="btn warn sm" data-act="show-issues">${esc(t('view_all'))}</button>`:''}</li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>`;
+  $('#main').innerHTML=`<div class="card">${isAdmin()&&ns.length?`<button class="btn alt sm" data-act="notif-wa" style="margin-bottom:10px">${esc(t('notif_wa'))}</button>`:''}${ns.length?`<ul class="nlist">${ns.map(n=>`<li><span class="dot" style="background:${n.color}">${ico(n.k==='new'?'book':n.k==='due'?'clock':'alert',17)}</span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.sub)}</small></span><span class="w">${esc(n.when)}</span>${n.issues?`<button class="btn warn sm" data-act="show-issues">${esc(t('view_all'))}</button>`:''}</li>`).join('')}</ul>`:`<div class="empty">${esc(t('no_notif'))}</div>`}</div>`;
 };
 
 /* ---------- التقارير ---------- */
@@ -2487,7 +2551,7 @@ V.settings=function(){setTimeout(()=>{const c=$('#s_autofix');if(c)c.onchange=()
   ${adminPanel()}${usersPanel()}${syncPanel()}
   <div class="panel"><h2>${esc(t('school_h'))}</h2>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><img class="logo-prev" src="${esc(logoSrc())}" alt=""><div class="btnrow"><button class="btn alt" data-act="logo-pick">${esc(t('change_logo'))}</button>${s.logo?`<button class="btn alt" data-act="logo-reset">${esc(t('reset_logo'))}</button>`:''}</div></div>
-    <div class="form-grid"><div><label>${esc(t('school_ar'))}</label><input type="text" id="s_school" value="${esc(s.school)}"></div><div><label>${esc(t('school_en'))}</label><input type="text" id="s_schoolEn" dir="ltr" value="${esc(s.schoolEn)}"></div></div></div>
+    <div class="form-grid"><div><label>${esc(t('school_ar'))}</label><input type="text" id="s_school" value="${esc(s.school)}"></div><div><label>${esc(t('school_en'))}</label><input type="text" id="s_schoolEn" dir="ltr" value="${esc(s.schoolEn)}"></div><div class="full"><label>${esc(t('admin_phone'))}</label><input type="tel" id="s_aphone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(s.adminPhone||'')}"><div class="hint">${esc(t('admin_phone_h'))}</div></div></div></div>
   <div class="panel"><h2>${esc(t('rules_h'))}</h2>
     <div class="set-row"><div></div><div><label>${esc(t('loan_days'))}</label></div><div><label>${esc(t('loan_max'))}</label></div></div>
     <div class="set-row"><b>${esc(t('student'))}</b><input type="number" min="1" id="s_sd" value="${s.student.days}"><input type="number" min="1" id="s_sm" value="${s.student.max}"></div>
@@ -2645,36 +2709,36 @@ function insCalc(ym){
 }
 function insChartPNG(monthly,W=900,H=340){
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  const S=[['loans',isAr()?'الاستعارات':'Loans','#3b5bdb'],['rets',isAr()?'الإرجاع':'Returns','#2f9e44'],['add',isAr()?'التزويد (نسخ)':'New copies','#f08c00']];
-  const mx=Math.max(5,...monthly.flatMap(m=>S.map(s=>m[s[0]]))),pl=40,pb=48,pt=34,gw=(W-pl-10)/monthly.length,bw=Math.min(18,(gw-8)/3);
+  const S=[['loans',isAr()?'الاستعارات':'Loans','#3b5bdb'],['add',isAr()?'التزويد (نسخ)':'New copies','#f08c00']];
+  const mx=Math.max(5,...monthly.flatMap(m=>S.map(s=>m[s[0]]))),pl=40,pb=48,pt=34,gw=(W-pl-10)/monthly.length,bw=Math.min(22,(gw-8)/2);
   x.font='12px Tahoma,Arial';x.textAlign='right';x.fillStyle='#667';
   for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);x.strokeStyle='#e6e8f0';x.beginPath();x.moveTo(pl,y);x.lineTo(W-6,y);x.stroke();x.fillText(Math.round(mx*i/4),pl-6,y+4)}
-  monthly.forEach((m,i)=>{const cx=pl+gw*i+gw/2;S.forEach((s,j)=>{const h=(H-pt-pb)*m[s[0]]/mx,bx=cx+(j-1)*(bw+2)-bw/2;x.fillStyle=s[2];x.fillRect(bx,H-pb-h,bw,h)});x.fillStyle='#334';x.textAlign='center';x.fillText(insMShort(m.k),cx,H-pb+18)});
+  monthly.forEach((m,i)=>{const cx=pl+gw*i+gw/2;S.forEach((s,j)=>{const h=(H-pt-pb)*m[s[0]]/mx,bx=cx+(j-.5)*(bw+2)-bw/2;x.fillStyle=s[2];x.fillRect(bx,H-pb-h,bw,h)});x.fillStyle='#334';x.textAlign='center';x.fillText(insMShort(m.k),cx,H-pb+18)});
   x.textAlign='left';let lx=pl;S.forEach(s=>{x.fillStyle=s[2];x.fillRect(lx,10,12,12);x.fillStyle='#334';x.fillText(s[1],lx+16,21);lx+=x.measureText(s[1]).width+46});
   return c.toDataURL('image/png');
 }
 const insNoteKey=ym=>ym||'year';
 const insNote=ym=>((db.settings.insNotes||{})[insNoteKey(ym)])||'';
+const INS_PARTS=[['kpi','ip_kpi'],['high','ip_high'],['chart','ip_chart'],['mtable','ip_mtable'],['readers','ip_readers'],['books','ip_books'],['secs','ip_secs'],['grades','ip_grades'],['langs','ip_langs'],['newb','ip_newb'],['notes','ip_notes']];
+const insPrintOpts=()=>Object.assign(Object.fromEntries(INS_PARTS.map(p=>[p[0],true])),(db.settings&&db.settings.insPrint)||{});
 function insReportHTML(ym,forWord){
-  const d=insCalc(ym),T=(a,e)=>isAr()?a:e,scope=ym?insMName(ym):T('العام الدراسي كله','Whole school year'),img=insChartPNG(d.monthly);
+  const d=insCalc(ym),T=(a,e)=>isAr()?a:e,scope=ym?insMName(ym):T('العام الدراسي كله','Whole school year'),O=insPrintOpts();
   const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">—</td></tr>`}</tbody></table>`;
-  const kp=[[T('الاستعارات','Loans'),d.loans.length],[T('الإرجاع','Returns'),d.rets.length],[T('قرّاء نشطون','Active readers'),d.readers],[T('كتب جديدة (نسخ)','New copies'),d.newCopies],[T('متوسط مدة الاستعارة (يوم)','Avg. loan (days)'),d.avgDays],[T('نسبة التأخير %','Late %'),d.latePct]];
-  const best=d.topMem[0],bb=d.topBooks[0],bs=d.topSec[0];
-  return `<h1>${esc(schoolName())}</h1><h2>${esc(T('تقرير المكتبة','Library report'))} — ${esc(scope)} — ${esc(insYear())}</h2>
-  <table class="kp"><tr>${kp.map(k=>`<td><b>${esc(String(k[1]))}</b><br>${esc(k[0])}</td>`).join('')}</tr></table>
-  <h3>${esc(T('الأوائل','Highlights'))}</h3><ul>
-  <li>${esc(T('أفضل قارئ','Top reader'))}: <b>${esc(best?best.m.name+(best.m.grade?' ('+best.m.grade+')':'')+' — '+best.n:'—')}</b></li>
-  <li>${esc(T('أفضل كتاب (الأكثر استعارة)','Most borrowed book'))}: <b>${esc(bb?bb.b.title+' — '+bb.n:'—')}</b></li>
-  <li>${esc(T('أكثر الأقسام استعارة','Most borrowed section'))}: <b>${esc(bs?bs[0]+' — '+bs[1]:'—')}</b></li></ul>
-  <h3>${esc(T('التحليل الشهري: الاستعارات والإرجاع والتزويد','Monthly analysis: loans, returns, acquisitions'))}</h3><img src="${img}" style="width:100%;max-width:720px">
-  ${tbl([T('الشهر','Month'),T('الاستعارات','Loans'),T('الإرجاع','Returns'),T('التزويد (نسخ)','New copies'),T('القرّاء','Readers')],d.monthly.map(m=>[insMName(m.k),m.loans,m.rets,m.add,m.readers]))}
-  <h3>${esc(T('أفضل القرّاء','Top readers'))}</h3>${tbl(['#',T('الاسم','Name'),T('الصف','Grade'),T('عدد الاستعارات','Loans')],d.topMem.map((e,i)=>[i+1,e.m.name,e.m.grade||'',e.n]))}
-  <h3>${esc(T('أكثر الكتب استعارة','Most borrowed books'))}</h3>${tbl(['#',T('العنوان','Title'),T('المؤلف','Author'),T('مرات الاستعارة','Loans')],d.topBooks.map((e,i)=>[i+1,e.b.title,e.b.author||'',e.n]))}
-  <h3>${esc(T('الأقسام الأكثر استعارة','Sections by loans'))}</h3>${tbl(['#',T('القسم','Section'),T('الاستعارات','Loans')],d.topSec.map((e,i)=>[i+1,e[0],e[1]]))}
-  <h3>${esc(T('الاستعارة حسب الصف','Loans by grade'))}</h3>${tbl([T('الصف','Grade'),T('الاستعارات','Loans')],d.topGrade)}
-  <h3>${esc(T('الاستعارة حسب اللغة','Loans by language'))}</h3>${tbl([T('اللغة','Language'),T('الاستعارات','Loans')],d.byLang.map(([l,n])=>[langLabel(l),n]))}
-  <h3>${esc(T('الكتب الجديدة (بتاريخ ورود)','New books (with arrival date)'))}</h3>${tbl([T('رقم عام','Gen. no.'),T('العنوان','Title'),T('المؤلف','Author'),T('تاريخ الورود','Arrival date'),T('المصدر','Source')],d.newBooks.slice(0,60).map(b=>[b.gen||'',b.title,b.author||'',b.added,b.source||'']))}
-  ${insNote(ym)?`<h3>${esc(T('ملاحظات','Notes'))}</h3><p style="white-space:pre-wrap">${esc(insNote(ym))}</p>`:''}`;
+  const kp=[[T('الاستعارات','Loans'),d.loans.length],[T('قرّاء نشطون','Active readers'),d.readers],[T('كتب جديدة (نسخ)','New copies'),d.newCopies]];
+  const best=d.topMem[0],bb=d.topBooks[0],bs=d.topSec[0],P=[];
+  P.push(`<h1>${esc(schoolName())}</h1><h2>${esc(T('تقرير المكتبة','Library report'))} — ${esc(scope)} — ${esc(insYear())}</h2>`);
+  if(O.kpi)P.push(`<table class="kp"><tr>${kp.map(k=>`<td><b>${esc(String(k[1]))}</b><br>${esc(k[0])}</td>`).join('')}</tr></table>`);
+  if(O.high)P.push(`<h3>${esc(T('الأوائل','Highlights'))}</h3><ul><li>${esc(T('أفضل قارئ','Top reader'))}: <b>${esc(best?best.m.name+(best.m.grade?' ('+best.m.grade+')':'')+' — '+best.n:'—')}</b></li><li>${esc(T('أفضل كتاب (الأكثر استعارة)','Most borrowed book'))}: <b>${esc(bb?bb.b.title+' — '+bb.n:'—')}</b></li><li>${esc(T('أكثر الأقسام استعارة','Most borrowed section'))}: <b>${esc(bs?bs[0]+' — '+bs[1]:'—')}</b></li></ul>`);
+  if(O.chart)P.push(`<h3>${esc(T('التحليل الشهري: الاستعارات والتزويد','Monthly analysis: loans and acquisitions'))}</h3><img src="${insChartPNG(d.monthly)}" style="width:100%;max-width:720px">`);
+  if(O.mtable)P.push(tbl([T('الشهر','Month'),T('الاستعارات','Loans'),T('التزويد (نسخ)','New copies'),T('القرّاء','Readers')],d.monthly.map(m=>[insMName(m.k),m.loans,m.add,m.readers])));
+  if(O.readers)P.push(`<h3>${esc(T('أفضل القرّاء','Top readers'))}</h3>`+tbl(['#',T('الاسم','Name'),T('الصف','Grade'),T('عدد الاستعارات','Loans')],d.topMem.map((e,i)=>[i+1,e.m.name,e.m.grade||'',e.n])));
+  if(O.books)P.push(`<h3>${esc(T('أكثر الكتب استعارة','Most borrowed books'))}</h3>`+tbl(['#',T('العنوان','Title'),T('المؤلف','Author'),T('مرات الاستعارة','Loans')],d.topBooks.map((e,i)=>[i+1,e.b.title,e.b.author||'',e.n])));
+  if(O.secs)P.push(`<h3>${esc(T('الأقسام الأكثر استعارة','Sections by loans'))}</h3>`+tbl(['#',T('القسم','Section'),T('الاستعارات','Loans')],d.topSec.map((e,i)=>[i+1,e[0],e[1]])));
+  if(O.grades)P.push(`<h3>${esc(T('الاستعارة حسب الصف','Loans by grade'))}</h3>`+tbl([T('الصف','Grade'),T('الاستعارات','Loans')],d.topGrade));
+  if(O.langs)P.push(`<h3>${esc(T('الاستعارة حسب اللغة','Loans by language'))}</h3>`+tbl([T('اللغة','Language'),T('الاستعارات','Loans')],d.byLang.map(([l,n])=>[langLabel(l),n])));
+  if(O.newb)P.push(`<h3>${esc(T('الكتب الجديدة (بتاريخ ورود)','New books (with arrival date)'))}</h3>`+tbl([T('رقم عام','Gen. no.'),T('العنوان','Title'),T('المؤلف','Author'),T('تاريخ الورود','Arrival date'),T('المصدر','Source')],d.newBooks.slice(0,60).map(b=>[b.gen||'',b.title,b.author||'',b.added,b.source||''])));
+  if(O.notes&&insNote(ym))P.push(`<h3>${esc(T('ملاحظات','Notes'))}</h3><p style="white-space:pre-wrap">${esc(insNote(ym))}</p>`);
+  return P.join('\n');
 }
 const INS_CSS='body{font-family:Tahoma,Arial,sans-serif;color:#111;margin:0;padding:10mm}h1{font-size:20pt;margin:0}h2{font-size:14pt;color:#334;margin:2mm 0 5mm}h3{font-size:12pt;margin:6mm 0 2mm;border-bottom:1px solid #99a;padding-bottom:1mm}table{border-collapse:collapse;width:100%;margin:2mm 0;font-size:10pt}th,td{border:1px solid #889;padding:1.5mm 2mm;text-align:start}th{background:#e8ecf8}table.kp td{text-align:center;font-size:10pt;padding:3mm}table.kp b{font-size:16pt}img{max-width:100%}@page{size:A4;margin:10mm}';
 function insPrint(ym){
@@ -2687,7 +2751,7 @@ function insWord(ym){
 }
 function insExcel(ym){
   const d=insCalc(ym),T=(a,e)=>isAr()?a:e;
-  const sheets=[{name:T('شهري','Monthly'),headers:[T('الشهر','Month'),T('الاستعارات','Loans'),T('الإرجاع','Returns'),T('التزويد (نسخ)','New copies'),T('القرّاء','Readers')],widths:[18,12,12,14,12],rows:d.monthly.map(m=>[insMName(m.k),m.loans,m.rets,m.add,m.readers])},
+  const sheets=[{name:T('شهري','Monthly'),headers:[T('الشهر','Month'),T('الاستعارات','Loans'),T('التزويد (نسخ)','New copies'),T('القرّاء','Readers')],widths:[18,12,14,12],rows:d.monthly.map(m=>[insMName(m.k),m.loans,m.add,m.readers])},
    {name:T('أفضل القرّاء','Top readers'),headers:[T('الاسم','Name'),T('الصف','Grade'),T('الاستعارات','Loans')],widths:[28,12,12],rows:d.topMem.map(e=>[e.m.name,e.m.grade||'',e.n])},
    {name:T('أفضل الكتب','Top books'),headers:[T('العنوان','Title'),T('المؤلف','Author'),T('الاستعارات','Loans')],widths:[40,24,12],rows:d.topBooks.map(e=>[e.b.title,e.b.author||'',e.n])},
    {name:T('الأقسام','Sections'),headers:[T('القسم','Section'),T('الاستعارات','Loans')],widths:[36,12],rows:d.topSec}];
@@ -2697,10 +2761,11 @@ V.insights=function(){
   const d=insCalc(insM),T=(a,e)=>isAr()?a:e,months=insMonths();
   const best=d.topMem[0],bb=d.topBooks[0],bs=d.topSec[0];
   const card=(ic,lbl,val,sub)=>`<div class="card"><div class="lbl">${esc(lbl)}</div><div class="val" style="font-size:20px">${esc(val)}</div><div class="hint">${esc(sub||'')}</div></div>`;
-  const kp=[[T('الاستعارات','Loans'),d.loans.length],[T('الإرجاع','Returns'),d.rets.length],[T('قرّاء نشطون','Active readers'),d.readers],[T('كتب جديدة (نسخ)','New copies'),d.newCopies],[T('متوسط المدة (يوم)','Avg. days'),d.avgDays],[T('نسبة التأخير','Late %'),d.latePct+'%']];
+  const kp=[[T('الاستعارات','Loans'),d.loans.length],[T('قرّاء نشطون','Active readers'),d.readers],[T('كتب جديدة (نسخ)','New copies'),d.newCopies]];
   $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(T('تحليل العام الدراسي','School year analysis'))}</b> <span class="hint">${esc(T('خاص بالأدمن','Admin only'))}</span></div>
     <label class="hint">${esc(T('العام الدراسي','School year'))}</label><input type="text" id="ins_y" value="${esc(insYear())}" style="width:110px" dir="ltr">
     <button class="btn" data-act="ins-print">${ico('print',15)} ${esc(T('طباعة / PDF','Print / PDF'))}</button><button class="btn alt" data-act="ins-word">${esc(T('حفظ Word','Save Word'))}</button><button class="btn alt" data-act="ins-xlsx">${esc(T('حفظ Excel','Save Excel'))}</button></div>
+  <div class="panel"><b>${esc(T('اختاري ما تريدين طباعته وحفظه','Choose what to print / save'))}</b><div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px">${INS_PARTS.map(p=>`<label class="chk"><input type="checkbox" class="ip_c" data-k="${p[0]}" ${insPrintOpts()[p[0]]?'checked':''}> ${esc(t(p[1]))}</label>`).join('')}</div></div>
   <div class="panel"><div class="chips" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ${insM===''?'':'alt'} sm" data-act="ins-m" data-id="">${esc(T('كل العام','Whole year'))}</button>${months.map(k=>`<button class="btn ${insM===k?'':'alt'} sm" data-act="ins-m" data-id="${k}">${esc(insMName(k))}</button>`).join('')}</div></div>
   <div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0">${kp.map(k=>`<div class="panel" style="text-align:center;padding:12px"><div style="font-size:24px;font-weight:800">${esc(String(k[1]))}</div><div class="hint">${esc(k[0])}</div></div>`).join('')}</div>
   <div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0">
@@ -2713,24 +2778,21 @@ V.insights=function(){
   <div class="two"><div class="panel"><b>${esc(T('الأقسام الأكثر استعارة','Top sections'))}</b><ol class="rank">${d.topSec.map((e,i)=>`<li><span class="n">${i+1}</span><span class="tx"><b>${esc(e[0])}</b></span><span class="cnt">${e[1]}</span></li>`).join('')||'—'}</ol></div>
   <div class="panel"><b>${esc(T('حسب الصف','By grade'))}</b><ol class="rank">${d.topGrade.map((e,i)=>`<li><span class="n">${i+1}</span><span class="tx"><b>${esc(e[0])}</b></span><span class="cnt">${e[1]}</span></li>`).join('')||'—'}</ol></div></div>
   <div class="panel"><b>${esc(T('ملاحظاتك على هذا التقرير (تظهر في الطباعة وWord)','Your notes (included in print / Word)'))}</b><textarea id="ins_n" rows="4" style="width:100%;margin-top:6px" placeholder="${esc(T('اكتبي ملاحظات الشهر: أنشطة، مسابقات، قرارات…','Notes: activities, contests, decisions…'))}">${esc(insNote(insM))}</textarea></div>`;
+  document.querySelectorAll('.ip_c').forEach(c=>c.onchange=()=>{db.settings.insPrint=Object.assign({},insPrintOpts(),{[c.dataset.k]:c.checked});save()});
   $('#ins_y').onchange=e=>{db.settings.year=e.target.value.trim();save();render()};
   $('#ins_n').oninput=e=>{db.settings.insNotes=db.settings.insNotes||{};db.settings.insNotes[insNoteKey(insM)]=e.target.value;save()};
 };
 
-const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications','docs','register','covers'],guest:['dashboard','activities','books','mycard','docs','covers']};
-const viewAllowed=v=>{const r=VIEW_ROLES[me().r];return !r||r.includes(v)};
+const VIEW_ROLES={admin:null,staff:['dashboard','activities','books','members','checkout','loans','notifications','docs','register','reports','textbooks','sections','covers','insights','weeded'],guest:['dashboard','activities','books','mycard','docs']};
+const viewAllowed=v=>{const r=VIEW_ROLES[me().r];if(r&&!r.includes(v))return false;if(me().r==='staff'&&PERM_VIEW[v])return can(PERM_VIEW[v]);return true};
 const lastN=d=>{d=+d||183;const m=Math.round(d/30.4);return(m>=1&&Math.abs(m*30.4-d)<=5)?t('last_n_months',m):t('last_n_days',d)};
 
 V.mycard=function(){
   const m=state.myCard?byId(db.members,state.myCard):null;
   if(!m){
-    $('#main').innerHTML=`<div class="panel mycard-find"><h2>${ico('users',22)} ${esc(t('mc_h'))}</h2><p class="hint">${esc(t('mc_p'))}</p>
-    <form class="hero-f" id="mcF" autocomplete="off"><div class="hero-in"><input type="text" id="mc_g" autocomplete="off" placeholder="${esc(t('mc_pickgrade'))}" style="width:100%;height:56px;border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-bottom:10px"><input type="text" id="mc_q" placeholder="${esc(t('mc_ph'))}" style="border:1px solid var(--line)"></div><button class="btn" type="submit">${ico('search',16)} ${esc(t('mc_show'))}</button></form>
-    <div id="mc_msg" class="hint" style="margin-top:10px"></div>
-    <hr style="margin:16px 0;border:0;border-top:1px solid var(--line)"><div class="form-grid"><div class="full"><label>${esc(t('qr_or'))}</label><input type="text" id="mc_code" dir="ltr" placeholder="${esc(t('qr_code_ph'))}" autocomplete="off"></div><div class="full act"><button class="btn" id="mc_go">${esc(t('qr_open'))}</button><button class="btn alt" data-act="qr-scan">📷 ${esc(t('qr_scan'))}</button></div></div></div>`;
+    $('#main').innerHTML=`<div class="panel mycard-find"><h2>${ico('users',22)} ${esc(t('mc_h'))}</h2><p class="hint">${esc(t('mc_p2'))}</p>
+    <div class="form-grid"><div class="full"><input type="text" id="mc_code" dir="ltr" placeholder="${esc(t('qr_code_ph'))}" autocomplete="off" autocapitalize="characters" style="height:56px;font-size:18px"></div><div class="full act"><button class="btn" id="mc_go">${esc(t('qr_open'))}</button><button class="btn alt" data-act="qr-scan">📷 ${esc(t('qr_scan'))}</button></div></div></div>`;
     $('#mc_go').onclick=()=>openByCode($('#mc_code').value);$('#mc_code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openByCode(e.target.value)}};
-    $('#mcF').onsubmit=e=>{e.preventDefault();myCardFind($('#mc_q').value)};
-    $('#mc_q').oninput=e=>myCardList(e.target.value);$('#mc_g').oninput=()=>myCardList($('#mc_q').value);
     return;
   }
   const ls=db.loans.filter(l=>l.memberId===m.id).sort(byNewest);
@@ -2870,10 +2932,12 @@ function tbMemSection(memId,print){
 const tbLabel=b=>`${b.title} — ${tbEdLabel(b.edition)}`;
 function findTb(v){
   const n=norm(latin(v||''));if(!n)return null;
+  if(!isAdmin())return can('tb_isbn')?(db.textbooks.find(b=>b.isbn&&norm(b.isbn)===n)||null):null;
   return db.textbooks.find(b=>norm(tbLabel(b))===n)||db.textbooks.find(b=>b.isbn&&norm(b.isbn)===n)||(db.textbooks.filter(b=>norm(b.title)===n).length===1?db.textbooks.find(b=>norm(b.title)===n):null);
 }
 function tbBookSuggest(q){
   const n=norm(latin(q));if(!n||isGuest())return[];
+  if(!isAdmin())return !can('tb_isbn')?[]:db.textbooks.filter(b=>b.isbn&&norm(b.isbn)===n).slice(0,1).map(b=>({value:tbLabel(b),html:`<span class="sgt"><b>📘 ${esc(b.title)}</b></span>`}));
   return db.textbooks.filter(b=>norm([b.title,b.isbn,b.subject].join(' ')).includes(n)).slice(0,5).map(b=>({value:tbLabel(b),html:`${coverThumb(b,26)}<span class="sgt"><b>📘 ${esc(b.title)}</b><small>${esc(tbEdLabel(b.edition))} • ${esc(t('available'))} ${tbAvail(b)}</small></span>`}));
 }
 function fillTbLoans(){
@@ -3148,11 +3212,12 @@ const regPrice=b=>b.price!==undefined&&b.price!==''?esc(b.price):'';
 const REG_PER=20;let regPage=1;
 const regPub=b=>[b.place?b.place+(b.publisher?' : ':''):'',b.publisher||''].join('')+(b.year?((b.place||b.publisher)?'، ':'')+b.year:'');
 function regRow(b){
-  const ed=(f,v,x='')=>`<td contenteditable="true" spellcheck="false" class="ce ${x}" data-id="${b.id}" data-f="${f}">${esc(v||'')}</td>`;
+  const ed=(f,v,x='')=>`<td contenteditable="${can('book_edit')}" spellcheck="false" class="ce ${x}" data-id="${b.id}" data-f="${f}">${esc(v||'')}</td>`;
   return`<tr><td class="act"><input type="checkbox" class="regsel" data-id="${b.id}" ${regSel.has(b.id)?'checked':''}></td>${ed('gen',b.gen)}${ed('dewey',b.dewey)}${ed('added',b.added||'')}${ed('source',b.source)}${ed('title',b.title)}${ed('author',b.author)}${ed('pub',regPub(b))}${ed('price',b.price)}${ed('pages',b.pages)}${ed('notes',b.notes)}
-  <td class="act"><button class="btn alt sm" data-act="cat-card" data-id="${b.id}">${esc(t('reg_card'))}</button><button class="btn alt sm" data-act="book-edit-reg" data-id="${b.id}">${esc(t('edit'))}</button></td></tr>`;
+  <td class="act"><button class="btn alt sm" data-act="cat-card" data-id="${b.id}">${esc(t('reg_card'))}</button>${can('book_edit')?`<button class="btn alt sm" data-act="book-edit-reg" data-id="${b.id}">${esc(t('edit'))}</button>`:''}</td></tr>`;
 }
 function regSave(el){
+  if(!can('book_edit'))return;
   const b=byId(db.books,el.dataset.id);if(!b)return;const f=el.dataset.f;let v=el.textContent.trim();
   const old=f==='pub'?regPub(b):String(b[f]??'');if(v===old)return;
   if(f==='gen'){v=latin(v);if(!v){el.textContent=b.gen||'';return}
@@ -3173,9 +3238,22 @@ function fillReg(){
   const rows=L.slice((regPage-1)*REG_PER,regPage*REG_PER);
   box.innerHTML=rows.map(regRow).join('')||`<tr><td colspan="12"><div class="empty">${esc(t('no_data'))}</div></td></tr>`;
 }
+let wdQ='';
+const wdRows=()=>{const q=norm(wdQ);return db.weeded.slice().sort((a,b)=>String(b.wdate).localeCompare(String(a.wdate))).filter(w=>!q||norm([w.title,w.author,w.gen,w.code,w.reason,w.wyear,w.wdate,w.wby].join(' ')).includes(q))};
+function wdFill(){
+  const L=wdRows(),adm=isAdmin();
+  $('#wd_n').textContent=t('wd_count',L.length);
+  $('#wd_body').innerHTML=L.map(w=>`<tr><td>${picSrc(w.pic)?`<img src="${picSrc(w.pic)}" style="width:42px;height:56px;object-fit:cover;border-radius:6px" alt="">`:''}</td><td><b>${esc(w.title)}</b><small style="display:block">${esc(w.author||'')}</small></td><td>${esc(w.gen||'')}<small style="display:block">${esc(w.code||'')}</small></td><td>${esc(w.reason||'—')}</td><td>${esc(w.wdate||'')}</td><td>${esc(w.wyear||'')}</td><td>${esc(w.wby||'')}</td>${adm?`<td><button class="btn alt sm" data-act="wd-restore" data-id="${esc(w.id)}">${esc(t('wd_restore'))}</button> <button class="btn warn sm" data-act="wd-del" data-id="${esc(w.id)}">${esc(t('delete'))}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="8" class="empty">${esc(t('wd_empty'))}</td></tr>`;
+}
+V.weeded=function(){
+  $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('nav_weeded'))}</b> <span class="hint">${esc(t('wd_hint'))}</span></div>${isAdmin()?`<button class="btn alt" data-act="wd-xlsx">${ico('file',15)} Excel</button>`:''}</div>
+  <div class="panel"><input type="text" id="wd_q" placeholder="${esc(t('cov_ph'))}" value="${esc(wdQ)}"> <b id="wd_n" class="hint"></b></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>${esc(t('f_title'))}</th><th>${esc(t('f_gen'))}</th><th>${esc(t('weed_reason'))}</th><th>${esc(t('wd_date'))}</th><th>${esc(t('wd_year'))}</th><th>${esc(t('wd_by'))}</th>${isAdmin()?'<th></th>':''}</tr></thead><tbody id="wd_body"></tbody></table></div>`;
+  $('#wd_q').oninput=e=>{wdQ=e.target.value;wdFill()};wdFill();
+};
 V.register=function(){
   $('#main').innerHTML=`<div class="toolbar"><div class="grow"><b>${esc(t('reg_h'))}</b> <span class="hint">${esc(t('reg_hint2'))}</span></div>
-   <button class="btn" data-act="book-new-reg">＋ ${esc(t('reg_new'))}</button><button class="btn alt" data-act="reg-print">${ico('print',15)} ${esc(t('reg_print'))}</button><button class="btn alt" data-act="reg-xlsx">${ico('file',15)} Excel</button><button class="btn alt" data-act="reg-cards">${ico('print',15)} ${esc(t('reg_cards'))}</button></div>
+   ${can('book_add')?`<button class="btn" data-act="book-new-reg">＋ ${esc(t('reg_new'))}</button>`:''}<button class="btn alt" data-act="reg-print">${ico('print',15)} ${esc(t('reg_print'))}</button><button class="btn alt" data-act="reg-xlsx">${ico('file',15)} Excel</button><button class="btn alt" data-act="reg-cards">${ico('print',15)} ${esc(t('reg_cards'))}</button></div>
   <div class="panel"><div class="form-grid"><div class="full"><input type="text" id="reg_q" placeholder="${esc(t('cov_ph'))}" value="${esc(regQ)}"></div>
   <div><label>${esc(t('reg_from'))}</label><input type="date" id="reg_from" value="${esc(regFrom)}"></div><div><label>${esc(t('reg_to'))}</label><input type="date" id="reg_to" value="${esc(regTo)}"></div>
   <div><label>${esc(t('reg_grp'))}</label><select id="reg_grp"><option value="">${esc(t('all'))}</option>${LANGS.filter(l=>l!=='other').map(l=>`<option value="${l}" ${regGrp===l?'selected':''}>${esc(langLabel(l))}</option>`).join('')}</select></div>
@@ -3431,10 +3509,19 @@ function qrPrintMembers(){
   const q=norm(state.memQ);qrPrint(db.members.filter(m=>m.type===(state.memType||'طالب')&&(!q||norm([m.code,m.name,m.grade].join(' ')).includes(q))).sort(codeSort));
 }
 /* فتح البطاقة من الكود (مسح QR أو كتابة الكود) */
+async function randomizeCodes(){
+  if(!await ask({title:t('codes_rand'),body:`<p>${esc(t('codes_rand_q',db.members.length))}</p><p class="hint">${esc(t('codes_rand_w'))}</p>`,ok:t('yes'),danger:true}))return;
+  db.members.forEach(m=>{m.code='';});
+  db.members.forEach(m=>{m.code=randCode(memPrefix(m.type));touch(m)});
+  addLog('codes-rand',String(db.members.length),'');save();render();toast(t('codes_rand_done',db.members.length),'ok');
+}
 function codeFromScan(s){s=String(s||'').trim();try{const u=new URL(s);const p=u.searchParams.get('m');if(p)return p}catch(e){}const m=s.match(/[?&]m=([^&#]+)/);return m?decodeURIComponent(m[1]):s}
+let _ocF=[];
 function openByCode(raw){
-  const code=latin(codeFromScan(raw)),m=db.members.find(x=>norm(x.code)===norm(code));
-  if(!m){toast(t('qr_nf'),'err');return false}
+  const now=Date.now();_ocF=_ocF.filter(x=>now-x<60000);
+  if(isGuest()&&_ocF.length>=5)return toast(t('code_locked'),'err'),false;
+  const code=latin(codeFromScan(raw)),m=code.length>=3?db.members.find(x=>norm(x.code)===norm(code)):null;
+  if(!m){_ocF.push(now);toast(t('qr_nf'),'err');return false}
   memCardModal(m);return true;
 }
 /* بطاقة العضو كصورة بطاقة فقط (بدون واجهة البرنامج) */
@@ -3448,13 +3535,27 @@ function memCardModal(m){
   <div class="foot"><button class="btn" data-act="close-modal">${esc(t('close'))}</button></div></div>`);
 }
 let _scanStop=null;
+function loadJsQR(){
+  return new Promise((res,rej)=>{if(window.jsQR)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js';s.onload=()=>res();s.onerror=()=>rej();document.head.appendChild(s)});
+}
 async function qrScan(){
-  if(!('BarcodeDetector' in window)||!navigator.mediaDevices)return toast(t('qr_noscan'),'err');
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){return toast(t('cam_denied'),'err')}
-  modal(`<h3>${esc(t('qr_scan'))}</h3><video id="qr_v" playsinline muted style="width:100%;border-radius:12px;background:#000"></video><div class="foot"><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
-    const v=$('#qr_v');v.srcObject=stream;v.play();let on=true;const det=new BarcodeDetector({formats:['qr_code']});
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return toast(t('qr_noscan'),'err');
+  let native=false;try{native='BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code')}catch(e){}
+  if(!native){try{await loadJsQR()}catch(e){return toast(t('qr_nolib'),'err')}}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})}catch(e){return toast(t('cam_denied'),'err')}
+  modal(`<h3>${esc(t('qr_scan'))}</h3><video id="qr_v" playsinline muted autoplay style="width:100%;border-radius:12px;background:#000"></video><canvas id="qr_c" style="display:none"></canvas><div class="hint" style="margin-top:6px">${esc(t('qr_aim'))}</div><div class="foot"><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
+    const v=$('#qr_v'),cv=$('#qr_c');v.srcObject=stream;v.play().catch(()=>{});let on=true;const det=native?new BarcodeDetector({formats:['qr_code']}):null;
     const stop=()=>{on=false;stream.getTracks().forEach(x=>x.stop())};_scanStop=stop;
-    const loop=async()=>{if(!on||!document.body.contains(v)){stop();return}try{const r=await det.detect(v);if(r.length){stop();closeModal();openByCode(r[0].rawValue);return}}catch(e){}setTimeout(loop,250)};loop();
+    const loop=async()=>{
+      if(!on||!document.body.contains(v)){stop();return}
+      try{
+        let raw='';
+        if(det){const r=await det.detect(v);if(r.length)raw=r[0].rawValue}
+        else if(v.videoWidth){const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,w,h);const q=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(q)raw=q.data}
+        if(raw){stop();closeModal();openByCode(raw);return}
+      }catch(e){}
+      setTimeout(loop,det?250:180);
+    };loop();
   });
 }
 /* التقييم */
@@ -3519,7 +3620,7 @@ function statsPanelHTML(){
    الإطار العام: القائمة، الشريط العلوي، البحث، اللغة، الأحداث
    ============================================================ */
 const adminName=()=>lget('lib_admin','');
-const ADMIN_ACTS=new Set(['cov-manage','ins-m','ins-print','ins-word','ins-xlsx','merge-file','cov-print','cov-add','cov-bulk','cov-one','doc-new','doc-edit','doc-del','show-issues','tb-new','tb-edit','tb-del','tb-lend','tb-hist','tb-loan-del','tb-tpl','tb-imp','tb-exp','book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
+const ADMIN_ACTS=new Set(['wd-restore','wd-del','wd-xlsx','notif-wa','book-new-reg','book-edit-reg','codes-rand','cov-manage','ins-word','ins-xlsx','merge-file','cov-print','cov-add','cov-bulk','cov-one','doc-new','doc-edit','doc-del','show-issues','tb-new','tb-edit','tb-del','tb-lend','tb-hist','tb-loan-del','tb-tpl','tb-imp','tb-exp','book-new','book-edit','book-del','book-copy','member-new','member-edit','member-del','sec-new','sec-edit','sec-del','loan-del','save-settings','logo-pick','logo-reset','sync-signup','sync-signin','sync-now','sync-full','sync-copy','sync-out','backup','restore','import-xlsx','import-books','import-members','export-xlsx','export-books','export-members','export-loans','template','template-books','template-members','reset','pin-set','staff-add','staff-edit','staff-del','folder-new','folder-edit','folder-del','folder-zip','photo-up','photo-del','admin-save']);
 const GUEST_OK=new Set(['speak','book-info','rate','qr-scan','doc-print','doc-dl','my-pick','my-clear','toggle-view','close-modal','set-lang','toggle-theme','fullscreen','user-menu','login','gs-book','books-more','book-hist','show-img','folder-open','folder-back','open-photo','slide-l','slide-r','slide-open','quick-none']);
 function fmtClock(){
   const L=isAr()?'ar-EG':'en-US',n=new Date();
@@ -3573,7 +3674,7 @@ function renderShell(){
   const n=alertCount();
   $('#nav').innerHTML=NAVI.filter(x=>viewAllowed(x[0])&&(x[0]!=='mycard'||isGuest())&&!(isGuest()&&x[0]==='books')).map(([k,lb,ic,g])=>`<button data-go="${k}" class="${state.view===k?'on':''}"><span class="ni ${g}">${ico(ic,17)}</span><span>${esc(k==='books'&&isGuest()?t('nav_books_g'):t(lb))}</span>${k==='notifications'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('');
   const b=$('#bellBdg');if(b){b.textContent=n;b.hidden=!n}
-  document.body.classList.toggle('no-print-ui',!!(me()&&me().r==='staff'));document.body.classList.toggle('noadm',!isAdmin());document.title=schoolName()+' — '+t('app_name');
+  document.body.classList.toggle('no-print-ui',!!(me()&&me().r==='staff'&&!can('print')));document.body.classList.toggle('noadm',!isAdmin());document.title=schoolName()+' — '+t('app_name');
 }
 const renderNav=renderShell;
 function go(v){
@@ -3729,7 +3830,7 @@ async function importXlsx(file){
       const name=S(o['الاسم']);if(!name){reject('الأعضاء',o,t('rej_no_name'));return}
       const raw=S(o['النوع']),type=raw?(/مدرس|معلم|هيئة|teacher|faculty/i.test(raw)?'مدرس':'طالب'):(state.importType||'طالب'),code=latin(S(o['كود العضو'])),ex=code&&db.members.find(m=>norm(m.code)===norm(code));
       const rec={name,type,grade:S(o['الصف / القسم']),phone:S(o['الهاتف'])};if(S(o['البريد الإلكتروني']))rec.email=S(o['البريد الإلكتروني']);
-      if(ex){if(!differs(ex,rec))return;Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',code:code||nextCode(memPrefix(type),db.members),...rec});nm++}
+      if(ex){if(!differs(ex,rec))return;Object.assign(ex,rec);touch(ex);um++}else{db.members.push({id:uid(),u:Date.now(),cts:Date.now(),pic:'',code:code||randCode(memPrefix(type),db.members),...rec});nm++}
     });
     if(sl)rowObjs(wb[sl]).forEach(o=>{
       const b=findBook(latin(S(o['كود الكتاب'])))||findBook(latin(S(o['الرقم العام']))),m=findMember(S(o['كود العضو'])),out=excelDate(o['تاريخ الإعارة']);
@@ -3863,13 +3964,15 @@ async function setNewPin(skipOld){
 function staffForm(s){
   const edit=!!s;
   modal(`<h3>${esc(edit?t('staff_edit'):t('staff_add'))}</h3><div class="form-grid"><div class="full"><label>${esc(t('f_name'))} *</label><input type="text" id="st_name" value="${esc(s?s.name:'')}"></div><div class="full"><label>${esc(t('staff_pin'))} ${edit?'('+esc(t('leave_blank'))+')':'*'}</label><input type="password" id="st_pin" inputmode="numeric" autocomplete="new-password"></div></div>
+  <div class="full"><b>${esc(t('perm_h'))}</b><div class="permgrid">${PERMS.map(p=>`<label class="chk"><input type="checkbox" class="st_p" data-k="${p[0]}" ${(s&&s.perm&&p[0] in s.perm?s.perm[p[0]]:p[1])?'checked':''}> ${esc(t('perm_'+p[0]))}</label>`).join('')}</div></div>
   <div class="foot"><button class="btn" id="f_save">${esc(t('save'))}</button><button class="btn alt" data-act="close-modal">${esc(t('cancel'))}</button></div>`,()=>{
     $('#f_save').onclick=async()=>{
       const name=$('#st_name').value.trim(),pin=$('#st_pin').value.trim();
       if(!name)return toast(t('need_name'),'err');
       if((!edit||pin)&&pin.length<4)return toast(t('pin_short'),'err');
       if(db.staff.some(x=>x.id!==(s&&s.id)&&norm(x.name)===norm(name)))return toast(t('code_used'),'err');
-      if(edit){s.name=name;if(pin)s.pin=await hashPin(pin);touch(s)}else db.staff.push({id:uid(),u:Date.now(),cts:Date.now(),name,pin:await hashPin(pin)});
+      const perm={};document.querySelectorAll('.st_p').forEach(x=>perm[x.dataset.k]=x.checked);
+      if(edit){s.name=name;s.perm=perm;if(pin)s.pin=await hashPin(pin);touch(s)}else db.staff.push({id:uid(),u:Date.now(),cts:Date.now(),name,perm,pin:await hashPin(pin)});
       save();closeModal();render();toast(t('saved'),'ok');
     };bindEnter('#f_save');
   });
@@ -3903,7 +4006,7 @@ function showLogin(pre){
     bg.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>pin({r:'staff',id:us[b.dataset.u].id,name:us[b.dataset.u].name}));
   };
   const pin=u=>{
-    bg.innerHTML=`<div class="login">${head}<div class="uchip">${avatar({name:u.name,pic:u.pic},52)}<b>${esc(u.name)}</b></div><input type="password" id="lpin" inputmode="numeric" autocomplete="off" placeholder="${esc(t('pin_ph'))}"><div class="err" id="lerr"></div><button class="btn big" id="lgo" style="width:100%">${esc(t('login_go'))}</button><button class="btn alt" id="lback" style="width:100%;margin-top:8px">${esc(t('back'))}</button>${u.r==='admin'?`<button class="link" id="lforgot" style="margin-top:10px">${esc(t('pin_forgot'))}</button>`:''}</div>`;
+    bg.innerHTML=`<div class="login">${head}<div class="uchip">${avatar({name:u.name,pic:u.pic},52)}<b>${esc(u.name)}</b></div><input type="password" id="lpin" inputmode="numeric" autocomplete="off" placeholder="${esc(t('pin_ph'))}"><div class="err" id="lerr"></div>${u.r==='staff'?`<a href="#" id="lfstaff" class="hint" style="display:block;margin-bottom:8px" onclick="return false">${esc(t('staff_forgot'))}</a>`:''}<button class="btn big" id="lgo" style="width:100%">${esc(t('login_go'))}</button><button class="btn alt" id="lback" style="width:100%;margin-top:8px">${esc(t('back'))}</button>${u.r==='admin'?`<button class="link" id="lforgot" style="margin-top:10px">${esc(t('pin_forgot'))}</button>`:''}</div>`;
     $('#lclose').onclick=close;
     const go=async()=>{
       const h=await hashPin($('#lpin').value.trim());
@@ -3913,6 +4016,7 @@ function showLogin(pre){
     };
     $('#lgo').onclick=go;$('#lpin').onkeydown=e=>{if(e.key==='Enter')go()};$('#lback').onclick=role;
     const fg=$('#lforgot');if(fg)fg.onclick=()=>recoverPin(bg);
+    const fs=$('#lfstaff');if(fs)fs.onclick=()=>{const w=waAdmin(t('staff_forgot_msg',u.name,schoolName()));if(w)window.open(w,'_blank');else toast(t('admin_phone_need'),'err')};
     $('#lpin').focus();
   };
   if(pre==='admin')pin({r:'admin',name:adminDisp(),pic:db.settings.adminPic});else role();
@@ -3925,8 +4029,8 @@ document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   const id=a.dataset.id,act=a.dataset.act;
   if(isGuest()&&!GUEST_OK.has(act)){if(act!=='quick-new')return;return showLogin()}
-  if(me()&&me().r==='staff'&&/print|^cat-card$|^reg-cards$|^reg-xlsx$/.test(act))return;
-  if(ADMIN_ACTS.has(act)&&!isAdmin())return toast(t('need_admin'),'err');
+  if(me()&&me().r==='staff'&&!can('print')&&/print|^cat-card$|^reg-cards$|^reg-xlsx$/.test(act))return;
+  if(ADMIN_ACTS.has(act)&&!isAdmin()&&!(me().r==='staff'&&STAFF_ACT[act]&&can(STAFF_ACT[act])))return toast(t('need_admin'),'err');
   switch(act){
     case'close-modal':closeModal();break;
     case'set-lang':if(id!==LANG)setLang(id);break;
@@ -3953,6 +4057,10 @@ document.addEventListener('click',async e=>{
     case'book-copy':{const bb=byId(db.books,id);if(bb)bookForm(null,{...bb,id:undefined,gen:'',code:'',damaged:0,added:'',pic:'',_cover:(IMGS[bb.pic]||{}).data||'',summary:bb.summary||''});break}
     case'book-copy':{const b=byId(db.books,id);if(b)bookForm(null,{title:b.title,author:b.author,publisher:b.publisher,year:b.year,dewey:b.dewey,lang:b.lang,notes:b.notes,gen:'',_cover:picSrc(b.pic)});break}
     case'book-del':deleteBook(id);break;
+    case'wd-restore':{const w=byId(db.weeded,id);if(!w)break;const {reason,wdate,wyear,wby,...b}=w;b.u=Date.now();db.books.push(b);db.weeded=db.weeded.filter(x=>x.id!==id);db.deleted=db.deleted.filter(x=>!(x.col==='books'&&x.id===id));tomb('weeded',id);addLog('book-restore',b.title,b.gen);save();render();toast(t('wd_restored'),'ok');break}
+    case'wd-del':{const w=byId(db.weeded,id);if(!w)break;if(!await ask({title:t('confirm_del_h'),body:'<p>'+esc(t('wd_del_q',w.title))+'</p>',ok:t('delete'),danger:true}))break;db.weeded=db.weeded.filter(x=>x.id!==id);tomb('weeded',id);if(w.pic&&!db.books.some(x=>x.pic===w.pic)&&!db.weeded.some(x=>x.pic===w.pic))imgDel(w.pic);save();render();toast(t('deleted'));break}
+    case'wd-xlsx':exportXlsx([{name:t('nav_weeded').slice(0,28),headers:[t('f_title'),t('f_author'),t('f_gen'),t('weed_reason'),t('wd_date'),t('wd_year'),t('wd_by')],widths:[34,24,12,34,12,12,16],rows:wdRows().map(w=>[w.title,w.author||'',w.gen||'',w.reason||'',w.wdate||'',w.wyear||'',w.wby||''])}],'excluded_books');break;
+    case'notif-wa':{const ns=notifList();const tx=schoolName()+'\n'+ns.slice(0,25).map(n=>'• '+n.title+' — '+n.sub).join('\n');const u=waAdmin(tx);if(!u)return toast(t('admin_phone_need'),'err');window.open(u,'_blank');break}
     case'book-info':bookInfo(id);break;
     case'speak':speakBook(id);break;
     case'book-hist':isGuest()?bookInfo(id):history('book',id);break;
@@ -3979,6 +4087,7 @@ document.addEventListener('click',async e=>{
     case'gs-per':gsv.per=id;state.gsOpen=true;render();break;
     case'gs-grade':gsv.grade=gsv.grade===id?'':id;gsv.only='all';state.gsOpen=true;render();break;
     case'gs-only':gsv.only=id;state.gsOpen=true;render();break;
+    case'codes-rand':randomizeCodes();break;
     case'co-tab':coTab=id;render();break;
     case'ins-m':insM=a.dataset.id||'';render();break;
     case'ins-print':insPrint(insM);break;
@@ -4004,7 +4113,7 @@ document.addEventListener('click',async e=>{
     case'staff-del':{const s=byId(db.staff,id);if(s&&await ask({title:t('confirm_del_h'),body:`<p>${esc(t('del_staff_q',s.name))}</p>`,ok:t('delete'),danger:true})){db.staff=db.staff.filter(x=>x.id!==id);tomb('staff',id);save();render()}break}
     case'save-settings':{
       const n=(i,min)=>Math.max(min,parseFloat($(i).value)||min);
-      Object.assign(db.settings,{school:$('#s_school').value.trim()||defaults().settings.school,schoolEn:$('#s_schoolEn').value.trim()||defaults().settings.schoolEn,ratingScale:+$('#s_rate').value===10?10:5,student:{days:n('#s_sd',1),max:n('#s_sm',1)},teacher:{days:n('#s_td',1),max:n('#s_tm',1)},fine:n('#s_fine',0),newDays:n('#s_new',1)});
+      Object.assign(db.settings,{school:$('#s_school').value.trim()||defaults().settings.school,schoolEn:$('#s_schoolEn').value.trim()||defaults().settings.schoolEn,ratingScale:+$('#s_rate').value===10?10:5,student:{days:n('#s_sd',1),max:n('#s_sm',1)},teacher:{days:n('#s_td',1),max:n('#s_tm',1)},fine:n('#s_fine',0),newDays:n('#s_new',1),adminPhone:($('#s_aphone')?$('#s_aphone').value.trim():db.settings.adminPhone||'')});
       db.settingsU=Date.now();save();render();toast(t('settings_saved'),'ok');break}
     case'logo-pick':$('#fileL').click();break;
     case'logo-reset':db.settings.logo='';db.settingsU=Date.now();save();render();break;
